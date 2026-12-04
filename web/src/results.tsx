@@ -8,7 +8,7 @@ export function ResultsTab({ settledNote }: { settledNote: string | null }) {
   const [err, setErr] = useState<string | null>(null)
   useEffect(() => { api.results().then(setR).catch((e) => setErr(String(e))) }, [])
 
-  if (err) return <p className="p-10 text-center text-r-red">Couldn't load results: {err}</p>
+  if (err) return <p className="p-10 text-center text-bad">Couldn't load results: {err}</p>
   if (!r) return <p className="p-10 text-center text-mute">Loading…</p>
   const s = r.summary
   return (
@@ -48,7 +48,7 @@ function Tile({ label, value, tone }: { label: string; value: string; tone?: 'go
   return (
     <div className="rounded-panel bg-raised px-4 py-3">
       <div className="text-xs text-mute">{label}</div>
-      <div className={`mt-1 text-2xl font-extrabold ${tone === 'good' ? 'text-hit' : tone === 'bad' ? 'text-r-red' : ''}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-extrabold ${tone === 'good' ? 'text-good' : tone === 'bad' ? 'text-bad' : ''}`}>{value}</div>
     </div>
   )
 }
@@ -68,7 +68,7 @@ function Calibration({ title, rows }: { title: string; rows: CalRow[] }) {
               <td className="text-right font-semibold">{pct(b.actual)}</td>
               <td className="w-24 pl-3">
                 {b.picks > 0 && b.actual != null && b.predicted != null && (
-                  <span className={`inline-block rounded-chip px-1.5 text-xs font-bold ${b.actual >= b.predicted ? 'bg-good-bg text-hit' : 'bg-bad-bg text-r-red'}`}>
+                  <span className={`inline-block rounded-chip px-1.5 text-xs font-bold ${b.actual >= b.predicted ? 'bg-good-bg text-good' : 'bg-bad-bg text-bad'}`}>
                     {signed((b.actual - b.predicted) * 100)} pp
                   </span>
                 )}
@@ -107,7 +107,7 @@ function PicksTable({ picks }: { picks: Results['picks'] }) {
                 <td className="px-2"><Chip tone={STATUS_TONE[status] ?? 'mute'}>{status}</Chip></td>
                 <td className="px-2 text-right font-semibold">{k.actual ?? '—'}</td>
                 <td className="px-2 text-right text-mute">{k.minutes ?? '—'}</td>
-                <td className={`px-2 text-right font-semibold ${pnl == null ? 'text-mute' : pnl > 0 ? 'text-hit' : pnl < 0 ? 'text-r-red' : ''}`}>{pnl == null ? '—' : signed(pnl, 3)}</td>
+                <td className={`px-2 text-right font-semibold ${pnl == null ? 'text-mute' : pnl > 0 ? 'text-good' : pnl < 0 ? 'text-bad' : ''}`}>{pnl == null ? '—' : signed(pnl, 3)}</td>
                 <td className="px-2 text-right">{price(k.cost as number, 3)}</td>
                 <td className="px-2 text-right">{price(k.p_adj as number, 3)}</td>
                 <td className="px-2 text-right">{k.edge_adj == null ? '—' : signed((k.edge_adj as number) * 100)}</td>
@@ -150,7 +150,7 @@ export function SkippedTab({ board }: { board: BoardSummary | null }) {
       </section>
       {errs.length > 0 && (
         <section>
-          <h3 className="mb-2 font-bold text-r-yellow">Statz errors ({errs.length})</h3>
+          <h3 className="mb-2 font-bold text-warn">Statz errors ({errs.length})</h3>
           <ul className="space-y-1">{errs.map(([what, e]) => <li key={what} className="border-t border-line-soft py-1.5"><b>{what}</b>: <span className="text-mute">{e}</span></li>)}</ul>
         </section>
       )}

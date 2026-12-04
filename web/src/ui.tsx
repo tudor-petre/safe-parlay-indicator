@@ -70,8 +70,8 @@ export function edgeColor(edge: number | null) {
   if (p >= 10) return 'bg-r-blue text-on-fill'
   if (p >= 5) return 'bg-r-teal text-on-fill'
   if (p >= 2) return 'bg-r-green text-on-fill'
-  if (p >= 0) return 'bg-r-yellow text-on-fill'
-  if (p >= -3) return 'bg-r-orange text-on-fill'
+  if (p >= 0) return 'bg-r-yellow text-on-bright'
+  if (p >= -3) return 'bg-r-orange text-on-bright'
   return 'bg-r-red text-on-fill'
 }
 
@@ -106,12 +106,12 @@ export function HitSquares({ hits, size = 22 }: { hits: boolean[]; size?: number
 }
 
 const INJ: Record<string, string> = {
-  Healthy: 'text-hit',
-  Probable: 'text-r-green',
-  Questionable: 'text-r-yellow',
-  'Day-To-Day': 'text-r-yellow',
-  Doubtful: 'text-r-orange',
-  Out: 'text-r-red',
+  Healthy: 'text-good',
+  Probable: 'text-ok',
+  Questionable: 'text-warn',
+  'Day-To-Day': 'text-warn',
+  Doubtful: 'text-caution',
+  Out: 'text-bad',
 }
 
 export function Injury({ status, note }: { status: string; note?: string }) {
@@ -125,9 +125,9 @@ export function Injury({ status, note }: { status: string; note?: string }) {
 export function Chip({ children, tone = 'mute' }: { children: ReactNode; tone?: 'mute' | 'warn' | 'bad' | 'good' | 'accent' }) {
   const tones = {
     mute: 'bg-subtle text-mute',
-    warn: 'bg-warn-bg text-r-yellow',
-    bad: 'bg-bad-bg text-r-red',
-    good: 'bg-good-bg text-hit',
+    warn: 'bg-warn-bg text-warn',
+    bad: 'bg-bad-bg text-bad',
+    good: 'bg-good-bg text-good',
     accent: 'bg-accent-bg text-accent',
   }
   return <span className={`inline-flex items-center gap-1 rounded-tag px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>

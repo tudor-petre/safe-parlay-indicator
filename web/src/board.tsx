@@ -10,7 +10,7 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
   return (
     <Card title="Featured">
       {!leg ? (
-        <p className={`px-6 pb-8 pt-2 text-center text-sm ${blocked && blockedIsError ? 'text-r-red' : 'text-mute'}`}>{blocked ?? 'No positive-edge leg on this slate'}</p>
+        <p className={`px-6 pb-8 pt-2 text-center text-sm ${blocked && blockedIsError ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No positive-edge leg on this slate'}</p>
       ) : (
         <div className="px-5 pb-5">
           <div className="mb-4 flex justify-center">
@@ -48,7 +48,7 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
           <div className="mt-2 flex justify-center"><HitSquares hits={leg.last10} size={22} /></div>
           <div className="mt-2 flex items-center justify-between text-sm">
             <Injury status={leg.injury} note={leg.injury_note} />
-            {leg.flag_text && <span className="text-xs text-r-yellow">{leg.flag_text}</span>}
+            {leg.flag_text && <span className="text-xs text-warn">{leg.flag_text}</span>}
           </div>
         </div>
       )}
@@ -88,7 +88,7 @@ export function Games({ games, known, blocked, blockedIsError = true, date, sele
         </div>
       </div>
       {!known ? (
-        <p className={`px-6 py-6 text-center text-sm ${blockedIsError ? 'text-r-red' : 'text-mute'}`}>{blocked ? 'Schedule not loaded: ' + blocked.replace('No legs: ', '') : 'Statz schedule unavailable for this date (see Skipped → Statz errors).'}</p>
+        <p className={`px-6 py-6 text-center text-sm ${blockedIsError ? 'text-bad' : 'text-mute'}`}>{blocked ? 'Schedule not loaded: ' + blocked.replace('No legs: ', '') : 'Statz schedule unavailable for this date (see Skipped → Statz errors).'}</p>
       ) : games.length === 0 ? (
         <p className="px-6 py-6 text-center text-sm text-mute">No games on this date.</p>
       ) : (
@@ -137,7 +137,7 @@ function TeamRow({ abbr, at }: { abbr: string; at?: boolean }) {
 }
 const Proj = ({ v }: { v: number | null }) => <span className="text-[15px] font-semibold">{v == null ? '—' : v.toFixed(1)}</span>
 const Win = ({ v }: { v: number | null }) => (
-  <span className={`min-w-12 rounded-chip px-1.5 py-0.5 text-center text-xs font-bold ${v != null && v >= 50 ? 'bg-good-bg text-hit' : 'bg-subtle text-mute'}`}>
+  <span className={`min-w-12 rounded-chip px-1.5 py-0.5 text-center text-xs font-bold ${v != null && v >= 50 ? 'bg-good-bg text-good' : 'bg-subtle text-mute'}`}>
     {v == null ? '—' : `${v.toFixed(0)}%`}
   </span>
 )
@@ -197,7 +197,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
             <div className="flex flex-wrap gap-2">
               {HIDES.map((h) => (
                 <button key={h.id} onClick={() => toggleHide(h.id)}
-                  className={`rounded-pill px-3 py-1.5 text-xs font-semibold ${p.hide.includes(h.id) ? 'bg-accent text-on-fill' : 'bg-raised text-ink hover:bg-raised-hover'}`}>
+                  className={`rounded-pill px-3 py-1.5 text-xs font-semibold ${p.hide.includes(h.id) ? 'bg-accent-fill text-on-fill' : 'bg-raised text-ink hover:bg-raised-hover'}`}>
                   {h.label}
                 </button>
               ))}
@@ -261,7 +261,7 @@ function Slider({ label, value, min, max, step, fmt, onChange }: { label: string
 function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button onClick={() => onChange(!on)} className="flex items-center gap-3 text-left">
-      <span className={`relative h-5 w-9 rounded-pill transition-colors ${on ? 'bg-accent' : 'bg-line'}`}>
+      <span className={`relative h-5 w-9 rounded-pill transition-colors ${on ? 'bg-accent-fill' : 'bg-line'}`}>
         <span className={`absolute top-0.5 h-4 w-4 rounded-pill bg-seg-on transition-all ${on ? 'left-4.5' : 'left-0.5'}`} />
       </span>
       <span>{label}</span>
@@ -296,7 +296,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
         <tbody>
           {legs.map((l, i) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
-              className={`cursor-pointer border-t border-line-soft transition-colors hover:bg-row-hover ${l.injury === 'Out' ? 'opacity-45' : ''} ${l.best ? 'bg-row-best' : ''}`}>
+              className={`cursor-pointer border-t border-line-soft transition-colors hover:bg-row-hover ${l.injury === 'Out' ? 'text-mute grayscale' : ''} ${l.best ? 'bg-row-best' : ''}`}>
               <td className="px-1.5 py-3 text-center font-semibold">{i + 1}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">
@@ -309,7 +309,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
               </td>
               <td className="px-1.5 font-semibold whitespace-nowrap">{l.stat} {l.line}+</td>
               <td className="px-1.5 text-right text-mute">{price(l.ask)}</td>
-              <td className={`px-1.5 text-right font-semibold ${l.thin ? 'text-r-yellow' : ''}`} title={l.book_error ? `order book unavailable: ${l.book_error}` : l.thin ? `thin: only $${(l.fillable ?? 0).toFixed(2)} fillable` : undefined}>
+              <td className={`px-1.5 text-right font-semibold ${l.thin ? 'text-warn' : ''}`} title={l.book_error ? `order book unavailable: ${l.book_error}` : l.thin ? `thin: only $${(l.fillable ?? 0).toFixed(2)} fillable` : undefined}>
                 {l.book_error ? '?' : price(l.fill_price, 3)}{l.thin ? '*' : ''}
               </td>
               <td className="px-1.5 text-right text-mute">{price(l.fee, 3)}</td>
@@ -320,7 +320,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
               <td className="px-1.5 text-right">{l.hits}/{l.games}</td>
               <td className="px-1.5 text-right">{l.comfort == null ? '—' : l.comfort.toFixed(0)}</td>
               <td className="px-1.5"><Injury status={l.injury} note={l.injury_note} /></td>
-              <td className="max-w-44 truncate px-1.5 text-xs text-r-yellow" title={l.flag_text}>{l.flag_text || <span className="text-mute">—</span>}</td>
+              <td className="max-w-44 truncate px-1.5 text-xs text-warn" title={l.flag_text}>{l.flag_text || <span className="text-mute">—</span>}</td>
             </tr>
           ))}
         </tbody>

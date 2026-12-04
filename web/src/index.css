@@ -3,55 +3,60 @@
 /* Design tokens: every colour and radius the UI uses lives here (Tailwind v4 theme -> bg-*, text-*, rounded-*). */
 @theme {
   /* surfaces */
-  --color-page: #0c0d10;
-  --color-card: #1a1c20;
-  --color-raised: #111316;          /* controls and boxes inside cards */
-  --color-raised-hover: #292b2d;
-  --color-row-hover: #212327;
-  --color-subtle: #25272b;          /* neutral badge background */
-  --color-selected: #242636;        /* selected game */
-  --color-row-best: #1e2724;        /* best leg in its game */
-  --color-col-hi: #20222d;          /* highlighted stat column */
-  --color-line: #2a2d33;
-  --color-line-soft: #24262b;       /* row dividers */
+  --color-page: #06080c;
+  --color-card: #11141a;
+  --color-raised: #1a1f27;          /* controls and boxes inside cards */
+  --color-raised-hover: #232934;
+  --color-row-hover: #161a21;
+  --color-subtle: #1e232b;          /* neutral badge background */
+  --color-selected: #181c3d;        /* selected game */
+  --color-row-best: #0f2216;        /* best leg in its game */
+  --color-col-hi: #161a33;          /* highlighted stat column */
+  --color-line: #2b323d;
+  --color-line-soft: #1e232b;       /* row dividers */
 
   /* text */
-  --color-ink: #ececee;
-  --color-ink-soft: #cfd0d2;
-  --color-mute: #8d929b;
-  --color-tab: #6f7ad9;             /* inactive tab label */
+  --color-ink: #f3f5f8;
+  --color-ink-soft: #d5d9e0;
+  --color-mute: #a0a7b3;
+  --color-tab: #717ad6;             /* inactive tab label */
   --color-on-fill: #ffffff;         /* text on saturated fills */
-  --color-on-bright: #111111;       /* text on light fills */
+  --color-on-bright: #16110a;       /* text on light fills */
   --color-seg-on: #ffffff;          /* selected segment / switch knob */
-  --color-seg-on-ink: #000000;
+  --color-seg-on-ink: #06080c;
 
   /* accent */
-  --color-accent: #7c83ff;          /* accent text, links, active tab */
-  --color-accent-fill: #7c83ff;     /* primary button face */
-  --color-accent-bg: #2e314d;
+  --color-accent: #8f97ff;          /* accent text, links, active tab */
+  --color-accent-fill: #4650f0;     /* primary button face */
+  --color-accent-bg: #1c2050;
 
   /* results and status */
-  --color-hit: #4fb35a;
-  --color-miss: #e0613d;
-  --color-good-bg: #253a2c;
-  --color-bad-bg: #3c2425;
-  --color-warn-bg: #302c21;
-  --color-depth-ask: #4c2d27;
-  --color-depth-bid: #27422e;
+  --color-hit: #3fd065;
+  --color-miss: #f2553c;
+  --color-good-bg: #0e2a17;
+  --color-bad-bg: #35110f;
+  --color-warn-bg: #2e2309;
+  --color-depth-ask: #4a1a14;
+  --color-depth-bid: #123a20;
+  --color-good: #46d46c;            /* status text: healthy, positive */
+  --color-ok: #a6dd5c;              /* status text: probable */
+  --color-warn: #f5b62a;            /* status text: questionable, flags */
+  --color-caution: #f7943d;         /* status text: doubtful */
+  --color-bad: #ff6a5c;             /* status text: out, errors, negative */
 
-  /* edge rating scale */
-  --color-r-blue: #4a4cf0;
-  --color-r-teal: #3aa3b2;
-  --color-r-green: #5fae3c;
-  --color-r-yellow: #d5a22b;
-  --color-r-orange: #e07a2c;
-  --color-r-red: #d9473b;
+  /* edge rating scale (badge fills; text on blue/teal/green/red is on-fill, on yellow/orange on-bright) */
+  --color-r-blue: #3a44e3;
+  --color-r-teal: #0b7f8c;
+  --color-r-green: #18833a;
+  --color-r-yellow: #f4b41a;
+  --color-r-orange: #f58220;
+  --color-r-red: #d12a2a;
 
   /* charts */
-  --color-chart-over: #62c46b;
-  --color-chart-under: #7a80f0;
-  --color-chart-over-bg: #213827;
-  --color-chart-under-bg: #262847;
+  --color-chart-over: #3fd065;
+  --color-chart-under: #6d76ff;
+  --color-chart-over-bg: #0f2a18;
+  --color-chart-under-bg: #161a40;
   --color-mark: #ffb300;            /* the line, on charts */
 
   /* radii */

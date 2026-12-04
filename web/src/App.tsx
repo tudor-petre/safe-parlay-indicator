@@ -67,7 +67,7 @@ export default function App() {
   }
 
   if (!cfg || !p || !date) {
-    return <Shell><Card className="p-10 text-center text-mute">{apiError ? <span className="text-r-red">API unreachable: {apiError}</span> : 'Loading…'}</Card></Shell>
+    return <Shell><Card className="p-10 text-center text-mute">{apiError ? <span className="text-bad">API unreachable: {apiError}</span> : 'Loading…'}</Card></Shell>
   }
 
   const polyOk = board?.sources.Polymarket == null
@@ -135,7 +135,7 @@ export default function App() {
                     <span className="text-xs text-mute">{pricing ? 'updating…' : `edge = p − (fill + fee) at $${p.stake} · Out players greyed at the bottom · click a row`}</span>
                   </div>
                   {legs.legs.length ? <BoardTable legs={legs.legs} rankBy={p.rank_by} onOpen={setOpen} />
-                    : <p className={`p-10 text-center ${blocked ? 'text-r-red' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}
+                    : <p className={`p-10 text-center ${blocked ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}
                 </>
               )}
             </>
@@ -181,5 +181,5 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
 }
 
 function Banner({ children, tone }: { children: React.ReactNode; tone: 'bad' | 'warn' }) {
-  return <div className={`rounded-panel px-5 py-3 text-sm ${tone === 'bad' ? 'bg-bad-bg text-r-red' : 'bg-warn-bg text-r-yellow'}`}>{children}</div>
+  return <div className={`rounded-panel px-5 py-3 text-sm ${tone === 'bad' ? 'bg-bad-bg text-bad' : 'bg-warn-bg text-warn'}`}>{children}</div>
 }

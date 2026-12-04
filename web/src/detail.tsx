@@ -17,7 +17,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
     api.leg(boardId, slug, p).then(setD).catch((e) => setErr(String(e)))
   }, [boardId, slug, p])
 
-  if (err) return <Card className="p-8 text-center text-r-red">Couldn't load this leg: {err} <div className="mt-4"><Button onClick={onBack}>← Back to board</Button></div></Card>
+  if (err) return <Card className="p-8 text-center text-bad">Couldn't load this leg: {err} <div className="mt-4"><Button onClick={onBack}>← Back to board</Button></div></Card>
   if (!d) return <Card className="p-10 text-center text-mute">Loading leg…</Card>
 
   const l = d.leg
@@ -59,7 +59,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
           <span>Injury: <Injury status={l.injury} note={l.injury_note} />{l.injury_note ? <span className="ml-1 text-mute">— {l.injury_note.slice(0, 80)}</span> : null}</span>
           <span>If he doesn't play: <b className="text-ink">{l.dnp_rule === 'LFMP' ? 'last fair market price (LFMP)' : 'see rules'}</b></span>
           <a href={l.market_url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">Open on Polymarket US ↗</a>
-          {l.flag_text && <span className="rounded-tag bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-r-yellow">{l.flag_text}</span>}
+          {l.flag_text && <span className="rounded-tag bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">{l.flag_text}</span>}
         </div>
       </Card>
 
@@ -84,9 +84,9 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <p className="mt-2 text-xs text-mute">${p.stake} buys {l.fill_contracts.toFixed(2)} contracts at an average {price(l.fill_price, 4)}.</p>
             )}
             {l.thin && (
-              <p className="mt-2 text-xs text-r-yellow">Thin: the whole ask book fills only ${(l.fillable ?? 0).toFixed(2)} of your ${p.stake}{l.fill_contracts ? ` (${l.fill_contracts.toFixed(2)} contracts at ${price(l.fill_price, 4)})` : ''}. Edge is at that price.</p>
+              <p className="mt-2 text-xs text-warn">Thin: the whole ask book fills only ${(l.fillable ?? 0).toFixed(2)} of your ${p.stake}{l.fill_contracts ? ` (${l.fill_contracts.toFixed(2)} contracts at ${price(l.fill_price, 4)})` : ''}. Edge is at that price.</p>
             )}
-            {l.book_error && <p className="mt-2 text-xs text-r-red">Order book unavailable ({l.book_error}): fee and edge use the quoted best ask.</p>}
+            {l.book_error && <p className="mt-2 text-xs text-bad">Order book unavailable ({l.book_error}): fee and edge use the quoted best ask.</p>}
           </Card>
           <Depth d={d} ask={l.ask} />
           <Card className="p-5">
@@ -112,7 +112,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <Stat k="Projection" v={l.projection == null ? '—' : `${l.projection.toFixed(1)} (${signed(l.proj_margin)})`} />
               <Stat k="Std (window)" v={l.std == null ? '—' : l.std.toFixed(2)} />
             </dl>
-            {l.team_mismatch && <p className="mt-3 text-xs text-r-yellow">Team check: Polymarket lists {l.team}, Statz has {l.statz_team}.</p>}
+            {l.team_mismatch && <p className="mt-3 text-xs text-warn">Team check: Polymarket lists {l.team}, Statz has {l.statz_team}.</p>}
           </Card>
         </div>
 
@@ -153,11 +153,11 @@ function Depth({ d, ask }: { d: LegDetail; ask: number }) {
         <span className="text-xs text-mute">YES · contracts per price</span>
       </div>
       {d.depth_error ? (
-        <p className="text-sm text-r-red">Order book unavailable: {d.depth_error}</p>
+        <p className="text-sm text-bad">Order book unavailable: {d.depth_error}</p>
       ) : !d.depth ? null : (
         <>
           {d.depth.asks.length && Math.abs(d.depth.asks[0][0] - ask) > 1e-9 && (
-            <p className="mb-2 text-xs text-r-yellow">The best ask is now {d.depth.asks[0][0].toFixed(2)} (board shows {ask.toFixed(2)} from this refresh).</p>
+            <p className="mb-2 text-xs text-warn">The best ask is now {d.depth.asks[0][0].toFixed(2)} (board shows {ask.toFixed(2)} from this refresh).</p>
           )}
           <div className="grid grid-cols-2 gap-4">
             <Side title="Asks (buy YES)" rows={d.depth.asks} color="bg-depth-ask" />
@@ -178,7 +178,7 @@ function Side({ title, rows, color }: { title: string; rows: [number, number][];
         <div key={px} className="relative mb-1 flex justify-between overflow-hidden rounded-chip px-2 py-1 text-sm">
           <span className={`absolute inset-y-0 left-0 ${color}`} style={{ width: `${(size / max) * 100}%` }} />
           <span className="relative font-semibold">{px.toFixed(2)}</span>
-          <span className={`relative ${size < 1 ? 'text-r-yellow' : 'text-mute'}`} title={size < 1 ? 'Less than one contract at this price' : undefined}>{qty(size)}</span>
+          <span className={`relative ${size < 1 ? 'text-warn' : 'text-mute'}`} title={size < 1 ? 'Less than one contract at this price' : undefined}>{qty(size)}</span>
         </div>
       ))}
     </div>
@@ -258,7 +258,7 @@ function BoxScore({ games, stat, teamAbbr }: { games: BoxRow[]; stat: keyof type
               {cols.map((c) => (
                 <td key={c.key} className={`px-3 text-center ${c.stat === stat ? 'bg-col-hi' : ''}`}>
                   {c.stat === stat ? (
-                    <span className={`inline-block min-w-9 rounded-chip px-1.5 py-0.5 font-bold text-on-fill ${g.hit ? 'bg-hit' : 'bg-miss'}`}>{g[c.key] as number}</span>
+                    <span className={`inline-block min-w-9 rounded-chip px-1.5 py-0.5 font-bold text-on-bright ${g.hit ? 'bg-hit' : 'bg-miss'}`}>{g[c.key] as number}</span>
                   ) : c.key === 'min' ? `${g.min}'` : (g[c.key] as number)}
                 </td>
               ))}
