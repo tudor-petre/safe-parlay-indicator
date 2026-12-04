@@ -156,7 +156,8 @@ def test_failed_source_gives_no_rows(client, monkeypatch):
         day=day, fetched_at=datetime(2026, 12, 4, tzinfo=timezone.utc), sources={"Polymarket": "ConnectError: refused", "Statz": None}))
     s = new(client)
     assert s["sources"]["Polymarket"] == "ConnectError: refused" and s["games"] == [] and not s["games_known"]
-    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None}
+    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None,
+                                                                    "pricing": {"done": 0, "total": 0}}
 
 
 def test_featured_skips_unverified_and_non_positive_legs(client, monkeypatch):
@@ -169,3 +170,19 @@ def test_featured_skips_unverified_and_non_positive_legs(client, monkeypatch):
     assert legs["emb15"]["edge_adj"] <= 0 and "price unverified" in legs["emb6"]["flag_text"]
     assert [l["market_slug"] for l in out["legs"]][-2:] == ["emb6", JJ_PTS]  # unverified below priced, Out last
     assert out["featured"] is None
+
+
+def test_board_finishes_when_the_book_endpoint_keeps_answering_429(client, monkeypatch):
+    import time
+    from spi.sources.polymarket import fetch_book
+    from tests.test_board import _gateway
+    monkeypatch.setattr(bd, "fetch_book", fetch_book)  # the real one, against the local gateway
+    srv = _gateway(monkeypatch, "429")
+    s, deadline = new(client), time.monotonic() + 10
+    while True:  # what the UI does: poll until every leg is priced
+        out = client.get(f"/api/boards/{s['id']}/legs").json()
+        if out["pricing"]["done"] == out["pricing"]["total"] or time.monotonic() > deadline:
+            break
+    srv.shutdown()
+    assert out["pricing"] == {"done": 2, "total": 2}  # default filters: Hale 6+ and Pike 10+
+    assert all("price unverified" in l["flag_text"] for l in out["legs"]) and out["featured"] is None

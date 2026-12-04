@@ -4,7 +4,7 @@ import { BoardTable, Featured, FilterPanel, Games } from './board'
 import { LegDetailView } from './detail'
 import { ResultsTab, SkippedTab } from './results'
 import { addDays, etTime, longDate } from './format'
-import { Button, Card, Chip, Pills, Tabs } from './ui'
+import { Button, Card, Chip, Pills, PricingProgress, Tabs } from './ui'
 
 type Tab = 'board' | 'results' | 'skipped'
 
@@ -45,17 +45,24 @@ export default function App() {
   }, [])
   useEffect(() => { if (date) refresh(date) }, [date, refresh])
 
-  // Re-score the same fetch whenever a filter changes (debounced for sliders).
+  // Re-score the same fetch whenever a filter changes (debounced for sliders). Order books are read in the
+  // background, best legs first: poll and show each answer, so priced legs appear as they arrive.
   useEffect(() => {
     if (!board || !p) return
     const mine = ++seq.current
-    const t = setTimeout(() => {
+    let t: ReturnType<typeof setTimeout>
+    const poll = () => {
       setPricing(true)
       api.legs(board.id, p)
-        .then((r) => { if (mine === seq.current) setLegs(r) })
-        .catch((e) => setApiError(String(e)))
-        .finally(() => { if (mine === seq.current) setPricing(false) })
-    }, 150)
+        .then((r) => {
+          if (mine !== seq.current) return
+          setLegs(r)
+          if (r.pricing.done < r.pricing.total) t = setTimeout(poll, 300)
+          else setPricing(false)
+        })
+        .catch((e) => { if (mine === seq.current) { setApiError(String(e)); setPricing(false) } })
+    }
+    t = setTimeout(poll, 150)
     return () => clearTimeout(t)
   }, [board, p])
 
@@ -98,7 +105,9 @@ export default function App() {
       <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className="space-y-4">
           <Featured leg={legs?.featured ?? null} stake={p.stake} onOpen={setOpen}
-            blocked={blocked ?? (!legs && (pricing || loading) ? 'Pricing legs at your stake…' : legs?.passing === 0 ? 'No legs pass your current filters' : null)} blockedIsError={!!blocked && !emptySlate} />
+            blocked={blocked ?? (loading ? <PricingProgress label="Loading the slate…" />
+              : (!legs && pricing) || (legs && legs.pricing.done < legs.pricing.total) ? <PricingProgress pricing={legs?.pricing} />
+              : legs?.passing === 0 ? 'No legs pass your current filters' : null)} blockedIsError={!!blocked && !emptySlate} />
           <Games games={board?.games ?? []} known={board?.games_known ?? false} blocked={blocked} blockedIsError={!emptySlate} date={date} selected={p.game}
             onSelect={(g) => set({ game: g })} onShiftDate={(n) => setDate((d) => (d ? addDays(d, n) : d))} />
         </div>
@@ -124,7 +133,7 @@ export default function App() {
               ) : !legs ? (
                 <p className="p-10 text-center text-mute">{loading ? 'Fetching Polymarket US props and Statz stats…'
                   : board && !polyOk ? 'No legs: Polymarket failed (see above).'
-                  : pricing ? `Pricing each leg at a $${p.stake} fill against its order book… Polymarket allows about 11 calls per burst, so right after a refresh this can take 10–20 s.`
+                  : pricing ? <PricingProgress />
                   : 'Loading…'}</p>
               ) : (
                 <>
@@ -132,7 +141,8 @@ export default function App() {
                     <h3 className="text-lg font-bold">{legs.legs.length} leg{legs.legs.length === 1 ? '' : 's'}
                       <span className="ml-2 text-sm font-normal text-mute">of {legs.total_matched} matched props{p.game ? ` · ${p.game.replace('-', ' @ ')}` : ''}</span>
                     </h3>
-                    <span className="text-xs text-mute">{pricing ? 'updating…' : `edge = p − (fill + fee) at $${p.stake} · Out players greyed at the bottom · click a row`}</span>
+                    <span className="text-xs text-mute">{legs.pricing.done < legs.pricing.total ? <PricingProgress pricing={legs.pricing} />
+                      : pricing ? 'updating…' : `edge = p − (fill + fee) at $${p.stake} · Out players greyed at the bottom · click a row`}</span>
                   </div>
                   {legs.legs.length ? <BoardTable legs={legs.legs} rankBy={p.rank_by} onOpen={setOpen} />
                     : <p className={`p-10 text-center ${blocked ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}

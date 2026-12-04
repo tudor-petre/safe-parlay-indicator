@@ -179,3 +179,60 @@ def test_unverified_leg_ranks_below_priced_legs_even_with_a_better_edge_at_ask()
     assert at_ask[6] > at_ask[1]  # at the quoted ask, 6+ would rank first
     out = bd.with_fills(df, {"m6": "ConnectError: refused", "m1": {"asks": [(0.95, 1000)], "bids": []}}, **FILL)
     assert list(out.line) == [1, 6] and "price unverified" in out.iloc[1].flag_text
+
+
+# --- pricing must always finish: a /book endpoint that hangs or keeps answering 429 ---
+
+import threading as _threading
+import time as _time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from spi import config
+from spi.sources import polymarket as pm
+
+
+def _gateway(monkeypatch, mode):
+    """A real local HTTP server standing in for the Polymarket gateway; the board's fetch_book talks to it."""
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if mode == "hang":
+                _time.sleep(2)  # never answers within the client's timeout
+                return
+            self.send_response(429)
+            self.send_header("Retry-After", "0.05")
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    srv.daemon_threads = True
+    _threading.Thread(target=srv.serve_forever, daemon=True).start()
+    monkeypatch.setattr(pm, "GATEWAY", f"http://127.0.0.1:{srv.server_address[1]}")
+    monkeypatch.setattr(pm, "_pause_until", 0.0)
+    monkeypatch.setattr(config, "BOOK_TIMEOUT", 0.2)
+    monkeypatch.setattr(config, "BOOK_RETRIES", 1)
+    monkeypatch.setattr(config, "MAX_RETRY_WAIT", 0.05)
+    return srv
+
+
+@pytest.mark.parametrize("mode, error", [("hang", "Timeout"), ("429", "429")])
+def test_pricing_finishes_when_books_hang_or_stay_rate_limited(monkeypatch, mode, error):
+    srv = _gateway(monkeypatch, mode)
+    b = hale_board({6: 0.90, 1: 0.95})
+    t = _time.monotonic()
+    b.price(["m6", "m1"], wait=10)
+    elapsed = _time.monotonic() - t
+    srv.shutdown()
+    assert set(b.books) == {"m6", "m1"} and elapsed < 3  # 2 books x 2 tries, each capped: finished, not stuck
+    assert all(isinstance(v, str) and error in v for v in b.books.values())
+    out = bd.with_fills(b.score(), b.books, **FILL)
+    assert all("price unverified" in f for f in out.flag_text) and out.book_error.notna().all()
+
+
+def test_pricing_deadline_marks_the_rest_unverified(monkeypatch):
+    monkeypatch.setattr(config, "PRICING_DEADLINE", 0)
+    monkeypatch.setattr(bd, "fetch_book", lambda slug: pytest.fail("deadline passed: no more book calls"))
+    b = hale_board({6: 0.90})
+    b.price(["m6"], wait=5)
+    assert b.books == {"m6": "pricing took over 0s"}

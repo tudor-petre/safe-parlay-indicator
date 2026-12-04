@@ -1,12 +1,15 @@
 """Polymarket US public market-data API (no key) -> NBA player props. See docs/DATA_SOURCES.md."""
 
+import logging
 import math
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import httpx
 
+from spi import config
 from spi.config import STATS
 from spi.models import Prop, Skipped
 
@@ -45,23 +48,58 @@ def _quote(q: dict | None) -> float | None:
 
 
 RETRIES = 3
-MAX_WAIT = 15  # seconds; the gateway asks for ~10 after a burst of ~11 calls (DATA_SOURCES.md)
 
 
 def _wait(r: httpx.Response, attempt: int) -> float:
-    """429: the server's Retry-After (capped). 5xx: exponential backoff."""
+    """429: the server's Retry-After; 5xx or no usable Retry-After: exponential backoff. Both capped."""
     try:
-        return min(float(r.headers["retry-after"]), MAX_WAIT) if r.status_code == 429 else 2**attempt
+        wait = float(r.headers["retry-after"]) if r.status_code == 429 else 2**attempt
     except (KeyError, ValueError):
-        return 2**attempt
+        wait = 2**attempt
+    return min(wait, config.MAX_RETRY_WAIT)
 
 
-def _get(client: httpx.Client, path: str, **params) -> dict:
-    for attempt in range(RETRIES + 1):
-        r = client.get(path, params=params)
-        if (r.status_code != 429 and r.status_code < 500) or attempt == RETRIES:
+log = logging.getLogger("spi.polymarket")
+
+# One rate-limit pause shared by every thread: after a 429 nobody calls the gateway until it has passed,
+# so overlapping refreshes wait together instead of tripping the limit for each other.
+_pause_lock = threading.Lock()
+_pause_until = 0.0
+
+
+def _respect_pause() -> None:
+    left = _pause_until - time.monotonic()
+    if left > 0:
+        time.sleep(left)
+
+
+def _pause(seconds: float) -> None:
+    global _pause_until
+    with _pause_lock:
+        _pause_until = max(_pause_until, time.monotonic() + seconds)
+
+
+def _get(client: httpx.Client, path: str, retries: int = RETRIES, **params) -> dict:
+    """GET with a capped number of retries on 429/5xx/timeouts; raises once they're used up."""
+    for attempt in range(retries + 1):
+        _respect_pause()
+        try:
+            r = client.get(path, params=params)
+        except httpx.TimeoutException:
+            log.warning("%s timed out (attempt %d/%d)", path, attempt + 1, retries + 1)
+            if attempt == retries:
+                raise
+            continue
+        if r.status_code != 429 and r.status_code < 500:
             break
-        time.sleep(_wait(r, attempt))
+        wait = _wait(r, attempt)
+        if r.status_code == 429:
+            _pause(wait)  # every thread waits it out, including after our last try
+        if attempt == retries:
+            break
+        log.warning("%s -> %d, waiting %.1fs (attempt %d/%d)", path, r.status_code, wait, attempt + 1, retries + 1)
+        if r.status_code != 429:
+            time.sleep(wait)
     r.raise_for_status()
     return r.json()
 
@@ -189,5 +227,9 @@ def parse_book(payload: dict) -> dict[str, list[tuple[float, float]]]:
 
 def fetch_book(slug: str) -> dict[str, list[tuple[float, float]]]:
     """Order depth for one market (one call; the gateway allows ~11 per burst). Raises on failure."""
-    with httpx.Client(base_url=GATEWAY, timeout=15) as c:
-        return parse_book(_get(c, f"/v1/markets/{slug}/book"))
+    with httpx.Client(base_url=GATEWAY, timeout=config.BOOK_TIMEOUT) as c:
+        t = time.monotonic()
+        try:
+            return parse_book(_get(c, f"/v1/markets/{slug}/book", retries=config.BOOK_RETRIES))
+        finally:
+            log.info("book %s: %.2fs", slug, time.monotonic() - t)

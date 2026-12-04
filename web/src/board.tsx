@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useState } from 'react'
 import type { Config, Game, Leg, Params } from './api'
 import { etDateTime, etTime, price, shortDate } from './format'
@@ -6,7 +7,7 @@ import { Card, EdgeBadge, HitSquares, Injury, Pills, TeamBadge } from './ui'
 
 // ---------- Featured ----------
 
-export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; stake: number; onOpen: (l: Leg) => void; blocked?: string | null; blockedIsError?: boolean }) {
+export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; stake: number; onOpen: (l: Leg) => void; blocked?: ReactNode; blockedIsError?: boolean }) {
   return (
     <Card title="Featured">
       {!leg ? (

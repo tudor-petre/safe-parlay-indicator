@@ -77,7 +77,7 @@ export type Leg = {
   book_error: string | null
 }
 
-export type LegsResponse = { total_matched: number; passing: number; legs: Leg[]; featured: Leg | null }
+export type LegsResponse = { total_matched: number; passing: number; legs: Leg[]; featured: Leg | null; pricing: { done: number; total: number } }
 
 export type BoxRow = { date: string; opponent: string; home: boolean; min: number; pts: number; reb: number; ast: number; fg3m: number; value: number; hit: boolean }
 export type LegDetail = {
@@ -160,7 +160,8 @@ export const api = {
   defaultDate: () => call<{ date: string; error: string | null }>('/api/default-date'),
   newBoard: (date: string) =>
     call<BoardSummary>('/api/boards', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ date }) }),
-  legs: (id: string, p: Params) => call<LegsResponse>(`/api/boards/${id}/legs?${query(p)}`),
+  // the server answers within ~1 s with the legs priced so far; the timeout surfaces a request that never returns
+  legs: (id: string, p: Params) => call<LegsResponse>(`/api/boards/${id}/legs?${query(p)}`, { signal: AbortSignal.timeout(30_000) }),
   leg: (id: string, slug: string, p: Params) => call<LegDetail>(`/api/boards/${id}/legs/${slug}?${query(p)}`),
   logPick: (id: string, slug: string, p: Params) =>
     call<{ logged: boolean; message: string }>(`/api/boards/${id}/legs/${slug}/pick?${query(p)}`, post),

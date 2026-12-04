@@ -73,6 +73,13 @@ flagged "thin: $X of $stake". A book with no asks leaves the leg unpriced (no ed
 that couldn't be fetched keeps best-ask numbers for reference, is flagged "price unverified" and ranks below
 every priced leg. Featured shows the top leg that is not Out, has a verified price and a positive edge;
 if none, "No positive-edge leg on this slate".
+
+Order books are read in the background, one refresh at a time, best legs first (by edge at the quoted
+ask), and the board shows each leg as soon as its book is read ("Pricing 6 / 10 legs"). Every /book
+request has a 5 s timeout and at most 3 retries; a 429 pauses all requests for its Retry-After (capped
+at 10 s). A pricing run is capped at 60 s, and a refresh nobody is watching any more (a newer refresh,
+a closed tab) stops pricing after 4 s. Any book not read in time is "price unverified"; one bad leg
+never holds up the board. Featured is picked once every leg is priced.
 **Fee:** Polymarket US taker fee `theta * p * (1 - p)` per contract, charged per fill at each level's
 price, on top of the stake; shown per contract (total fee / contracts) (docs.polymarket.us/fees).
 `theta` comes from the user's fee tier in `config.py` (default: entry tier 1, `theta = 0.11`; tiers 2–4 =

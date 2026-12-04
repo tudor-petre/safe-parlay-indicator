@@ -34,3 +34,10 @@ INJURY_STATUSES = ("Questionable", "Day-To-Day", "Doubtful", "Out")  # hidden by
 
 # --- execution ---
 STAKE = 20.0  # dollars per leg: fee and edge use the average fill price for this stake (walks the ask book)
+
+# Order-book pricing (Polymarket gateway: ~11 calls per burst, then 429 with Retry-After ~10 s)
+BOOK_TIMEOUT = 5.0         # seconds per /book request (a healthy one answers in < 0.1 s)
+BOOK_RETRIES = 3           # retries after a 429/5xx/timeout, then the leg is "price unverified"
+MAX_RETRY_WAIT = 10.0      # cap on any single Retry-After / backoff wait
+PRICING_DEADLINE = 60.0    # seconds per pricing run; books not read by then are "price unverified"
+PRICING_ABANDON = 4.0      # stop pricing a refresh nobody has polled for this long (the UI polls every ~1.5 s)

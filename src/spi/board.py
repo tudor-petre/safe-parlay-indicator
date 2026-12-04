@@ -5,6 +5,9 @@ that fetch, so changing k, m, the fee tier or near-miss tolerances never refetch
 """
 
 import asyncio
+import logging
+import threading
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -18,6 +21,8 @@ from spi.filters import teams_that_played
 from spi.models import Game, GameLog, Injury, Match, Projection, Skipped, TeamGrid, Unmatched
 from spi.sources.polymarket import fetch_book, fetch_nba_props
 from spi.sources.statz import Statz
+
+log = logging.getLogger("spi.pricing")
 
 
 @dataclass
@@ -37,11 +42,59 @@ class Board:
     games: list[Game] | None = None  # the slate's games (win probabilities); None if the call failed
     played_yesterday: set[str] | None = None  # teams with a game the day before; None if unknown
     books: dict[str, dict | str] = field(default_factory=dict)  # market slug -> order book or error, this refresh only
+    # background pricing (one worker per refresh): queue of slugs to read, best legs first
+    _queue: list[str] = field(default_factory=list, repr=False)
+    _cv: threading.Condition = field(default_factory=threading.Condition, repr=False)
+    _worker: threading.Thread | None = field(default=None, repr=False)
+    _last_poll: float = field(default=0.0, repr=False)
 
     def score(self, *, k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN,
               theta: float = config.FEE_TIERS[config.FEE_TIER], near_miss: dict[str, int] = config.NEAR_MISS) -> pd.DataFrame:
         return board_rows(self.matches, self.logs, self.grids, self.injuries, self.projections,
                           k=k, m=m, theta=theta, near_miss=near_miss)
+
+    def price(self, slugs, wait: float = 0.0) -> None:
+        """Queue order books to read in the background, in the given order (pass legs best-first), then wait
+        up to `wait` seconds for them. Never blocks longer than that: callers show whatever is priced so far.
+        Each call also marks the refresh as watched; a refresh nobody polls stops pricing (PRICING_ABANDON)."""
+        slugs = list(dict.fromkeys(slugs))
+        with self._cv:
+            self._last_poll = time.monotonic()
+            for s in slugs:
+                if s not in self.books and s not in self._queue:
+                    self._queue.append(s)
+            if self._queue and not (self._worker and self._worker.is_alive()):
+                log.info("pricing %d legs (%d books to read)", len(slugs), len(self._queue))
+                self._worker = threading.Thread(target=self._price_loop, daemon=True, name="pricing")
+                self._worker.start()
+            if wait:
+                self._cv.wait_for(lambda: all(s in self.books for s in slugs), timeout=wait)
+
+    def _price_loop(self) -> None:
+        start = time.monotonic()
+        while True:
+            with self._cv:
+                if not self._queue:
+                    log.info("pricing done in %.1fs", time.monotonic() - start)
+                    return
+                if time.monotonic() - self._last_poll > config.PRICING_ABANDON:
+                    log.info("pricing stopped: nobody is watching this refresh (%d books left)", len(self._queue))
+                    self._queue.clear()
+                    return
+                slug = self._queue[0]
+            if time.monotonic() - start > config.PRICING_DEADLINE:
+                book: dict | str = f"pricing took over {config.PRICING_DEADLINE:.0f}s"
+            else:
+                try:
+                    book = fetch_book(slug)
+                except Exception as e:  # timeout, retries used up, bad payload: the leg is "price unverified"
+                    book = _err_text(e)
+                    log.warning("book %s failed: %s", slug, book)
+            with self._cv:
+                self.books[slug] = book
+                if slug in self._queue:
+                    self._queue.remove(slug)
+                self._cv.notify_all()
 
     def ensure_books(self, slugs) -> None:
         """Fetch the order book of each slug not yet fetched in this refresh, one call at a time

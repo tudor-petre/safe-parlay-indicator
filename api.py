@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 SIMULATE = frozenset(s for s in os.environ.get("SPI_DEBUG", "").split(",") if s)  # debug only, off by default
 KEEP_BOARDS = 6  # recent refreshes kept in memory (several tabs / dates)
+LEGS_WAIT = 1.0  # seconds a legs request waits for pricing before answering with what's priced so far
 
 app = FastAPI(title="Safe Parlay Indicator", docs_url="/api/docs", openapi_url="/api/openapi.json")
 _boards: "OrderedDict[str, Board]" = OrderedDict()
@@ -103,20 +104,27 @@ def params(
 P = Annotated[Params, Depends(params)]
 
 
-def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(all legs passing the always-on and hide filters, the legs shown for the pill/game selection)."""
+def scored(b: Board, p: Params, wait: float = 0.0) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """(legs passing the always-on and hide filters, the legs shown for the pill/game selection, pricing progress).
+
+    Order books are read in the background, best legs first; only legs whose book has been read (or failed,
+    "price unverified") are returned, so the board fills in as pricing goes. `wait`: seconds to wait first."""
     df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier],
                  near_miss={"PTS": p.nm_pts, "REB": p.nm_reb, "AST": p.nm_ast, "3PM": p.nm_3pm})
     if not len(df):
-        return df, df
+        return df, df, {"done": 0, "total": 0}
     df = add_flags(df, games=b.games, played_yesterday=b.played_yesterday, minutes_ratio=p.mins_ratio,
                    minutes_max_std=p.mins_std, blowout_threshold=p.blowout, projection_margin=p.proj_margin,
                    injury_statuses=p.inj)
     ranked = apply_filters(filter_and_rank(df, min_streak=p.min_streak, max_price=p.max_price,
                                            stats=config.STATS, rank_by=p.rank_by), p.hide).reset_index(drop=True)
-    # price the legs that passed at the fill for the stake (order books fetched once per refresh)
-    b.ensure_books(ranked.market_slug)
-    ranked = with_fills(ranked, b.books, stake=p.stake, theta=config.FEE_TIERS[p.tier], rank_by=p.rank_by)
+    # price the legs that passed at the fill for the stake (each order book read once per refresh)
+    b.price(ranked.market_slug, wait=wait)
+    pricing = {"done": int(ranked.market_slug.isin(b.books).sum()), "total": len(ranked)}
+    ranked = with_fills(ranked[ranked.market_slug.isin(b.books)], b.books, stake=p.stake,
+                        theta=config.FEE_TIERS[p.tier], rank_by=p.rank_by)
+    if not len(ranked):
+        return ranked, ranked, pricing
     ranked = ranked.assign(last10=[[bool(x >= ln) for x in xs[:10]] for xs, ln in zip(ranked.recent, ranked.line)])
     shown = ranked if p.stat == "All" else ranked[ranked.stat == p.stat]
     if p.game:
@@ -124,7 +132,7 @@ def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
         shown = shown[shown.team.isin([away, home]) & shown.opponent.isin([away, home])]
     shown = shown.reset_index(drop=True)
     shown = shown.assign(best=best_leg_per_game(shown, p.rank_by) if p.best else False)
-    return ranked, shown
+    return ranked, shown, pricing
 
 
 LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "line", "ask", "bid", "spread", "fee",
@@ -141,7 +149,8 @@ def _legs(df: pd.DataFrame) -> list[dict]:
 
 
 def _row(b: Board, p: Params, slug: str) -> pd.Series:
-    ranked, _ = scored(b, p)
+    b.ensure_books([slug])  # this leg must be priced even if background pricing hasn't reached it
+    ranked, _, _ = scored(b, p)
     hit = ranked[ranked.market_slug == slug] if len(ranked) else ranked
     if not len(hit):  # leg filtered out by the current settings: score it without the filters
         df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier])
@@ -222,12 +231,14 @@ def board_summary(board_id: str):
 @app.get("/api/boards/{board_id}/legs")
 def legs(board_id: str, p: P):
     b = _board(board_id)
-    ranked, shown = scored(b, p)
+    ranked, shown, pricing = scored(b, p, wait=LEGS_WAIT)
     # Featured: best leg that isn't Out, has a verified (order-book) price and a positive edge; else none.
+    # Only picked once every leg is priced, so it can't change under the user.
+    done = pricing["done"] == pricing["total"]
     top = ranked[(ranked.injury != "Out") & ranked.book_error.isna() & (pd.to_numeric(ranked[p.rank_by]) > 0)] if len(ranked) else ranked
-    featured = top.head(1)
-    return {"total_matched": len(b.matches), "passing": len(ranked), "legs": _legs(shown),
-            "featured": (_legs(featured) or [None])[0]}
+    featured = top.head(1) if done else top.head(0)
+    return {"total_matched": len(b.matches), "passing": pricing["total"], "legs": _legs(shown),
+            "featured": (_legs(featured) or [None])[0], "pricing": pricing}
 
 
 @app.get("/api/boards/{board_id}/legs/{slug}")
@@ -290,7 +301,13 @@ def _build_frontend() -> None:
 
 
 if __name__ == "__main__":
+    import logging
+
     import uvicorn
+
+    # pricing log: legs to price, each /book call's time, 429 waits, failures (spi.pricing, spi.polymarket)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s", datefmt="%H:%M:%S")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per request drowns the pricing log
 
     if "--no-build" not in sys.argv:
         _build_frontend()

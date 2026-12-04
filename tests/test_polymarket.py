@@ -130,6 +130,7 @@ def test_get_honors_retry_after_then_succeeds(monkeypatch):
     from spi.sources import polymarket as pm
     sleeps, calls = [], []
     monkeypatch.setattr(pm.time, "sleep", sleeps.append)
+    monkeypatch.setattr(pm, "_pause_until", 0.0)
 
     def handler(req):
         calls.append(1)
@@ -139,18 +140,19 @@ def test_get_honors_retry_after_then_succeeds(monkeypatch):
 
     client = httpx.Client(base_url="https://g", transport=httpx.MockTransport(handler))
     assert pm._get(client, "/x") == {"ok": True}
-    assert sleeps == [10.0, 10.0]
+    assert sleeps == [pytest.approx(10.0, abs=0.1)] * 2  # the shared pause, set from Retry-After
 
 
 def test_get_caps_wait_and_gives_up(monkeypatch):
     from spi.sources import polymarket as pm
     sleeps = []
     monkeypatch.setattr(pm.time, "sleep", sleeps.append)
+    monkeypatch.setattr(pm, "_pause_until", 0.0)
     client = httpx.Client(base_url="https://g", transport=httpx.MockTransport(
         lambda req: httpx.Response(429, headers={"Retry-After": "600"}, json={})))
     with pytest.raises(httpx.HTTPStatusError):
         pm._get(client, "/x")
-    assert sleeps == [15, 15, 15]  # capped, and no pointless sleep after the last try
+    assert sleeps == [pytest.approx(10.0, abs=0.1)] * 3  # capped at MAX_RETRY_WAIT; no sleep after the last try
 
 
 def test_parse_book_levels_sorted_best_first():
