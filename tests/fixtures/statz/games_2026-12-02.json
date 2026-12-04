@@ -1,0 +1,342 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "NBA Games - Dec 2",
+  "subtitle": "Wednesday, December 2, 2026 · New York time (ET)",
+  "panels": [
+   {
+    "key": "games",
+    "title": "Games",
+    "subtitle": "Statz model win probability for the projected winner",
+    "unit": "percent",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "MEM @ DET",
+      "detail": "Final: MEM 110, DET 103",
+      "value": 58.4,
+      "sub": "DET win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/DET.png",
+      "url": "https://statz.ai/nba/games/detroit-pistons-vs-memphis-grizzlies-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1654,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "MEM",
+       "name": "Memphis Grizzlies",
+       "score": 110,
+       "statz_projected_points": 106.8,
+       "statz_win_probability": 41.6
+      },
+      "home": {
+       "abbr": "DET",
+       "name": "Detroit Pistons",
+       "score": 103,
+       "statz_projected_points": 111.2,
+       "statz_win_probability": 58.4
+      }
+     },
+     {
+      "rank": 2,
+      "name": "DEN @ PHI",
+      "detail": "Final: DEN 114, PHI 94",
+      "value": 51.2,
+      "sub": "DEN win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-denver-nuggets-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1655,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "DEN",
+       "name": "Denver Nuggets",
+       "score": 114,
+       "statz_projected_points": 106.4,
+       "statz_win_probability": 51.2
+      },
+      "home": {
+       "abbr": "PHI",
+       "name": "Philadelphia 76ers",
+       "score": 94,
+       "statz_projected_points": 115.9,
+       "statz_win_probability": 48.8
+      }
+     },
+     {
+      "rank": 3,
+      "name": "CHA @ BOS",
+      "detail": "Final: CHA 95, BOS 107",
+      "value": 75.0,
+      "sub": "CHA win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/BOS.png",
+      "url": "https://statz.ai/nba/games/boston-celtics-vs-charlotte-hornets-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1656,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "CHA",
+       "name": "Charlotte Hornets",
+       "score": 95,
+       "statz_projected_points": 117.5,
+       "statz_win_probability": 75.0
+      },
+      "home": {
+       "abbr": "BOS",
+       "name": "Boston Celtics",
+       "score": 107,
+       "statz_projected_points": 106.5,
+       "statz_win_probability": 25.0
+      }
+     },
+     {
+      "rank": 4,
+      "name": "ORL @ DAL",
+      "detail": "Final: ORL 119, DAL 124",
+      "value": 62.8,
+      "sub": "DAL win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/games/dallas-mavericks-vs-orlando-magic-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1657,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "ORL",
+       "name": "Orlando Magic",
+       "score": 119,
+       "statz_projected_points": 104.3,
+       "statz_win_probability": 37.2
+      },
+      "home": {
+       "abbr": "DAL",
+       "name": "Dallas Mavericks",
+       "score": 124,
+       "statz_projected_points": 109.9,
+       "statz_win_probability": 62.8
+      }
+     },
+     {
+      "rank": 5,
+      "name": "NYK @ MIL",
+      "detail": "Final: NYK 104, MIL 92",
+      "value": 56.7,
+      "sub": "NYK win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/MIL.png",
+      "url": "https://statz.ai/nba/games/milwaukee-bucks-vs-new-york-knicks-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1658,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "NYK",
+       "name": "New York Knicks",
+       "score": 104,
+       "statz_projected_points": 113.5,
+       "statz_win_probability": 56.7
+      },
+      "home": {
+       "abbr": "MIL",
+       "name": "Milwaukee Bucks",
+       "score": 92,
+       "statz_projected_points": 115.3,
+       "statz_win_probability": 43.3
+      }
+     },
+     {
+      "rank": 6,
+      "name": "LAL @ NOP",
+      "detail": "Final: LAL 92, NOP 115",
+      "value": 60.3,
+      "sub": "LAL win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/NOP.png",
+      "url": "https://statz.ai/nba/games/new-orleans-pelicans-vs-los-angeles-lakers-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1659,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "LAL",
+       "name": "Los Angeles Lakers",
+       "score": 92,
+       "statz_projected_points": 115.2,
+       "statz_win_probability": 60.3
+      },
+      "home": {
+       "abbr": "NOP",
+       "name": "New Orleans Pelicans",
+       "score": 115,
+       "statz_projected_points": 109.3,
+       "statz_win_probability": 39.7
+      }
+     },
+     {
+      "rank": 7,
+      "name": "BKN @ OKC",
+      "detail": "Final: BKN 100, OKC 102",
+      "value": 72.6,
+      "sub": "OKC win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/OKC.png",
+      "url": "https://statz.ai/nba/games/oklahoma-city-thunder-vs-brooklyn-nets-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1660,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "BKN",
+       "name": "Brooklyn Nets",
+       "score": 100,
+       "statz_projected_points": 116.6,
+       "statz_win_probability": 27.4
+      },
+      "home": {
+       "abbr": "OKC",
+       "name": "Oklahoma City Thunder",
+       "score": 102,
+       "statz_projected_points": 109.2,
+       "statz_win_probability": 72.6
+      }
+     },
+     {
+      "rank": 8,
+      "name": "SAC @ PHX",
+      "detail": "Final: SAC 117, PHX 105",
+      "value": 68.3,
+      "sub": "SAC win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/PHX.png",
+      "url": "https://statz.ai/nba/games/phoenix-suns-vs-sacramento-kings-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1661,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "SAC",
+       "name": "Sacramento Kings",
+       "score": 117,
+       "statz_projected_points": 119.8,
+       "statz_win_probability": 68.3
+      },
+      "home": {
+       "abbr": "PHX",
+       "name": "Phoenix Suns",
+       "score": 105,
+       "statz_projected_points": 120.5,
+       "statz_win_probability": 31.7
+      }
+     },
+     {
+      "rank": 9,
+      "name": "MIN @ LAC",
+      "detail": "Final: MIN 107, LAC 122",
+      "value": 52.6,
+      "sub": "MIN win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/LAC.png",
+      "url": "https://statz.ai/nba/games/la-clippers-vs-minnesota-timberwolves-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1662,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "MIN",
+       "name": "Minnesota Timberwolves",
+       "score": 107,
+       "statz_projected_points": 112.7,
+       "statz_win_probability": 52.6
+      },
+      "home": {
+       "abbr": "LAC",
+       "name": "LA Clippers",
+       "score": 122,
+       "statz_projected_points": 117.6,
+       "statz_win_probability": 47.4
+      }
+     },
+     {
+      "rank": 10,
+      "name": "IND @ ATL",
+      "detail": "Final: IND 94, ATL 104",
+      "value": 63.6,
+      "sub": "IND win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/games/atlanta-hawks-vs-indiana-pacers-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1663,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "IND",
+       "name": "Indiana Pacers",
+       "score": 94,
+       "statz_projected_points": 117.7,
+       "statz_win_probability": 63.6
+      },
+      "home": {
+       "abbr": "ATL",
+       "name": "Atlanta Hawks",
+       "score": 104,
+       "statz_projected_points": 113.1,
+       "statz_win_probability": 36.4
+      }
+     },
+     {
+      "rank": 11,
+      "name": "TOR @ SAS",
+      "detail": "Final: TOR 118, SAS 125",
+      "value": 67.4,
+      "sub": "SAS win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/games/san-antonio-spurs-vs-toronto-raptors-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1666,
+      "date": "2026-12-02",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "TOR",
+       "name": "Toronto Raptors",
+       "score": 118,
+       "statz_projected_points": 118.1,
+       "statz_win_probability": 32.6
+      },
+      "home": {
+       "abbr": "SAS",
+       "name": "San Antonio Spurs",
+       "score": 125,
+       "statz_projected_points": 113.2,
+       "statz_win_probability": 67.4
+      }
+     }
+    ]
+   }
+  ],
+  "note": "Projected scores and win probabilities are Statz model estimates, not certainties.",
+  "link": {
+   "label": "Schedule and results on Statz",
+   "url": "https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "timezone": {
+   "zone": "America/New_York",
+   "label": "ET"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "NBA Games - Dec 2 - Wednesday, December 2, 2026 · New York time (ET)\n\nGames (Statz model win probability for the projected winner):\n1. MEM @ DET - 58.4% (Final: MEM 110, DET 103)\n2. DEN @ PHI - 51.2% (Final: DEN 114, PHI 94)\n3. CHA @ BOS - 75% (Final: CHA 95, BOS 107)\n4. ORL @ DAL - 62.8% (Final: ORL 119, DAL 124)\n5. NYK @ MIL - 56.7% (Final: NYK 104, MIL 92)\n(11 rows in full in the structured result)\n\nProjected scores and win probabilities are Statz model estimates, not certainties.\n\nSchedule and results on Statz: https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "isError": true,
+ "structuredContent": null,
+ "content": [
+  {
+   "type": "text",
+   "text": "No NBA player on Statz matches 'Not A Real Player Zzz'. Call search with part of the name to find the player's slug.",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "Statz Projections - Projected points",
+  "subtitle": "Friday, December 4, 2026 · Statz model",
+  "panels": [
+   {
+    "key": "points",
+    "title": "Projected points",
+    "subtitle": "Statz model projection per player",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "Bastien Oyelaran",
+      "detail": "SAS @ DAL · 11.8 reb · 3.9 ast",
+      "value": 26.4,
+      "image": "https://example.com/synthetic-headshots/bastien-oyelaran.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/bastien-oyelaran?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "bastien-oyelaran",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 26.4,
+       "reb": 11.8,
+       "ast": 3.9,
+       "fg3m": 1.7,
+       "stl": 1.2,
+       "blk": 2.9
+      }
+     },
+     {
+      "rank": 2,
+      "name": "Tobin Jarrow",
+      "detail": "PHI @ ATL · 9.2 reb · 4 ast",
+      "value": 24.8,
+      "image": "https://example.com/synthetic-headshots/tobin-jarrow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/tobin-jarrow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "tobin-jarrow",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 24.8,
+       "reb": 9.2,
+       "ast": 4.0,
+       "fg3m": 2.2,
+       "stl": 1.0,
+       "blk": 0.6
+      }
+     },
+     {
+      "rank": 3,
+      "name": "Xan Yardley",
+      "detail": "SAS @ DAL · 5.6 reb · 6.6 ast",
+      "value": 24.7,
+      "image": "https://example.com/synthetic-headshots/xan-yardley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/xan-yardley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "xan-yardley",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 24.7,
+       "reb": 5.6,
+       "ast": 6.6,
+       "fg3m": 1.1,
+       "stl": 1.5,
+       "blk": 1.3
+      }
+     },
+     {
+      "rank": 4,
+      "name": "Jory Farrow",
+      "detail": "ATL vs PHI · 3.7 reb · 5 ast",
+      "value": 24.0,
+      "image": "https://example.com/synthetic-headshots/jory-farrow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/jory-farrow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "jory-farrow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 24.0,
+       "reb": 3.7,
+       "ast": 5.0,
+       "fg3m": 2.1,
+       "stl": 0.3,
+       "blk": 0.1
+      }
+     },
+     {
+      "rank": 5,
+      "name": "Yorick Ingram",
+      "detail": "SAS @ DAL · 5.1 reb · 5.2 ast",
+      "value": 23.9,
+      "image": "https://example.com/synthetic-headshots/yorick-ingram.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/yorick-ingram?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "yorick-ingram",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 23.9,
+       "reb": 5.1,
+       "ast": 5.2,
+       "fg3m": 0.4,
+       "stl": 1.8,
+       "blk": 1.5
+      }
+     },
+     {
+      "rank": 6,
+      "name": "Dorian Pike",
+      "detail": "ATL vs PHI · 8 reb · 6.3 ast",
+      "value": 22.5,
+      "image": "https://example.com/synthetic-headshots/dorian-pike.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/dorian-pike?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "dorian-pike",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 22.5,
+       "reb": 8.0,
+       "ast": 6.3,
+       "fg3m": 1.8,
+       "stl": 0.3,
+       "blk": 0.1
+      }
+     },
+     {
+      "rank": 7,
+      "name": "Wynn Corbin",
+      "detail": "DAL vs SAS · 2.3 reb · 6.3 ast",
+      "value": 22.4,
+      "image": "https://example.com/synthetic-headshots/wynn-corbin.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/wynn-corbin?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "wynn-corbin",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 22.4,
+       "reb": 2.3,
+       "ast": 6.3,
+       "fg3m": 1.1,
+       "stl": 1.3,
+       "blk": 0.9
+      }
+     },
+     {
+      "rank": 8,
+      "name": "Yorick Lowell",
+      "detail": "PHI @ ATL · 7.1 reb · 5.1 ast",
+      "value": 22.2,
+      "image": "https://example.com/synthetic-headshots/yorick-lowell.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/yorick-lowell?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "yorick-lowell",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 22.2,
+       "reb": 7.1,
+       "ast": 5.1,
+       "fg3m": 2.0,
+       "stl": 1.8,
+       "blk": 0.6
+      }
+     },
+     {
+      "rank": 9,
+      "name": "Kellan Calloway",
+      "detail": "PHI @ ATL · 5.6 reb · 3.6 ast",
+      "value": 21.8,
+      "image": "https://example.com/synthetic-headshots/kellan-calloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/kellan-calloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "kellan-calloway",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 21.8,
+       "reb": 5.6,
+       "ast": 3.6,
+       "fg3m": 0.7,
+       "stl": 1.4,
+       "blk": 1.1
+      }
+     },
+     {
+      "rank": 10,
+      "name": "Orrin Prescott",
+      "detail": "DAL vs SAS · 7.6 reb · 1.2 ast",
+      "value": 21.5,
+      "image": "https://example.com/synthetic-headshots/orrin-prescott.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/orrin-prescott?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "orrin-prescott",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 21.5,
+       "reb": 7.6,
+       "ast": 1.2,
+       "fg3m": 2.5,
+       "stl": 0.8,
+       "blk": 1.5
+      }
+     },
+     {
+      "rank": 11,
+      "name": "Hart Galloway",
+      "detail": "PHI @ ATL · 2.4 reb · 5.3 ast",
+      "value": 20.6,
+      "image": "https://example.com/synthetic-headshots/hart-galloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/hart-galloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "hart-galloway",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 20.6,
+       "reb": 2.4,
+       "ast": 5.3,
+       "fg3m": 1.5,
+       "stl": 1.7,
+       "blk": 1.4
+      }
+     },
+     {
+      "rank": 12,
+      "name": "Nash Stroud",
+      "detail": "SAS @ DAL · 9.1 reb · 3.7 ast",
+      "value": 20.6,
+      "image": "https://example.com/synthetic-headshots/nash-stroud.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/nash-stroud?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "nash-stroud",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 20.6,
+       "reb": 9.1,
+       "ast": 3.7,
+       "fg3m": 2.2,
+       "stl": 0.8,
+       "blk": 1.6
+      }
+     },
+     {
+      "rank": 13,
+      "name": "Otis Oakley",
+      "detail": "ATL vs PHI · 9.2 reb · 4.6 ast",
+      "value": 20.4,
+      "image": "https://example.com/synthetic-headshots/otis-oakley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/otis-oakley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "otis-oakley",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 20.4,
+       "reb": 9.2,
+       "ast": 4.6,
+       "fg3m": 0.6,
+       "stl": 1.0,
+       "blk": 0.2
+      }
+     },
+     {
+      "rank": 14,
+      "name": "Linus Oakley",
+      "detail": "SAS @ DAL · 8.9 reb · 5.6 ast",
+      "value": 19.0,
+      "image": "https://example.com/synthetic-headshots/linus-oakley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/linus-oakley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "linus-oakley",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 19.0,
+       "reb": 8.9,
+       "ast": 5.6,
+       "fg3m": 2.8,
+       "stl": 1.2,
+       "blk": 1.1
+      }
+     },
+     {
+      "rank": 15,
+      "name": "Xan Abernethy",
+      "detail": "DAL vs SAS · 1.6 reb · 3.2 ast",
+      "value": 19.0,
+      "image": "https://example.com/synthetic-headshots/xan-abernethy.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/xan-abernethy?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "xan-abernethy",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 19.0,
+       "reb": 1.6,
+       "ast": 3.2,
+       "fg3m": 2.1,
+       "stl": 1.6,
+       "blk": 0.3
+      }
+     },
+     {
+      "rank": 16,
+      "name": "Soren Uxley",
+      "detail": "DAL vs SAS · 9.5 reb · 0.8 ast",
+      "value": 18.1,
+      "image": "https://example.com/synthetic-headshots/soren-uxley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/soren-uxley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "soren-uxley",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 18.1,
+       "reb": 9.5,
+       "ast": 0.8,
+       "fg3m": 2.0,
+       "stl": 0.5,
+       "blk": 0.1
+      }
+     },
+     {
+      "rank": 17,
+      "name": "Vance Holloway",
+      "detail": "DAL vs SAS · 6.8 reb · 0.9 ast",
+      "value": 17.7,
+      "image": "https://example.com/synthetic-headshots/vance-holloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/vance-holloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "vance-holloway",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 17.7,
+       "reb": 6.8,
+       "ast": 0.9,
+       "fg3m": 0.6,
+       "stl": 0.7,
+       "blk": 1.3
+      }
+     },
+     {
+      "rank": 18,
+      "name": "Keon Galloway",
+      "detail": "DAL vs SAS · 6.8 reb · 3.5 ast",
+      "value": 15.6,
+      "image": "https://example.com/synthetic-headshots/keon-galloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/players/keon-galloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "keon-galloway",
+      "team": "DAL",
+      "opponent": "SAS",
+      "statz_projected": {
+       "pts": 15.6,
+       "reb": 6.8,
+       "ast": 3.5,
+       "fg3m": 1.9,
+       "stl": 1.5,
+       "blk": 0.5
+      }
+     },
+     {
+      "rank": 19,
+      "name": "Marcus Hale",
+      "detail": "PHI @ ATL · 3.2 reb · 5.1 ast",
+      "value": 15.4,
+      "image": "https://example.com/synthetic-headshots/marcus-hale.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/marcus-hale?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "marcus-hale",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 15.4,
+       "reb": 3.2,
+       "ast": 5.1,
+       "fg3m": 1.0,
+       "stl": 1.2,
+       "blk": 1.6
+      }
+     },
+     {
+      "rank": 20,
+      "name": "Cosmo Sallow",
+      "detail": "ATL vs PHI · 4.2 reb · 4.5 ast",
+      "value": 13.0,
+      "image": "https://example.com/synthetic-headshots/cosmo-sallow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/cosmo-sallow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "cosmo-sallow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 13.0,
+       "reb": 4.2,
+       "ast": 4.5,
+       "fg3m": 2.5,
+       "stl": 1.4,
+       "blk": 1.5
+      }
+     },
+     {
+      "rank": 21,
+      "name": "Ivo Marlow",
+      "detail": "ATL vs PHI · 1.7 reb · 1 ast",
+      "value": 12.4,
+      "image": "https://example.com/synthetic-headshots/ivo-marlow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/ivo-marlow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "ivo-marlow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 12.4,
+       "reb": 1.7,
+       "ast": 1.0,
+       "fg3m": 1.0,
+       "stl": 0.3,
+       "blk": 0.7
+      }
+     },
+     {
+      "rank": 22,
+      "name": "Keon Delacroix",
+      "detail": "PHI @ ATL · 7.6 reb · 3.8 ast",
+      "value": 11.1,
+      "image": "https://example.com/synthetic-headshots/keon-delacroix.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/players/keon-delacroix?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "keon-delacroix",
+      "team": "PHI",
+      "opponent": "ATL",
+      "statz_projected": {
+       "pts": 11.1,
+       "reb": 7.6,
+       "ast": 3.8,
+       "fg3m": 2.5,
+       "stl": 0.6,
+       "blk": 0.5
+      }
+     },
+     {
+      "rank": 23,
+      "name": "Cael Ellery",
+      "detail": "ATL vs PHI · 8.1 reb · 2 ast",
+      "value": 10.4,
+      "image": "https://example.com/synthetic-headshots/cael-ellery.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/cael-ellery?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "cael-ellery",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 10.4,
+       "reb": 8.1,
+       "ast": 2.0,
+       "fg3m": 1.9,
+       "stl": 1.0,
+       "blk": 1.1
+      }
+     },
+     {
+      "rank": 24,
+      "name": "Ulric Kettering",
+      "detail": "SAS @ DAL · 5.9 reb · 4 ast",
+      "value": 7.1,
+      "image": "https://example.com/synthetic-headshots/ulric-kettering.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/ulric-kettering?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "ulric-kettering",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 7.1,
+       "reb": 5.9,
+       "ast": 4.0,
+       "fg3m": 2.3,
+       "stl": 1.5,
+       "blk": 0.5
+      }
+     },
+     {
+      "rank": 25,
+      "name": "Remy Uxley",
+      "detail": "SAS @ DAL · 3.9 reb · 6.4 ast",
+      "value": 5.4,
+      "image": "https://example.com/synthetic-headshots/remy-uxley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/SAS.png",
+      "url": "https://statz.ai/nba/players/remy-uxley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "remy-uxley",
+      "team": "SAS",
+      "opponent": "DAL",
+      "statz_projected": {
+       "pts": 5.4,
+       "reb": 3.9,
+       "ast": 6.4,
+       "fg3m": 2.7,
+       "stl": 0.5,
+       "blk": 0.3
+      }
+     }
+    ]
+   }
+  ],
+  "note": "Projections are Statz model estimates, not certainties.",
+  "link": {
+   "label": "Every player projection on Statz",
+   "url": "https://statz.ai/nba/projections/players?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "Statz Projections - Projected points - Friday, December 4, 2026 · Statz model\n\nProjected points (Statz model projection per player):\n1. Bastien Oyelaran - 26.4 (SAS @ DAL · 11.8 reb · 3.9 ast)\n2. Tobin Jarrow - 24.8 (PHI @ ATL · 9.2 reb · 4 ast)\n3. Xan Yardley - 24.7 (SAS @ DAL · 5.6 reb · 6.6 ast)\n4. Jory Farrow - 24 (ATL vs PHI · 3.7 reb · 5 ast)\n5. Yorick Ingram - 23.9 (SAS @ DAL · 5.1 reb · 5.2 ast)\n(25 rows in full in the structured result)\n\nProjections are Statz model estimates, not certainties.\n\nEvery player projection on Statz: https://statz.ai/nba/projections/players?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

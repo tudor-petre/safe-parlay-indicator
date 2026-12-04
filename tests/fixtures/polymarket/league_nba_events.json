@@ -1,0 +1,5047 @@
+{
+ "type": "sport",
+ "typeTitle": "Games",
+ "section": "general",
+ "sectionTitle": "Sport",
+ "events": [
+  {
+   "id": "287705",
+   "chatChannel": {
+    "id": "nba-uta-por-2026-12-03",
+    "type": "CHAT_CHANNEL_TYPE_MESSAGING",
+    "chatMemberCount": 27892
+   },
+   "ticker": "nba-uta-por-2026-12-03",
+   "slug": "nba-uta-por-2026-12-03",
+   "title": "UTA Jazz vs. POR Trail Blazers",
+   "description": "UTA Jazz vs. POR Trail Blazers",
+   "startDate": "2026-12-04T03:00:00Z",
+   "endDate": "2026-12-04T04:59:00Z",
+   "active": true,
+   "closed": false,
+   "archived": false,
+   "category": "sports",
+   "createdAt": "2026-11-19T05:00:24Z",
+   "updatedAt": "2026-12-04T04:23:06Z",
+   "startTime": "2026-12-04T03:00:00Z",
+   "seriesSlug": "nba-2025",
+   "score": "54-58",
+   "elapsed": "10:44",
+   "period": "Q3",
+   "live": true,
+   "ended": false,
+   "markets": [
+    {
+     "id": "2696083",
+     "question": "Who will win in the upcoming basketball event UTA Jazz vs POR Trail Blazers scheduled for December 4, 2026 at 3:00 AM UTC?",
+     "slug": "aec-nba-uta-por-2026-12-03",
+     "endDate": "2026-12-18T03:00:00Z",
+     "category": "sports",
+     "startDate": "2026-11-19T05:00:24Z",
+     "description": "This market will settle to the winner of the UTA Jazz vs POR Trail Blazers professional basketball game scheduled for December 3, 2026 at 10:00PM ET (as of the listing of the event's first instrument). Overtime is included if played. If the game is delayed, postponed, suspended or otherwise rescheduled to a date and time not within two days of the originally scheduled date and time, the market will settle to the last fair market price. Outcome sourced from the relevant governing body.",
+     "active": true,
+     "marketType": "moneyline",
+     "closed": false,
+     "createdAt": "2026-11-19T05:00:24Z",
+     "updatedAt": "2026-12-04T04:22:57Z",
+     "archived": false,
+     "orderPriceMinTickSize": 0.01,
+     "gameStartTime": "2026-12-04T03:00:00Z",
+     "manualActivation": false,
+     "sportsMarketType": "basketball_team_full_game_winner",
+     "marketSides": [
+      {
+       "id": "5391548",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-uta-por-2026-12-03",
+       "createdAt": "2026-11-19T05:00:24Z",
+       "updatedAt": "2026-11-19T05:00:24Z",
+       "description": "Jazz",
+       "price": "0.2000",
+       "marketId": 2696083,
+       "long": true,
+       "teamId": 35,
+       "team": {
+        "id": 35,
+        "name": "Utah Jazz",
+        "abbreviation": "uta",
+        "league": "nba",
+        "record": "5-17",
+        "logo": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+        "alias": "Utah Jazz",
+        "safeName": "Jazz",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+        "colorPrimary": "#4f0190",
+        "providerId": 17,
+        "ordering": "away",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+        "displayAbbreviation": "UTA",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "17"
+         },
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ece50-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "7C902BB2E272"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-uta/UTA_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-uta/UTA_dark_inset6.png",
+        "color": {
+         "light": "#4F0190",
+         "dark": "#743CC7"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.2100",
+        "currency": "USD"
+       },
+       "tradable": true
+      },
+      {
+       "id": "5391549",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-uta-por-2026-12-03",
+       "createdAt": "2026-11-19T05:00:24Z",
+       "updatedAt": "2026-11-19T05:00:24Z",
+       "description": "Trail Blazers",
+       "price": "0.2100",
+       "marketId": 2696083,
+       "long": false,
+       "teamId": 31,
+       "team": {
+        "id": 31,
+        "name": "Portland Trail Blazers",
+        "abbreviation": "por",
+        "league": "nba",
+        "record": "14-7",
+        "logo": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+        "alias": "Portland Trail Blazers",
+        "safeName": "Trail Blazers",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+        "colorPrimary": "#d02131",
+        "providerId": 19,
+        "ordering": "home",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+        "displayAbbreviation": "POR",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "19"
+         },
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ed056-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "0054C2679F77"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-por/POR_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-por/POR_dark_inset6.png",
+        "color": {
+         "light": "#D02131",
+         "dark": "#D3493F"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.8",
+        "currency": "USD"
+       },
+       "tradable": true
+      }
+     ],
+     "outcomes": "[\"Jazz\",\"Trail Blazers\"]",
+     "outcomePrices": "[\"0.2000\",\"0.2100\"]",
+     "ep3Status": "OPEN",
+     "status": "MARKET_STATUS_OPEN",
+     "assetPriceTerms": null,
+     "sportsMarketTypeV2": "SPORTS_MARKET_TYPE_MONEYLINE",
+     "hidden": false,
+     "tags": [],
+     "title": "Utah Jazz vs Portland Trail Blazers",
+     "feeCoefficient": 0.11,
+     "bestBidQuote": {
+      "value": "0.2000",
+      "currency": "USD"
+     },
+     "bestAskQuote": {
+      "value": "0.2100",
+      "currency": "USD"
+     },
+     "titleShort": "UTA vs POR",
+     "ep3SyncedAt": "2026-11-19T05:00:24Z",
+     "minimumTradeQty": 0.01,
+     "comboEnabled": true,
+     "politics": null,
+     "eventSubcategory": "BASKETBALL",
+     "singlesRfqConfig": {
+      "enabled": true,
+      "midpointDeviation": 0.2,
+      "minOrderValueUsd": 500,
+      "maxQuoteAgeSeconds": 30,
+      "quoteWindows": [
+       {
+        "windowMs": "400"
+       }
+      ],
+      "ruleName": "singles-rfq-half-markets",
+      "version": "singles-half-markets-v3"
+     },
+     "contractTermsUrl": "https://www.polymarketexchange.com/files/product-terms/AEC.pdf"
+    }
+   ],
+   "gameId": 20024217,
+   "sportradarGameId": "b3f8cd51-6029-466f-b6b7-f78a296ac7f6",
+   "eventState": {
+    "id": 147685277,
+    "gameId": 20024217,
+    "sportradarGameId": "b3f8cd51-6029-466f-b6b7-f78a296ac7f6",
+    "type": "basketball",
+    "createdAt": "2026-12-03T04:01:28.699254Z",
+    "updatedAt": "2026-12-04T04:23:06.251928Z",
+    "score": "54-58",
+    "elapsed": "10:44",
+    "period": "Q3",
+    "live": true,
+    "ended": false,
+    "mainSpreadLine": 8.5,
+    "mainTotalLine": 223.5,
+    "marketGroupStats": [
+     {
+      "marketGroupId": "game-lines/spread/full-game",
+      "line": 8.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/full-game",
+      "line": 223.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-half",
+      "line": 5.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-quarter",
+      "line": 2.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-quarter",
+      "line": 55.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/2nd-quarter",
+      "line": 2.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/2nd-quarter",
+      "line": 54.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/3rd-quarter",
+      "line": 2.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/3rd-quarter",
+      "line": 59.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/4th-quarter",
+      "line": 1.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/4th-quarter",
+      "line": 56.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-half",
+      "line": 110.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/2nd-half",
+      "line": 4.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/2nd-half",
+      "line": 115.5
+     }
+    ],
+    "periodScores": [
+     {
+      "number": 1,
+      "type": "PERIOD_SCORE_TYPE_REGULATION",
+      "label": "Q1",
+      "scores": [
+       {
+        "competitorId": "31",
+        "score": 13
+       },
+       {
+        "competitorId": "35",
+        "score": 23
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "type": "PERIOD_SCORE_TYPE_REGULATION",
+      "label": "Q2",
+      "scores": [
+       {
+        "competitorId": "31",
+        "score": 40
+       },
+       {
+        "competitorId": "35",
+        "score": 29
+       }
+      ]
+     },
+     {
+      "number": 3,
+      "type": "PERIOD_SCORE_TYPE_REGULATION",
+      "label": "Q3",
+      "scores": [
+       {
+        "competitorId": "31",
+        "score": 5
+       },
+       {
+        "competitorId": "35",
+        "score": 2
+       }
+      ]
+     }
+    ],
+    "eventId": 287705
+   },
+   "participants": [],
+   "hidden": false,
+   "tags": [
+    {
+     "id": "2",
+     "label": "Sports",
+     "slug": "sports",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/sports.png"
+    },
+    {
+     "id": "3",
+     "label": "Games",
+     "slug": "games",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "5",
+     "label": "NBA",
+     "slug": "nba",
+     "createdAt": "2025-10-21T18:23:05Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+     "tradable": false,
+     "league": {
+      "id": 2,
+      "name": "NBA",
+      "sportId": 1,
+      "tagId": 5,
+      "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+      "resolution": "https://www.nba.com/",
+      "ordering": "away",
+      "activeSeriesId": 4,
+      "isOperational": true,
+      "automaticResolution": false,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "nba",
+      "abbreviation": "NBA"
+     },
+     "parentId": 11,
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "11",
+     "label": "Basketball",
+     "slug": "basketball",
+     "createdAt": "2026-03-05T18:30:42Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png",
+     "tradable": false,
+     "sport": {
+      "id": 1,
+      "name": "Basketball",
+      "tagId": 11,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "basketball",
+      "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png"
+     },
+     "subtags": [
+      {
+       "id": "5",
+       "label": "NBA",
+       "slug": "nba",
+       "createdAt": "2025-10-21T18:23:05Z",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+       "tradable": false,
+       "league": {
+        "id": 2,
+        "name": "NBA",
+        "sportId": 1,
+        "tagId": 5,
+        "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+        "resolution": "https://www.nba.com/",
+        "ordering": "away",
+        "activeSeriesId": 4,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-05T18:30:42Z",
+        "slug": "nba",
+        "abbreviation": "NBA"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "94",
+       "label": "WNBA",
+       "slug": "wnba",
+       "updatedAt": "2026-11-01T05:16:22Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/CBB/Polymarket_NCAAMB_SYRA_L%40320x320.png",
+       "tradable": false,
+       "league": {
+        "id": 28,
+        "name": "WNBA",
+        "sportId": 1,
+        "tagId": 94,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/wcbb.png",
+        "ordering": "away",
+        "activeSeriesId": 49,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-05-06T12:55:52Z",
+        "slug": "wnba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1359",
+       "label": "EuroLeague",
+       "slug": "eurolg",
+       "updatedAt": "2026-12-04T03:10:46Z",
+       "image": "https://static.polymarket.us/images/euroleague.png",
+       "tradable": false,
+       "league": {
+        "id": 255,
+        "name": "EuroLeague",
+        "sportId": 1,
+        "tagId": 1359,
+        "image": "https://static.polymarket.us/images/euroleague.png",
+        "ordering": "home",
+        "activeSeriesId": 340,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T19:46:10Z",
+        "slug": "eurolg"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1495",
+       "label": "CBA",
+       "slug": "cba",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://static.polymarket.us/images/Random/CBA.png",
+       "tradable": false,
+       "league": {
+        "id": 314,
+        "name": "China CBA",
+        "sportId": 1,
+        "tagId": 1495,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/cba.png",
+        "ordering": "home",
+        "activeSeriesId": 416,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T02:28:48Z",
+        "slug": "cba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "8",
+       "label": "CBB",
+       "slug": "cbb",
+       "createdAt": "2025-12-02T21:55:00Z",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/college_basketball_mens__blue__-_bigger_480.png",
+       "tradable": false,
+       "league": {
+        "id": 4,
+        "name": "CBB",
+        "sportId": 1,
+        "tagId": 8,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/NCAAMB.png",
+        "resolution": "https://www.ncaa.com/",
+        "ordering": "away",
+        "activeSeriesId": 7,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-05T18:30:42Z",
+        "slug": "cbb",
+        "abbreviation": "CBB"
+       },
+       "parentId": 11,
+       "subtags": [
+        {
+         "id": "1949",
+         "label": "Top 25",
+         "slug": "cbb-top-25",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1998",
+         "label": "D1",
+         "slug": "cbb-d1",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2009",
+         "label": "SEC",
+         "slug": "cbb-sec",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2014",
+         "label": "Big Ten",
+         "slug": "cbb-big-ten",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2017",
+         "label": "Big 12",
+         "slug": "cbb-big-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2002",
+         "label": "Big East",
+         "slug": "cbb-big-east",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2010",
+         "label": "ACC",
+         "slug": "cbb-acc",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2030",
+         "label": "Pac-12",
+         "slug": "cbb-pac-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2028",
+         "label": "Mountain West",
+         "slug": "cbb-mountain-west",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2000",
+         "label": "Atlantic 10",
+         "slug": "cbb-atlantic-10",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1999",
+         "label": "Big South",
+         "slug": "cbb-big-south",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2001",
+         "label": "Northeast",
+         "slug": "cbb-northeast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2003",
+         "label": "Mid Eastern Athletic",
+         "slug": "cbb-meac",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2004",
+         "label": "Big West",
+         "slug": "cbb-big-west",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2005",
+         "label": "American",
+         "slug": "cbb-aac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2006",
+         "label": "Horizon",
+         "slug": "cbb-horizon",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2007",
+         "label": "Summit League",
+         "slug": "cbb-summit-league",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2008",
+         "label": "Southland",
+         "slug": "cbb-southland",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2011",
+         "label": "West Coast",
+         "slug": "cbb-west-coast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2012",
+         "label": "Atlantic Sun",
+         "slug": "cbb-asun",
+         "updatedAt": "2026-12-04T03:39:51Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2013",
+         "label": "Southern",
+         "slug": "cbb-southern",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2015",
+         "label": "America East",
+         "slug": "cbb-america-east",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2016",
+         "label": "MAAC",
+         "slug": "cbb-maac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2018",
+         "label": "Patriot League",
+         "slug": "cbb-patriot-league",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2019",
+         "label": "Sun Belt",
+         "slug": "cbb-sun-belt",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2020",
+         "label": "Ivy",
+         "slug": "cbb-ivy",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2021",
+         "label": "Coastal Athletic Association",
+         "slug": "cbb-caa",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2022",
+         "label": "Mid-American",
+         "slug": "cbb-mid-american",
+         "updatedAt": "2026-12-03T02:42:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2023",
+         "label": "Southwestern Athletic",
+         "slug": "cbb-swac",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2024",
+         "label": "United Athletic",
+         "slug": "cbb-uac",
+         "updatedAt": "2026-12-04T03:10:46Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2025",
+         "label": "Conference USA",
+         "slug": "cbb-conference-usa",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2026",
+         "label": "Big Sky",
+         "slug": "cbb-big-sky",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2027",
+         "label": "Missouri Valley",
+         "slug": "cbb-missouri-valley",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2029",
+         "label": "Ohio Valley",
+         "slug": "cbb-ohio-valley",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1958",
+         "label": "410 Invitational",
+         "slug": "cbb-410-invitational",
+         "updatedAt": "2026-11-15T03:13:15Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2241",
+         "label": "Conference",
+         "slug": "cbb-conference",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2243",
+         "label": "Players Era 8",
+         "slug": "cbb-players-era-8",
+         "updatedAt": "2026-11-20T06:58:01Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2254",
+         "label": "Baha Mar Hoops Bahamas Championship",
+         "slug": "cbb-baha-mar-hoops-bahamas-championship",
+         "updatedAt": "2026-11-21T05:42:31Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2257",
+         "label": "U.S. Virgin Islands Paradise Jam",
+         "slug": "cbb-u-s-virgin-islands-paradise-jam",
+         "updatedAt": "2026-11-24T04:10:57Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2272",
+         "label": "Acrisure Series Pod 4",
+         "slug": "cbb-acrisure-series-pod-4",
+         "updatedAt": "2026-11-24T07:24:41Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2277",
+         "label": "Southwest Maui Invitational",
+         "slug": "cbb-southwest-maui-invitational",
+         "updatedAt": "2026-11-26T08:10:13Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2281",
+         "label": "Cancun Challenge",
+         "slug": "cbb-cancun-challenge",
+         "updatedAt": "2026-11-26T04:10:13Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2282",
+         "label": "Players Era 16",
+         "slug": "cbb-players-era-16",
+         "updatedAt": "2026-11-29T06:12:48Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2283",
+         "label": "Acrisure Series Pod 2",
+         "slug": "cbb-acrisure-series-pod-2",
+         "updatedAt": "2026-11-26T08:25:56Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2286",
+         "label": "Battle 4 Atlantis Championship Bracket",
+         "slug": "cbb-battle-4-atlantis-championship-bracket",
+         "updatedAt": "2026-11-28T03:13:52Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2289",
+         "label": "Rady Children's Invitational",
+         "slug": "cbb-rady-childrens-invitational",
+         "updatedAt": "2026-11-28T01:11:59Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        }
+       ],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1702",
+       "label": "BSKT Cup 3x3",
+       "slug": "bskt3x3",
+       "updatedAt": "2026-11-17T00:25:44Z",
+       "image": "https://static.polymarket.us/images/6734d5d86d31fd5cd9ee3b15_bskt-logo_Colorful_Chakra_Set_01_by_MissChatz-copy-3-min-1-.png",
+       "tradable": false,
+       "league": {
+        "id": 385,
+        "name": "BSKT Cup 3x3",
+        "sportId": 1,
+        "tagId": 1702,
+        "ordering": "home",
+        "activeSeriesId": 568,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-08T20:20:12Z",
+        "slug": "bskt3x3"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1341",
+       "label": "NBL",
+       "slug": "nbl",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/NBL_-Australia-_logo.svg.webp",
+       "tradable": false,
+       "league": {
+        "id": 250,
+        "name": "Australia NBL",
+        "sportId": 1,
+        "tagId": 1341,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/nbl.png",
+        "ordering": "home",
+        "activeSeriesId": 329,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-16T06:30:14Z",
+        "slug": "nbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1384",
+       "label": "LNB Elite",
+       "slug": "lnb",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnb.png",
+       "tradable": false,
+       "league": {
+        "id": 269,
+        "name": "France LNB Elite",
+        "sportId": 1,
+        "tagId": 1384,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnb.png",
+        "ordering": "home",
+        "activeSeriesId": 357,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:30:32Z",
+        "slug": "lnb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1388",
+       "label": "LBA",
+       "slug": "lba",
+       "updatedAt": "2026-12-03T15:27:56Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lba.png",
+       "tradable": false,
+       "league": {
+        "id": 271,
+        "name": "Italy LBA Serie A",
+        "sportId": 1,
+        "tagId": 1388,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lba.png",
+        "ordering": "home",
+        "activeSeriesId": 359,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:31:04Z",
+        "slug": "lba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1354",
+       "label": "Champions League",
+       "slug": "bcl",
+       "updatedAt": "2026-11-18T21:57:44Z",
+       "image": "https://static.polymarket.us/images/Champions-League.png",
+       "tradable": false,
+       "league": {
+        "id": 254,
+        "name": "Basketball Champions League",
+        "sportId": 1,
+        "tagId": 1354,
+        "ordering": "home",
+        "activeSeriesId": 337,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T15:26:00Z",
+        "slug": "bcl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1353",
+       "label": "LNBP",
+       "slug": "lnbp",
+       "updatedAt": "2026-11-23T03:41:23Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnbp.png",
+       "tradable": false,
+       "league": {
+        "id": 253,
+        "name": "LNBP",
+        "sportId": 1,
+        "tagId": 1353,
+        "ordering": "home",
+        "activeSeriesId": 336,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T15:25:58Z",
+        "slug": "lnbp"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "28",
+       "label": "WCBB",
+       "slug": "wcbb",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/college_basketball_womens__purple__-_bigger_480.png",
+       "tradable": false,
+       "league": {
+        "id": 17,
+        "name": "WCBB",
+        "sportId": 1,
+        "tagId": 28,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/wcbb.png",
+        "ordering": "away",
+        "activeSeriesId": 21,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-27T14:52:26Z",
+        "slug": "wcbb"
+       },
+       "parentId": 11,
+       "subtags": [
+        {
+         "id": "2031",
+         "label": "Top 25",
+         "slug": "wcbb-top-25",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2032",
+         "label": "D1",
+         "slug": "wcbb-d1",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2037",
+         "label": "SEC",
+         "slug": "wcbb-sec",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2040",
+         "label": "Big Ten",
+         "slug": "wcbb-big-ten",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2038",
+         "label": "Big 12",
+         "slug": "wcbb-big-12",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2034",
+         "label": "ACC",
+         "slug": "wcbb-acc",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2047",
+         "label": "Pac-12",
+         "slug": "wcbb-pac-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2061",
+         "label": "Big East",
+         "slug": "wcbb-big-east",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2033",
+         "label": "Coastal Athletic Association",
+         "slug": "wcbb-caa",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2035",
+         "label": "Conference USA",
+         "slug": "wcbb-conference-usa",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2036",
+         "label": "Southland",
+         "slug": "wcbb-southland",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2039",
+         "label": "Horizon",
+         "slug": "wcbb-horizon",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2041",
+         "label": "Atlantic 10",
+         "slug": "wcbb-atlantic-10",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2042",
+         "label": "Southern",
+         "slug": "wcbb-southern",
+         "updatedAt": "2026-12-03T23:12:00Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2043",
+         "label": "Ohio Valley",
+         "slug": "wcbb-ohio-valley",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2044",
+         "label": "West Coast",
+         "slug": "wcbb-west-coast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2045",
+         "label": "Atlantic Sun",
+         "slug": "wcbb-asun",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2046",
+         "label": "Northeast",
+         "slug": "wcbb-northeast",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2048",
+         "label": "Southwestern Athletic",
+         "slug": "wcbb-swac",
+         "updatedAt": "2026-12-04T03:10:46Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2049",
+         "label": "Mountain West",
+         "slug": "wcbb-mountain-west",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2050",
+         "label": "Mid Eastern Athletic",
+         "slug": "wcbb-meac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2051",
+         "label": "Big West",
+         "slug": "wcbb-big-west",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2052",
+         "label": "Mid-American",
+         "slug": "wcbb-mid-american",
+         "updatedAt": "2026-12-04T00:26:18Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2053",
+         "label": "MAAC",
+         "slug": "wcbb-maac",
+         "updatedAt": "2026-12-04T02:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2054",
+         "label": "American",
+         "slug": "wcbb-aac",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2055",
+         "label": "Missouri Valley",
+         "slug": "wcbb-missouri-valley",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2056",
+         "label": "America East",
+         "slug": "wcbb-america-east",
+         "updatedAt": "2026-12-04T01:41:40Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2057",
+         "label": "Big South",
+         "slug": "wcbb-big-south",
+         "updatedAt": "2026-12-04T00:12:08Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2058",
+         "label": "Ivy",
+         "slug": "wcbb-ivy",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2059",
+         "label": "Patriot League",
+         "slug": "wcbb-patriot-league",
+         "updatedAt": "2026-12-04T02:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2060",
+         "label": "Sun Belt",
+         "slug": "wcbb-sun-belt",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2062",
+         "label": "United Athletic",
+         "slug": "wcbb-uac",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2063",
+         "label": "Big Sky",
+         "slug": "wcbb-big-sky",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2064",
+         "label": "Summit League",
+         "slug": "wcbb-summit-league",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1959",
+         "label": "410 Invitational",
+         "slug": "wcbb-410-invitational",
+         "updatedAt": "2026-11-15T22:57:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2066",
+         "label": "Conference",
+         "slug": "wcbb-conference",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2071",
+         "label": "Great Alaska Shootout",
+         "slug": "wcbb-great-alaska-shootout",
+         "updatedAt": "2026-11-23T01:11:20Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2276",
+         "label": "Emerald Coast Classic",
+         "slug": "wcbb-emerald-coast-classic",
+         "updatedAt": "2026-11-24T21:42:37Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2288",
+         "label": "U.S. Virgin Islands Paradise Jam",
+         "slug": "wcbb-u-s-virgin-islands-paradise-jam",
+         "updatedAt": "2026-11-29T03:27:44Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2291",
+         "label": "FIU Thanksgiving Classic",
+         "slug": "wcbb-fiu-thanksgiving-classic",
+         "updatedAt": "2026-11-29T20:42:27Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2292",
+         "label": "Iona Turkey Tip-Off",
+         "slug": "wcbb-iona-turkey-tip-off",
+         "updatedAt": "2026-11-28T20:57:47Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2293",
+         "label": "Raising the B.A.R. Invitational",
+         "slug": "wcbb-raising-the-b-a-r-invitational",
+         "updatedAt": "2026-11-29T00:43:27Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2294",
+         "label": "Coconut Hoops",
+         "slug": "wcbb-coconut-hoops",
+         "updatedAt": "2026-11-30T01:56:30Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2305",
+         "label": "PowHER Player Classic",
+         "slug": "wcbb-powher-player-classic",
+         "updatedAt": "2026-11-29T21:42:40Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2312",
+         "label": "Lehigh Christmas City Classic",
+         "slug": "wcbb-lehigh-christmas-city-classic",
+         "updatedAt": "2026-11-30T00:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        }
+       ],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1537",
+       "label": "Korean Basketball League",
+       "slug": "kbl",
+       "updatedAt": "2026-12-04T03:54:35Z",
+       "league": {
+        "id": 323,
+        "name": "Korean Basketball League",
+        "sportId": 1,
+        "tagId": 1537,
+        "ordering": "home",
+        "activeSeriesId": 438,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-28T17:48:14Z",
+        "slug": "kbl",
+        "abbreviation": "kbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1386",
+       "label": "BSL",
+       "slug": "bsl",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bsl.png",
+       "tradable": false,
+       "league": {
+        "id": 270,
+        "name": "Turkey BSL",
+        "sportId": 1,
+        "tagId": 1386,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bsl.png",
+        "ordering": "home",
+        "activeSeriesId": 358,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:30:48Z",
+        "slug": "bsl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1497",
+       "label": "B.League Premier",
+       "slug": "jpbl",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/jpbl.png",
+       "league": {
+        "id": 315,
+        "name": "Japan B.League Premier",
+        "sportId": 1,
+        "tagId": 1497,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/jpbl.png",
+        "ordering": "home",
+        "activeSeriesId": 417,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T06:30:22Z",
+        "slug": "jpbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1648",
+       "label": "Adriatic ABA League",
+       "slug": "aba",
+       "updatedAt": "2026-12-03T22:12:42Z",
+       "league": {
+        "id": 374,
+        "name": "Adriatic ABA League",
+        "sportId": 1,
+        "tagId": 1648,
+        "ordering": "home",
+        "activeSeriesId": 555,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T16:05:18Z",
+        "slug": "aba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1347",
+       "label": "Germany BBL",
+       "slug": "bbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bbl.png",
+       "tradable": false,
+       "league": {
+        "id": 252,
+        "name": "Basketball Bundesliga",
+        "sportId": 1,
+        "tagId": 1347,
+        "ordering": "home",
+        "activeSeriesId": 331,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-16T18:05:39Z",
+        "slug": "bbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1405",
+       "label": "GBL",
+       "slug": "gbl",
+       "updatedAt": "2026-12-04T00:41:56Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/gbl.png",
+       "tradable": false,
+       "league": {
+        "id": 273,
+        "name": "Greece GBL",
+        "sportId": 1,
+        "tagId": 1405,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/gbl.png",
+        "ordering": "home",
+        "activeSeriesId": 361,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T06:30:23Z",
+        "slug": "gbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1382",
+       "label": "VTB United League",
+       "slug": "vtb",
+       "updatedAt": "2026-12-03T13:27:15Z",
+       "image": "https://static.polymarket.us/images/league-logos/vtb-ae04ce6da11f.png",
+       "league": {
+        "id": 266,
+        "name": "VTB United League",
+        "sportId": 1,
+        "tagId": 1382,
+        "ordering": "home",
+        "activeSeriesId": 356,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T00:10:08Z",
+        "slug": "vtb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "614",
+       "label": "ACB",
+       "slug": "acb",
+       "updatedAt": "2026-12-04T02:25:50Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/acb.png",
+       "tradable": false,
+       "league": {
+        "id": 74,
+        "name": "Spain Liga ACB",
+        "sportId": 1,
+        "tagId": 614,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/acb.png",
+        "ordering": "home",
+        "activeSeriesId": 345,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-07-06T23:14:40Z",
+        "slug": "acb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1390",
+       "label": "LKL",
+       "slug": "lkl",
+       "updatedAt": "2026-11-22T19:41:55Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lkl.png",
+       "tradable": false,
+       "league": {
+        "id": 272,
+        "name": "Lithuania LKL",
+        "sportId": 1,
+        "tagId": 1390,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lkl.png",
+        "ordering": "home",
+        "activeSeriesId": 360,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:31:19Z",
+        "slug": "lkl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1413",
+       "label": "Liga OTP banka",
+       "slug": "slnbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slnbl.jpg",
+       "league": {
+        "id": 275,
+        "name": "Slovenia Liga OTP banka",
+        "sportId": 1,
+        "tagId": 1413,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slnbl.jpg",
+        "ordering": "home",
+        "activeSeriesId": 363,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:46Z",
+        "slug": "slnbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1411",
+       "label": "Basketligaen",
+       "slug": "denbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/denbl.png",
+       "league": {
+        "id": 274,
+        "name": "Denmark Basketligaen",
+        "sportId": 1,
+        "tagId": 1411,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/denbl.png",
+        "ordering": "home",
+        "activeSeriesId": 362,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:43Z",
+        "slug": "denbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1415",
+       "label": "SBL",
+       "slug": "svkbl",
+       "updatedAt": "2026-12-03T17:42:50Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/svkbl.png",
+       "league": {
+        "id": 276,
+        "name": "Slovakia SBL",
+        "sportId": 1,
+        "tagId": 1415,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/svkbl.png",
+        "ordering": "home",
+        "activeSeriesId": 364,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:51Z",
+        "slug": "svkbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1417",
+       "label": "NB I/A",
+       "slug": "hunbl",
+       "updatedAt": "2026-11-21T19:42:34Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/hunbl.png",
+       "league": {
+        "id": 277,
+        "name": "Hungary NB I/A",
+        "sportId": 1,
+        "tagId": 1417,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/hunbl.png",
+        "ordering": "home",
+        "activeSeriesId": 365,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:58Z",
+        "slug": "hunbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1499",
+       "label": "SLB",
+       "slug": "slb",
+       "updatedAt": "2026-12-02T21:41:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slb.png",
+       "tradable": false,
+       "league": {
+        "id": 316,
+        "name": "British Super League Basketball",
+        "sportId": 1,
+        "tagId": 1499,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slb.png",
+        "ordering": "home",
+        "activeSeriesId": 418,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T06:30:33Z",
+        "slug": "slb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1649",
+       "label": "Czech NBL",
+       "slug": "cznbl",
+       "updatedAt": "2026-12-03T19:13:01Z",
+       "league": {
+        "id": 375,
+        "name": "Czech NBL",
+        "sportId": 1,
+        "tagId": 1649,
+        "ordering": "home",
+        "activeSeriesId": 556,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T16:05:18Z",
+        "slug": "cznbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1650",
+       "label": "Korisliiga",
+       "slug": "koris",
+       "updatedAt": "2026-12-02T18:57:09Z",
+       "league": {
+        "id": 376,
+        "name": "Korisliiga",
+        "sportId": 1,
+        "tagId": 1650,
+        "ordering": "home",
+        "activeSeriesId": 557,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T18:50:59Z",
+        "slug": "koris"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1500",
+       "label": "Italian Serie A2",
+       "slug": "ita2",
+       "updatedAt": "2026-10-31T22:02:55Z",
+       "league": {
+        "id": 317,
+        "name": "Italian Serie A2",
+        "sportId": 1,
+        "tagId": 1500,
+        "ordering": "home",
+        "activeSeriesId": 419,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T13:43:24Z",
+        "slug": "ita2"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1501",
+       "label": "Austrian Superliga",
+       "slug": "autbl",
+       "updatedAt": "2026-11-21T21:30:08Z",
+       "image": "https://static.polymarket.us/images/league-logos/autbl-2138daa1062c.png",
+       "league": {
+        "id": 318,
+        "name": "Austrian Superliga",
+        "sportId": 1,
+        "tagId": 1501,
+        "ordering": "home",
+        "activeSeriesId": 420,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T13:45:27Z",
+        "slug": "autbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1418",
+       "label": "Elite 2",
+       "slug": "fra2",
+       "updatedAt": "2026-12-04T01:26:45Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/fra.png",
+       "tradable": false,
+       "league": {
+        "id": 278,
+        "name": "France Elite 2",
+        "sportId": 1,
+        "tagId": 1418,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/fra.png",
+        "ordering": "home",
+        "activeSeriesId": 366,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:58:04Z",
+        "slug": "fra2"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1294",
+       "label": "FIBA Women's World Cup",
+       "slug": "fibawwc",
+       "updatedAt": "2026-09-13T21:04:36Z",
+       "league": {
+        "id": 233,
+        "name": "FIBA Women's World Cup",
+        "sportId": 1,
+        "tagId": 1294,
+        "ordering": "home",
+        "activeSeriesId": 307,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-11T22:28:26Z",
+        "slug": "fibawwc"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      }
+     ],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/basketball.png"
+    }
+   ],
+   "teams": [
+    {
+     "id": 35,
+     "name": "Utah Jazz",
+     "abbreviation": "uta",
+     "league": "nba",
+     "record": "5-17",
+     "logo": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+     "alias": "Utah Jazz",
+     "safeName": "Jazz",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+     "colorPrimary": "#4f0190",
+     "providerId": 17,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-uta/UTA_light_inset6.png",
+     "displayAbbreviation": "UTA",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "17"
+      },
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ece50-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "7C902BB2E272"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-uta/UTA_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-uta/UTA_dark_inset6.png",
+     "color": {
+      "light": "#4F0190",
+      "dark": "#743CC7"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    },
+    {
+     "id": 31,
+     "name": "Portland Trail Blazers",
+     "abbreviation": "por",
+     "league": "nba",
+     "record": "14-7",
+     "logo": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+     "alias": "Portland Trail Blazers",
+     "safeName": "Trail Blazers",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+     "colorPrimary": "#d02131",
+     "providerId": 19,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-por/POR_light_inset6.png",
+     "displayAbbreviation": "POR",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "19"
+      },
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ed056-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "0054C2679F77"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-por/POR_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-por/POR_dark_inset6.png",
+     "color": {
+      "light": "#D02131",
+      "dark": "#D3493F"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    }
+   ],
+   "metadata": {
+    "politics": null,
+    "gameState": {
+     "id": 147685277,
+     "gameId": 20024217,
+     "sportradarGameId": "b3f8cd51-6029-466f-b6b7-f78a296ac7f6",
+     "type": "basketball",
+     "createdAt": "2026-12-03T04:01:28.699254Z",
+     "updatedAt": "2026-12-04T04:23:06.251928Z",
+     "score": "54-58",
+     "elapsed": "10:44",
+     "period": "Q3",
+     "live": true,
+     "ended": false,
+     "mainSpreadLine": 8.5,
+     "mainTotalLine": 223.5,
+     "marketGroupStats": [
+      {
+       "marketGroupId": "game-lines/spread/full-game",
+       "line": 8.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/full-game",
+       "line": 223.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-half",
+       "line": 5.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-quarter",
+       "line": 2.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-quarter",
+       "line": 55.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/2nd-quarter",
+       "line": 2.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/2nd-quarter",
+       "line": 54.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/3rd-quarter",
+       "line": 2.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/3rd-quarter",
+       "line": 59.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/4th-quarter",
+       "line": 1.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/4th-quarter",
+       "line": 56.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-half",
+       "line": 110.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/2nd-half",
+       "line": 4.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/2nd-half",
+       "line": 115.5
+      }
+     ],
+     "periodScores": [
+      {
+       "number": 1,
+       "type": "PERIOD_SCORE_TYPE_REGULATION",
+       "label": "Q1",
+       "scores": [
+        {
+         "competitorId": "31",
+         "score": 13
+        },
+        {
+         "competitorId": "35",
+         "score": 23
+        }
+       ]
+      },
+      {
+       "number": 2,
+       "type": "PERIOD_SCORE_TYPE_REGULATION",
+       "label": "Q2",
+       "scores": [
+        {
+         "competitorId": "31",
+         "score": 40
+        },
+        {
+         "competitorId": "35",
+         "score": 29
+        }
+       ]
+      },
+      {
+       "number": 3,
+       "type": "PERIOD_SCORE_TYPE_REGULATION",
+       "label": "Q3",
+       "scores": [
+        {
+         "competitorId": "31",
+         "score": 5
+        },
+        {
+         "competitorId": "35",
+         "score": 2
+        }
+       ]
+      }
+     ],
+     "eventId": 0
+    }
+   },
+   "sortType": "price",
+   "marketGroups": [],
+   "streamProvider": "",
+   "streamRequiresAuth": false,
+   "combos": {
+    "enabled": true,
+    "numMarkets": 542,
+    "numSpreadsAndTotalsMarkets": 283
+   },
+   "marketCounts": {
+    "numMarkets": 552,
+    "numSpreadsAndTotalsMarkets": 283
+   },
+   "fixtureId": "aJ9Ms2I04imufFfLGHsa",
+   "insiderTradingRules": null,
+   "payoutEstimateMessage": "",
+   "payoutEstimateTime": "",
+   "liveStartTime": "",
+   "liveEndTime": ""
+  },
+  {
+   "id": "322267",
+   "chatChannel": {
+    "id": "nba-phi-atl-2026-12-04",
+    "type": "CHAT_CHANNEL_TYPE_MESSAGING",
+    "chatMemberCount": 5932
+   },
+   "ticker": "nba-phi-atl-2026-12-04",
+   "slug": "nba-phi-atl-2026-12-04",
+   "title": "PHI 76ers vs. ATL Hawks",
+   "description": "PHI 76ers vs. ATL Hawks",
+   "startDate": "2026-12-05T00:00:00Z",
+   "endDate": "2026-12-05T04:59:00Z",
+   "active": true,
+   "closed": false,
+   "archived": false,
+   "category": "sports",
+   "createdAt": "2026-11-28T06:00:18Z",
+   "updatedAt": "2026-12-04T04:22:57Z",
+   "startTime": "2026-12-05T00:00:00Z",
+   "seriesSlug": "nba-2025",
+   "period": "NS",
+   "markets": [
+    {
+     "id": "3003963",
+     "question": "Who will win in the upcoming basketball event PHI 76ers vs ATL Hawks scheduled for December 5, 2026 at 12:00 AM UTC?",
+     "slug": "aec-nba-phi-atl-2026-12-04",
+     "endDate": "2026-12-19T00:00:00Z",
+     "category": "sports",
+     "startDate": "2026-11-28T06:00:18Z",
+     "description": "This market will settle to the winner of the PHI 76ers vs ATL Hawks professional basketball game scheduled for December 4, 2026 at 7:00PM ET (as of the listing of the event's first instrument). Overtime is included if played. If the game is delayed, postponed, suspended or otherwise rescheduled to a date and time not within 48 hours of the originally scheduled date and time, the market will settle to the last fair market price. Outcome sourced from the relevant governing body.",
+     "active": true,
+     "marketType": "moneyline",
+     "closed": false,
+     "createdAt": "2026-11-28T06:00:18Z",
+     "updatedAt": "2026-12-04T04:22:57Z",
+     "archived": false,
+     "orderPriceMinTickSize": 0.01,
+     "gameStartTime": "2026-12-05T00:00:00Z",
+     "manualActivation": false,
+     "sportsMarketType": "basketball_team_full_game_winner",
+     "marketSides": [
+      {
+       "id": "6007278",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-phi-atl-2026-12-04",
+       "createdAt": "2026-11-28T06:00:18Z",
+       "updatedAt": "2026-11-28T06:00:18Z",
+       "description": "76ers",
+       "price": "0.5000",
+       "marketId": 3003963,
+       "long": true,
+       "teamId": 29,
+       "team": {
+        "id": 29,
+        "name": "Philadelphia 76ers",
+        "abbreviation": "phi",
+        "league": "nba",
+        "record": "18-5",
+        "logo": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+        "alias": "Philadelphia 76ers",
+        "safeName": "76ers",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+        "colorPrimary": "#eb174c",
+        "providerId": 7,
+        "ordering": "away",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+        "displayAbbreviation": "PHI",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "7"
+         },
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ec87d-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "EDF03AD3C346"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-phi/PHI_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-phi/PHI_dark_inset6.png",
+        "color": {
+         "light": "#EB174C",
+         "dark": "#A8383A"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.5100",
+        "currency": "USD"
+       },
+       "tradable": true
+      },
+      {
+       "id": "6007279",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-phi-atl-2026-12-04",
+       "createdAt": "2026-11-28T06:00:18Z",
+       "updatedAt": "2026-11-28T06:00:18Z",
+       "description": "Hawks",
+       "price": "0.5100",
+       "marketId": 3003963,
+       "long": false,
+       "teamId": 25,
+       "team": {
+        "id": 25,
+        "name": "Atlanta Hawks",
+        "abbreviation": "atl",
+        "league": "nba",
+        "record": "13-8",
+        "logo": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+        "alias": "Atlanta Hawks",
+        "safeName": "Hawks",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+        "colorPrimary": "#e21937",
+        "providerId": 3,
+        "ordering": "home",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+        "displayAbbreviation": "ATL",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "3"
+         },
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ecb8f-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "B59C1C735494"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-atl/ATL_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-atl/ATL_dark_inset6.png",
+        "color": {
+         "light": "#919191",
+         "dark": "#FFFFFF"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.5",
+        "currency": "USD"
+       },
+       "tradable": true
+      }
+     ],
+     "outcomes": "[\"76ers\",\"Hawks\"]",
+     "outcomePrices": "[\"0.5000\",\"0.5100\"]",
+     "ep3Status": "OPEN",
+     "status": "MARKET_STATUS_OPEN",
+     "assetPriceTerms": null,
+     "sportsMarketTypeV2": "SPORTS_MARKET_TYPE_MONEYLINE",
+     "hidden": false,
+     "tags": [],
+     "title": "Philadelphia 76ers vs Atlanta Hawks",
+     "feeCoefficient": 0.11,
+     "bestBidQuote": {
+      "value": "0.5000",
+      "currency": "USD"
+     },
+     "bestAskQuote": {
+      "value": "0.5100",
+      "currency": "USD"
+     },
+     "titleShort": "PHI vs ATL",
+     "ep3SyncedAt": "2026-11-28T06:00:18Z",
+     "minimumTradeQty": 0.01,
+     "comboEnabled": true,
+     "politics": null,
+     "eventSubcategory": "BASKETBALL",
+     "singlesRfqConfig": {
+      "enabled": true,
+      "midpointDeviation": 0.2,
+      "minOrderValueUsd": 500,
+      "maxQuoteAgeSeconds": 30,
+      "quoteWindows": [
+       {
+        "windowMs": "400"
+       }
+      ],
+      "ruleName": "singles-rfq-half-markets",
+      "version": "singles-half-markets-v3"
+     },
+     "contractTermsUrl": "https://www.polymarketexchange.com/files/product-terms/AEC.pdf"
+    }
+   ],
+   "gameId": 20025091,
+   "sportradarGameId": "f0defb86-56ca-403b-9455-cdd9c13d5704",
+   "eventState": {
+    "id": 147252976,
+    "gameId": 20025091,
+    "sportradarGameId": "f0defb86-56ca-403b-9455-cdd9c13d5704",
+    "type": "basketball",
+    "createdAt": "2026-12-01T05:00:14.168950Z",
+    "updatedAt": "2026-12-04T00:16:29.594348Z",
+    "mainSpreadLine": -1.5,
+    "mainTotalLine": 227.5,
+    "marketGroupStats": [
+     {
+      "marketGroupId": "game-lines/spread/full-game",
+      "line": -1.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/full-game",
+      "line": 227.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-half",
+      "line": -0.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-half",
+      "line": 117.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-quarter",
+      "line": -0.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-quarter",
+      "line": 59.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/2nd-quarter",
+      "line": 0.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/2nd-quarter",
+      "line": 57.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/3rd-quarter",
+      "line": 0.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/3rd-quarter",
+      "line": 55.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/4th-quarter",
+      "line": -0.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/4th-quarter",
+      "line": 53.5
+     }
+    ],
+    "periodScores": [],
+    "eventId": 322267
+   },
+   "participants": [],
+   "hidden": false,
+   "tags": [
+    {
+     "id": "2",
+     "label": "Sports",
+     "slug": "sports",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/sports.png"
+    },
+    {
+     "id": "3",
+     "label": "Games",
+     "slug": "games",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "5",
+     "label": "NBA",
+     "slug": "nba",
+     "createdAt": "2025-10-21T18:23:05Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+     "tradable": false,
+     "league": {
+      "id": 2,
+      "name": "NBA",
+      "sportId": 1,
+      "tagId": 5,
+      "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+      "resolution": "https://www.nba.com/",
+      "ordering": "away",
+      "activeSeriesId": 4,
+      "isOperational": true,
+      "automaticResolution": false,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "nba",
+      "abbreviation": "NBA"
+     },
+     "parentId": 11,
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "11",
+     "label": "Basketball",
+     "slug": "basketball",
+     "createdAt": "2026-03-05T18:30:42Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png",
+     "tradable": false,
+     "sport": {
+      "id": 1,
+      "name": "Basketball",
+      "tagId": 11,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "basketball",
+      "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png"
+     },
+     "subtags": [
+      {
+       "id": "5",
+       "label": "NBA",
+       "slug": "nba",
+       "createdAt": "2025-10-21T18:23:05Z",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+       "tradable": false,
+       "league": {
+        "id": 2,
+        "name": "NBA",
+        "sportId": 1,
+        "tagId": 5,
+        "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+        "resolution": "https://www.nba.com/",
+        "ordering": "away",
+        "activeSeriesId": 4,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-05T18:30:42Z",
+        "slug": "nba",
+        "abbreviation": "NBA"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "94",
+       "label": "WNBA",
+       "slug": "wnba",
+       "updatedAt": "2026-11-01T05:16:22Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/us-logos/CBB/Polymarket_NCAAMB_SYRA_L%40320x320.png",
+       "tradable": false,
+       "league": {
+        "id": 28,
+        "name": "WNBA",
+        "sportId": 1,
+        "tagId": 94,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/wcbb.png",
+        "ordering": "away",
+        "activeSeriesId": 49,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-05-06T12:55:52Z",
+        "slug": "wnba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1359",
+       "label": "EuroLeague",
+       "slug": "eurolg",
+       "updatedAt": "2026-12-04T03:10:46Z",
+       "image": "https://static.polymarket.us/images/euroleague.png",
+       "tradable": false,
+       "league": {
+        "id": 255,
+        "name": "EuroLeague",
+        "sportId": 1,
+        "tagId": 1359,
+        "image": "https://static.polymarket.us/images/euroleague.png",
+        "ordering": "home",
+        "activeSeriesId": 340,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T19:46:10Z",
+        "slug": "eurolg"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1495",
+       "label": "CBA",
+       "slug": "cba",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://static.polymarket.us/images/Random/CBA.png",
+       "tradable": false,
+       "league": {
+        "id": 314,
+        "name": "China CBA",
+        "sportId": 1,
+        "tagId": 1495,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/cba.png",
+        "ordering": "home",
+        "activeSeriesId": 416,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T02:28:48Z",
+        "slug": "cba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "8",
+       "label": "CBB",
+       "slug": "cbb",
+       "createdAt": "2025-12-02T21:55:00Z",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/college_basketball_mens__blue__-_bigger_480.png",
+       "tradable": false,
+       "league": {
+        "id": 4,
+        "name": "CBB",
+        "sportId": 1,
+        "tagId": 8,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/NCAAMB.png",
+        "resolution": "https://www.ncaa.com/",
+        "ordering": "away",
+        "activeSeriesId": 7,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-05T18:30:42Z",
+        "slug": "cbb",
+        "abbreviation": "CBB"
+       },
+       "parentId": 11,
+       "subtags": [
+        {
+         "id": "1949",
+         "label": "Top 25",
+         "slug": "cbb-top-25",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1998",
+         "label": "D1",
+         "slug": "cbb-d1",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2009",
+         "label": "SEC",
+         "slug": "cbb-sec",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2014",
+         "label": "Big Ten",
+         "slug": "cbb-big-ten",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2017",
+         "label": "Big 12",
+         "slug": "cbb-big-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2002",
+         "label": "Big East",
+         "slug": "cbb-big-east",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2010",
+         "label": "ACC",
+         "slug": "cbb-acc",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2030",
+         "label": "Pac-12",
+         "slug": "cbb-pac-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2028",
+         "label": "Mountain West",
+         "slug": "cbb-mountain-west",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2000",
+         "label": "Atlantic 10",
+         "slug": "cbb-atlantic-10",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1999",
+         "label": "Big South",
+         "slug": "cbb-big-south",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2001",
+         "label": "Northeast",
+         "slug": "cbb-northeast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2003",
+         "label": "Mid Eastern Athletic",
+         "slug": "cbb-meac",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2004",
+         "label": "Big West",
+         "slug": "cbb-big-west",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2005",
+         "label": "American",
+         "slug": "cbb-aac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2006",
+         "label": "Horizon",
+         "slug": "cbb-horizon",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2007",
+         "label": "Summit League",
+         "slug": "cbb-summit-league",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2008",
+         "label": "Southland",
+         "slug": "cbb-southland",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2011",
+         "label": "West Coast",
+         "slug": "cbb-west-coast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2012",
+         "label": "Atlantic Sun",
+         "slug": "cbb-asun",
+         "updatedAt": "2026-12-04T03:39:51Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2013",
+         "label": "Southern",
+         "slug": "cbb-southern",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2015",
+         "label": "America East",
+         "slug": "cbb-america-east",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2016",
+         "label": "MAAC",
+         "slug": "cbb-maac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2018",
+         "label": "Patriot League",
+         "slug": "cbb-patriot-league",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2019",
+         "label": "Sun Belt",
+         "slug": "cbb-sun-belt",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2020",
+         "label": "Ivy",
+         "slug": "cbb-ivy",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2021",
+         "label": "Coastal Athletic Association",
+         "slug": "cbb-caa",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2022",
+         "label": "Mid-American",
+         "slug": "cbb-mid-american",
+         "updatedAt": "2026-12-03T02:42:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2023",
+         "label": "Southwestern Athletic",
+         "slug": "cbb-swac",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2024",
+         "label": "United Athletic",
+         "slug": "cbb-uac",
+         "updatedAt": "2026-12-04T03:10:46Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2025",
+         "label": "Conference USA",
+         "slug": "cbb-conference-usa",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2026",
+         "label": "Big Sky",
+         "slug": "cbb-big-sky",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2027",
+         "label": "Missouri Valley",
+         "slug": "cbb-missouri-valley",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2029",
+         "label": "Ohio Valley",
+         "slug": "cbb-ohio-valley",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1958",
+         "label": "410 Invitational",
+         "slug": "cbb-410-invitational",
+         "updatedAt": "2026-11-15T03:13:15Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2241",
+         "label": "Conference",
+         "slug": "cbb-conference",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2243",
+         "label": "Players Era 8",
+         "slug": "cbb-players-era-8",
+         "updatedAt": "2026-11-20T06:58:01Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2254",
+         "label": "Baha Mar Hoops Bahamas Championship",
+         "slug": "cbb-baha-mar-hoops-bahamas-championship",
+         "updatedAt": "2026-11-21T05:42:31Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2257",
+         "label": "U.S. Virgin Islands Paradise Jam",
+         "slug": "cbb-u-s-virgin-islands-paradise-jam",
+         "updatedAt": "2026-11-24T04:10:57Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2272",
+         "label": "Acrisure Series Pod 4",
+         "slug": "cbb-acrisure-series-pod-4",
+         "updatedAt": "2026-11-24T07:24:41Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2277",
+         "label": "Southwest Maui Invitational",
+         "slug": "cbb-southwest-maui-invitational",
+         "updatedAt": "2026-11-26T08:10:13Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2281",
+         "label": "Cancun Challenge",
+         "slug": "cbb-cancun-challenge",
+         "updatedAt": "2026-11-26T04:10:13Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2282",
+         "label": "Players Era 16",
+         "slug": "cbb-players-era-16",
+         "updatedAt": "2026-11-29T06:12:48Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2283",
+         "label": "Acrisure Series Pod 2",
+         "slug": "cbb-acrisure-series-pod-2",
+         "updatedAt": "2026-11-26T08:25:56Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2286",
+         "label": "Battle 4 Atlantis Championship Bracket",
+         "slug": "cbb-battle-4-atlantis-championship-bracket",
+         "updatedAt": "2026-11-28T03:13:52Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2289",
+         "label": "Rady Children's Invitational",
+         "slug": "cbb-rady-childrens-invitational",
+         "updatedAt": "2026-11-28T01:11:59Z",
+         "parentId": 8,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        }
+       ],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1702",
+       "label": "BSKT Cup 3x3",
+       "slug": "bskt3x3",
+       "updatedAt": "2026-11-17T00:25:44Z",
+       "image": "https://static.polymarket.us/images/6734d5d86d31fd5cd9ee3b15_bskt-logo_Colorful_Chakra_Set_01_by_MissChatz-copy-3-min-1-.png",
+       "tradable": false,
+       "league": {
+        "id": 385,
+        "name": "BSKT Cup 3x3",
+        "sportId": 1,
+        "tagId": 1702,
+        "ordering": "home",
+        "activeSeriesId": 568,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-08T20:20:12Z",
+        "slug": "bskt3x3"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1341",
+       "label": "NBL",
+       "slug": "nbl",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/NBL_-Australia-_logo.svg.webp",
+       "tradable": false,
+       "league": {
+        "id": 250,
+        "name": "Australia NBL",
+        "sportId": 1,
+        "tagId": 1341,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/nbl.png",
+        "ordering": "home",
+        "activeSeriesId": 329,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-16T06:30:14Z",
+        "slug": "nbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1384",
+       "label": "LNB Elite",
+       "slug": "lnb",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnb.png",
+       "tradable": false,
+       "league": {
+        "id": 269,
+        "name": "France LNB Elite",
+        "sportId": 1,
+        "tagId": 1384,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnb.png",
+        "ordering": "home",
+        "activeSeriesId": 357,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:30:32Z",
+        "slug": "lnb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1388",
+       "label": "LBA",
+       "slug": "lba",
+       "updatedAt": "2026-12-03T15:27:56Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lba.png",
+       "tradable": false,
+       "league": {
+        "id": 271,
+        "name": "Italy LBA Serie A",
+        "sportId": 1,
+        "tagId": 1388,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lba.png",
+        "ordering": "home",
+        "activeSeriesId": 359,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:31:04Z",
+        "slug": "lba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1354",
+       "label": "Champions League",
+       "slug": "bcl",
+       "updatedAt": "2026-11-18T21:57:44Z",
+       "image": "https://static.polymarket.us/images/Champions-League.png",
+       "tradable": false,
+       "league": {
+        "id": 254,
+        "name": "Basketball Champions League",
+        "sportId": 1,
+        "tagId": 1354,
+        "ordering": "home",
+        "activeSeriesId": 337,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T15:26:00Z",
+        "slug": "bcl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1353",
+       "label": "LNBP",
+       "slug": "lnbp",
+       "updatedAt": "2026-11-23T03:41:23Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lnbp.png",
+       "tradable": false,
+       "league": {
+        "id": 253,
+        "name": "LNBP",
+        "sportId": 1,
+        "tagId": 1353,
+        "ordering": "home",
+        "activeSeriesId": 336,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-17T15:25:58Z",
+        "slug": "lnbp"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "28",
+       "label": "WCBB",
+       "slug": "wcbb",
+       "updatedAt": "2026-12-04T04:09:34Z",
+       "image": "https://static.polymarket.us/images/Random/college_basketball_womens__purple__-_bigger_480.png",
+       "tradable": false,
+       "league": {
+        "id": 17,
+        "name": "WCBB",
+        "sportId": 1,
+        "tagId": 28,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/wcbb.png",
+        "ordering": "away",
+        "activeSeriesId": 21,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-03-27T14:52:26Z",
+        "slug": "wcbb"
+       },
+       "parentId": 11,
+       "subtags": [
+        {
+         "id": "2031",
+         "label": "Top 25",
+         "slug": "wcbb-top-25",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2032",
+         "label": "D1",
+         "slug": "wcbb-d1",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2037",
+         "label": "SEC",
+         "slug": "wcbb-sec",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2040",
+         "label": "Big Ten",
+         "slug": "wcbb-big-ten",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2038",
+         "label": "Big 12",
+         "slug": "wcbb-big-12",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2034",
+         "label": "ACC",
+         "slug": "wcbb-acc",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2047",
+         "label": "Pac-12",
+         "slug": "wcbb-pac-12",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2061",
+         "label": "Big East",
+         "slug": "wcbb-big-east",
+         "updatedAt": "2026-12-04T03:54:35Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2033",
+         "label": "Coastal Athletic Association",
+         "slug": "wcbb-caa",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2035",
+         "label": "Conference USA",
+         "slug": "wcbb-conference-usa",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2036",
+         "label": "Southland",
+         "slug": "wcbb-southland",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2039",
+         "label": "Horizon",
+         "slug": "wcbb-horizon",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2041",
+         "label": "Atlantic 10",
+         "slug": "wcbb-atlantic-10",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2042",
+         "label": "Southern",
+         "slug": "wcbb-southern",
+         "updatedAt": "2026-12-03T23:12:00Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2043",
+         "label": "Ohio Valley",
+         "slug": "wcbb-ohio-valley",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2044",
+         "label": "West Coast",
+         "slug": "wcbb-west-coast",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2045",
+         "label": "Atlantic Sun",
+         "slug": "wcbb-asun",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2046",
+         "label": "Northeast",
+         "slug": "wcbb-northeast",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2048",
+         "label": "Southwestern Athletic",
+         "slug": "wcbb-swac",
+         "updatedAt": "2026-12-04T03:10:46Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2049",
+         "label": "Mountain West",
+         "slug": "wcbb-mountain-west",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2050",
+         "label": "Mid Eastern Athletic",
+         "slug": "wcbb-meac",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2051",
+         "label": "Big West",
+         "slug": "wcbb-big-west",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2052",
+         "label": "Mid-American",
+         "slug": "wcbb-mid-american",
+         "updatedAt": "2026-12-04T00:26:18Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2053",
+         "label": "MAAC",
+         "slug": "wcbb-maac",
+         "updatedAt": "2026-12-04T02:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2054",
+         "label": "American",
+         "slug": "wcbb-aac",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2055",
+         "label": "Missouri Valley",
+         "slug": "wcbb-missouri-valley",
+         "updatedAt": "2026-12-04T02:40:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2056",
+         "label": "America East",
+         "slug": "wcbb-america-east",
+         "updatedAt": "2026-12-04T01:41:40Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2057",
+         "label": "Big South",
+         "slug": "wcbb-big-south",
+         "updatedAt": "2026-12-04T00:12:08Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2058",
+         "label": "Ivy",
+         "slug": "wcbb-ivy",
+         "updatedAt": "2026-12-04T03:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2059",
+         "label": "Patriot League",
+         "slug": "wcbb-patriot-league",
+         "updatedAt": "2026-12-04T02:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2060",
+         "label": "Sun Belt",
+         "slug": "wcbb-sun-belt",
+         "updatedAt": "2026-12-04T02:55:10Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2062",
+         "label": "United Athletic",
+         "slug": "wcbb-uac",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2063",
+         "label": "Big Sky",
+         "slug": "wcbb-big-sky",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2064",
+         "label": "Summit League",
+         "slug": "wcbb-summit-league",
+         "updatedAt": "2026-12-04T02:11:38Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "1959",
+         "label": "410 Invitational",
+         "slug": "wcbb-410-invitational",
+         "updatedAt": "2026-11-15T22:57:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2066",
+         "label": "Conference",
+         "slug": "wcbb-conference",
+         "updatedAt": "2026-12-04T04:09:34Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2071",
+         "label": "Great Alaska Shootout",
+         "slug": "wcbb-great-alaska-shootout",
+         "updatedAt": "2026-11-23T01:11:20Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2276",
+         "label": "Emerald Coast Classic",
+         "slug": "wcbb-emerald-coast-classic",
+         "updatedAt": "2026-11-24T21:42:37Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2288",
+         "label": "U.S. Virgin Islands Paradise Jam",
+         "slug": "wcbb-u-s-virgin-islands-paradise-jam",
+         "updatedAt": "2026-11-29T03:27:44Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2291",
+         "label": "FIU Thanksgiving Classic",
+         "slug": "wcbb-fiu-thanksgiving-classic",
+         "updatedAt": "2026-11-29T20:42:27Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2292",
+         "label": "Iona Turkey Tip-Off",
+         "slug": "wcbb-iona-turkey-tip-off",
+         "updatedAt": "2026-11-28T20:57:47Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2293",
+         "label": "Raising the B.A.R. Invitational",
+         "slug": "wcbb-raising-the-b-a-r-invitational",
+         "updatedAt": "2026-11-29T00:43:27Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2294",
+         "label": "Coconut Hoops",
+         "slug": "wcbb-coconut-hoops",
+         "updatedAt": "2026-11-30T01:56:30Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2305",
+         "label": "PowHER Player Classic",
+         "slug": "wcbb-powher-player-classic",
+         "updatedAt": "2026-11-29T21:42:40Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        },
+        {
+         "id": "2312",
+         "label": "Lehigh Christmas City Classic",
+         "slug": "wcbb-lehigh-christmas-city-classic",
+         "updatedAt": "2026-11-30T00:25:50Z",
+         "parentId": 28,
+         "subtags": [],
+         "hub": null,
+         "featuredEventIds": []
+        }
+       ],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1537",
+       "label": "Korean Basketball League",
+       "slug": "kbl",
+       "updatedAt": "2026-12-04T03:54:35Z",
+       "league": {
+        "id": 323,
+        "name": "Korean Basketball League",
+        "sportId": 1,
+        "tagId": 1537,
+        "ordering": "home",
+        "activeSeriesId": 438,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-28T17:48:14Z",
+        "slug": "kbl",
+        "abbreviation": "kbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1386",
+       "label": "BSL",
+       "slug": "bsl",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bsl.png",
+       "tradable": false,
+       "league": {
+        "id": 270,
+        "name": "Turkey BSL",
+        "sportId": 1,
+        "tagId": 1386,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bsl.png",
+        "ordering": "home",
+        "activeSeriesId": 358,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:30:48Z",
+        "slug": "bsl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1497",
+       "label": "B.League Premier",
+       "slug": "jpbl",
+       "updatedAt": "2026-12-04T03:39:51Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/jpbl.png",
+       "league": {
+        "id": 315,
+        "name": "Japan B.League Premier",
+        "sportId": 1,
+        "tagId": 1497,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/jpbl.png",
+        "ordering": "home",
+        "activeSeriesId": 417,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T06:30:22Z",
+        "slug": "jpbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1648",
+       "label": "Adriatic ABA League",
+       "slug": "aba",
+       "updatedAt": "2026-12-03T22:12:42Z",
+       "league": {
+        "id": 374,
+        "name": "Adriatic ABA League",
+        "sportId": 1,
+        "tagId": 1648,
+        "ordering": "home",
+        "activeSeriesId": 555,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T16:05:18Z",
+        "slug": "aba"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1347",
+       "label": "Germany BBL",
+       "slug": "bbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/bbl.png",
+       "tradable": false,
+       "league": {
+        "id": 252,
+        "name": "Basketball Bundesliga",
+        "sportId": 1,
+        "tagId": 1347,
+        "ordering": "home",
+        "activeSeriesId": 331,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-16T18:05:39Z",
+        "slug": "bbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1405",
+       "label": "GBL",
+       "slug": "gbl",
+       "updatedAt": "2026-12-04T00:41:56Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/gbl.png",
+       "tradable": false,
+       "league": {
+        "id": 273,
+        "name": "Greece GBL",
+        "sportId": 1,
+        "tagId": 1405,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/gbl.png",
+        "ordering": "home",
+        "activeSeriesId": 361,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T06:30:23Z",
+        "slug": "gbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1382",
+       "label": "VTB United League",
+       "slug": "vtb",
+       "updatedAt": "2026-12-03T13:27:15Z",
+       "image": "https://static.polymarket.us/images/league-logos/vtb-ae04ce6da11f.png",
+       "league": {
+        "id": 266,
+        "name": "VTB United League",
+        "sportId": 1,
+        "tagId": 1382,
+        "ordering": "home",
+        "activeSeriesId": 356,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T00:10:08Z",
+        "slug": "vtb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "614",
+       "label": "ACB",
+       "slug": "acb",
+       "updatedAt": "2026-12-04T02:25:50Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/acb.png",
+       "tradable": false,
+       "league": {
+        "id": 74,
+        "name": "Spain Liga ACB",
+        "sportId": 1,
+        "tagId": 614,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/acb.png",
+        "ordering": "home",
+        "activeSeriesId": 345,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-07-06T23:14:40Z",
+        "slug": "acb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1390",
+       "label": "LKL",
+       "slug": "lkl",
+       "updatedAt": "2026-11-22T19:41:55Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lkl.png",
+       "tradable": false,
+       "league": {
+        "id": 272,
+        "name": "Lithuania LKL",
+        "sportId": 1,
+        "tagId": 1390,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/lkl.png",
+        "ordering": "home",
+        "activeSeriesId": 360,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-19T06:31:19Z",
+        "slug": "lkl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1413",
+       "label": "Liga OTP banka",
+       "slug": "slnbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slnbl.jpg",
+       "league": {
+        "id": 275,
+        "name": "Slovenia Liga OTP banka",
+        "sportId": 1,
+        "tagId": 1413,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slnbl.jpg",
+        "ordering": "home",
+        "activeSeriesId": 363,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:46Z",
+        "slug": "slnbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1411",
+       "label": "Basketligaen",
+       "slug": "denbl",
+       "updatedAt": "2026-12-03T20:12:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/denbl.png",
+       "league": {
+        "id": 274,
+        "name": "Denmark Basketligaen",
+        "sportId": 1,
+        "tagId": 1411,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/denbl.png",
+        "ordering": "home",
+        "activeSeriesId": 362,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:43Z",
+        "slug": "denbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1415",
+       "label": "SBL",
+       "slug": "svkbl",
+       "updatedAt": "2026-12-03T17:42:50Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/svkbl.png",
+       "league": {
+        "id": 276,
+        "name": "Slovakia SBL",
+        "sportId": 1,
+        "tagId": 1415,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/svkbl.png",
+        "ordering": "home",
+        "activeSeriesId": 364,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:51Z",
+        "slug": "svkbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1417",
+       "label": "NB I/A",
+       "slug": "hunbl",
+       "updatedAt": "2026-11-21T19:42:34Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/hunbl.png",
+       "league": {
+        "id": 277,
+        "name": "Hungary NB I/A",
+        "sportId": 1,
+        "tagId": 1417,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/hunbl.png",
+        "ordering": "home",
+        "activeSeriesId": 365,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:57:58Z",
+        "slug": "hunbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1499",
+       "label": "SLB",
+       "slug": "slb",
+       "updatedAt": "2026-12-02T21:41:13Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slb.png",
+       "tradable": false,
+       "league": {
+        "id": 316,
+        "name": "British Super League Basketball",
+        "sportId": 1,
+        "tagId": 1499,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/slb.png",
+        "ordering": "home",
+        "activeSeriesId": 418,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T06:30:33Z",
+        "slug": "slb"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1649",
+       "label": "Czech NBL",
+       "slug": "cznbl",
+       "updatedAt": "2026-12-03T19:13:01Z",
+       "league": {
+        "id": 375,
+        "name": "Czech NBL",
+        "sportId": 1,
+        "tagId": 1649,
+        "ordering": "home",
+        "activeSeriesId": 556,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T16:05:18Z",
+        "slug": "cznbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1650",
+       "label": "Korisliiga",
+       "slug": "koris",
+       "updatedAt": "2026-12-02T18:57:09Z",
+       "league": {
+        "id": 376,
+        "name": "Korisliiga",
+        "sportId": 1,
+        "tagId": 1650,
+        "ordering": "home",
+        "activeSeriesId": 557,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-10-05T18:50:59Z",
+        "slug": "koris"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1500",
+       "label": "Italian Serie A2",
+       "slug": "ita2",
+       "updatedAt": "2026-10-31T22:02:55Z",
+       "league": {
+        "id": 317,
+        "name": "Italian Serie A2",
+        "sportId": 1,
+        "tagId": 1500,
+        "ordering": "home",
+        "activeSeriesId": 419,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T13:43:24Z",
+        "slug": "ita2"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1501",
+       "label": "Austrian Superliga",
+       "slug": "autbl",
+       "updatedAt": "2026-11-21T21:30:08Z",
+       "image": "https://static.polymarket.us/images/league-logos/autbl-2138daa1062c.png",
+       "league": {
+        "id": 318,
+        "name": "Austrian Superliga",
+        "sportId": 1,
+        "tagId": 1501,
+        "ordering": "home",
+        "activeSeriesId": 420,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-24T13:45:27Z",
+        "slug": "autbl"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1418",
+       "label": "Elite 2",
+       "slug": "fra2",
+       "updatedAt": "2026-12-04T01:26:45Z",
+       "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/fra.png",
+       "tradable": false,
+       "league": {
+        "id": 278,
+        "name": "France Elite 2",
+        "sportId": 1,
+        "tagId": 1418,
+        "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-images/fra.png",
+        "ordering": "home",
+        "activeSeriesId": 366,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-21T17:58:04Z",
+        "slug": "fra2"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      },
+      {
+       "id": "1294",
+       "label": "FIBA Women's World Cup",
+       "slug": "fibawwc",
+       "updatedAt": "2026-09-13T21:04:36Z",
+       "league": {
+        "id": 233,
+        "name": "FIBA Women's World Cup",
+        "sportId": 1,
+        "tagId": 1294,
+        "ordering": "home",
+        "activeSeriesId": 307,
+        "isOperational": true,
+        "automaticResolution": false,
+        "createdAt": "2026-09-11T22:28:26Z",
+        "slug": "fibawwc"
+       },
+       "parentId": 11,
+       "subtags": [],
+       "hub": null,
+       "featuredEventIds": []
+      }
+     ],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/basketball.png"
+    },
+    {
+     "id": "1700",
+     "label": "NBA Cup",
+     "slug": "nba-cup",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "",
+     "tradable": false,
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    }
+   ],
+   "teams": [
+    {
+     "id": 29,
+     "name": "Philadelphia 76ers",
+     "abbreviation": "phi",
+     "league": "nba",
+     "record": "18-5",
+     "logo": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+     "alias": "Philadelphia 76ers",
+     "safeName": "76ers",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+     "colorPrimary": "#eb174c",
+     "providerId": 7,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-phi/PHI_light_inset6.png",
+     "displayAbbreviation": "PHI",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "7"
+      },
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ec87d-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "EDF03AD3C346"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-phi/PHI_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-phi/PHI_dark_inset6.png",
+     "color": {
+      "light": "#EB174C",
+      "dark": "#A8383A"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    },
+    {
+     "id": 25,
+     "name": "Atlanta Hawks",
+     "abbreviation": "atl",
+     "league": "nba",
+     "record": "13-8",
+     "logo": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+     "alias": "Atlanta Hawks",
+     "safeName": "Hawks",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+     "colorPrimary": "#e21937",
+     "providerId": 3,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-atl/ATL_light_inset6.png",
+     "displayAbbreviation": "ATL",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "3"
+      },
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ecb8f-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "B59C1C735494"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-atl/ATL_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-atl/ATL_dark_inset6.png",
+     "color": {
+      "light": "#919191",
+      "dark": "#FFFFFF"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    }
+   ],
+   "metadata": {
+    "politics": null,
+    "gameState": {
+     "id": 147252976,
+     "gameId": 20025091,
+     "sportradarGameId": "f0defb86-56ca-403b-9455-cdd9c13d5704",
+     "type": "basketball",
+     "createdAt": "2026-12-01T05:00:14.168950Z",
+     "updatedAt": "2026-12-04T00:16:29.594348Z",
+     "mainSpreadLine": -1.5,
+     "mainTotalLine": 227.5,
+     "marketGroupStats": [
+      {
+       "marketGroupId": "game-lines/spread/full-game",
+       "line": -1.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/full-game",
+       "line": 227.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-half",
+       "line": -0.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-half",
+       "line": 117.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-quarter",
+       "line": -0.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-quarter",
+       "line": 59.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/2nd-quarter",
+       "line": 0.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/2nd-quarter",
+       "line": 57.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/3rd-quarter",
+       "line": 0.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/3rd-quarter",
+       "line": 55.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/4th-quarter",
+       "line": -0.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/4th-quarter",
+       "line": 53.5
+      }
+     ],
+     "periodScores": [],
+     "eventId": 0
+    }
+   },
+   "sortType": "price",
+   "marketGroups": [],
+   "streamProvider": "",
+   "streamRequiresAuth": false,
+   "combos": {
+    "enabled": true,
+    "numMarkets": 571,
+    "numSpreadsAndTotalsMarkets": 257
+   },
+   "marketCounts": {
+    "numMarkets": 581,
+    "numSpreadsAndTotalsMarkets": 257
+   },
+   "fixtureId": "s1xUbBUDgtM63sPfvrZC",
+   "insiderTradingRules": null,
+   "payoutEstimateMessage": "",
+   "payoutEstimateTime": "",
+   "liveStartTime": "",
+   "liveEndTime": ""
+  },
+  {
+   "id": "322268",
+   "chatChannel": {
+    "id": "nba-sa-dal-2026-12-04",
+    "type": "CHAT_CHANNEL_TYPE_MESSAGING",
+    "chatMemberCount": 2243
+   },
+   "ticker": "nba-sa-dal-2026-12-04",
+   "slug": "nba-sa-dal-2026-12-04",
+   "title": "SA Spurs vs. DAL Mavericks",
+   "description": "SA Spurs vs. DAL Mavericks",
+   "startDate": "2026-12-05T02:30:00Z",
+   "endDate": "2026-12-05T04:59:00Z",
+   "active": true,
+   "closed": false,
+   "archived": false,
+   "category": "sports",
+   "createdAt": "2026-11-28T06:00:19Z",
+   "updatedAt": "2026-12-04T04:22:57Z",
+   "startTime": "2026-12-05T02:30:00Z",
+   "seriesSlug": "nba-2025",
+   "period": "NS",
+   "markets": [
+    {
+     "id": "3003964",
+     "question": "Who will win in the upcoming basketball event SA Spurs vs DAL Mavericks scheduled for December 5, 2026 at 2:30 AM UTC?",
+     "slug": "aec-nba-sa-dal-2026-12-04",
+     "endDate": "2026-12-19T02:30:00Z",
+     "category": "sports",
+     "startDate": "2026-11-28T06:00:19Z",
+     "description": "This market will settle to the winner of the SA Spurs vs DAL Mavericks professional basketball game scheduled for December 4, 2026 at 9:30PM ET (as of the listing of the event's first instrument). Overtime is included if played. If the game is delayed, postponed, suspended or otherwise rescheduled to a date and time not within 48 hours of the originally scheduled date and time, the market will settle to the last fair market price. Outcome sourced from the relevant governing body.",
+     "active": true,
+     "marketType": "moneyline",
+     "closed": false,
+     "createdAt": "2026-11-28T06:00:19Z",
+     "updatedAt": "2026-12-04T04:22:57Z",
+     "archived": false,
+     "orderPriceMinTickSize": 0.01,
+     "gameStartTime": "2026-12-05T02:30:00Z",
+     "manualActivation": false,
+     "sportsMarketType": "basketball_team_full_game_winner",
+     "marketSides": [
+      {
+       "id": "6007280",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-sa-dal-2026-12-04",
+       "createdAt": "2026-11-28T06:00:19Z",
+       "updatedAt": "2026-11-28T06:00:19Z",
+       "description": "Spurs",
+       "price": "0.7500",
+       "marketId": 3003964,
+       "long": true,
+       "teamId": 33,
+       "team": {
+        "id": 33,
+        "name": "San Antonio Spurs",
+        "abbreviation": "sa",
+        "league": "nba",
+        "record": "18-5",
+        "logo": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+        "alias": "San Antonio Spurs",
+        "safeName": "Spurs",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+        "colorPrimary": "#8492a4",
+        "providerId": 24,
+        "ordering": "away",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+        "displayAbbreviation": "SA",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ecd4f-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "E89F51275352"
+         },
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "24"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-sa/SAS_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-sa/SAS_dark_inset6.png",
+        "color": {
+         "light": "#8492A4",
+         "dark": "#8492A4"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.7600",
+        "currency": "USD"
+       },
+       "tradable": true
+      },
+      {
+       "id": "6007281",
+       "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+       "identifier": "aec-nba-sa-dal-2026-12-04",
+       "createdAt": "2026-11-28T06:00:19Z",
+       "updatedAt": "2026-11-28T06:00:19Z",
+       "description": "Mavericks",
+       "price": "0.7600",
+       "marketId": 3003964,
+       "long": false,
+       "teamId": 39,
+       "team": {
+        "id": 39,
+        "name": "Dallas Mavericks",
+        "abbreviation": "dal",
+        "league": "nba",
+        "record": "12-9",
+        "logo": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+        "alias": "Dallas Mavericks",
+        "safeName": "Mavericks",
+        "homeIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+        "awayIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+        "colorPrimary": "#0b6dda",
+        "providerId": 25,
+        "ordering": "home",
+        "longIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+        "shortIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+        "displayAbbreviation": "DAL",
+        "providerIds": [
+         {
+          "provider": "PROVIDER_SPORTSDATAIO",
+          "providerId": "25"
+         },
+         {
+          "provider": "PROVIDER_SPORTRADAR",
+          "providerId": "583ecf50-fb46-11e1-82cb-f4ce4684ea4c"
+         },
+         {
+          "provider": "PROVIDER_OPTICODDS",
+          "providerId": "7165DAB9CAE4"
+         }
+        ],
+        "longIconDark": "https://static.polymarket.us/images/teams/nba-dal/DAL_dark_inset6.png",
+        "shortIconDark": "https://static.polymarket.us/images/teams/nba-dal/DAL_dark_inset6.png",
+        "color": {
+         "light": "#0B6DDA",
+         "dark": "#497BBC"
+        },
+        "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+       },
+       "quote": {
+        "value": "0.25",
+        "currency": "USD"
+       },
+       "tradable": true
+      }
+     ],
+     "outcomes": "[\"Spurs\",\"Mavericks\"]",
+     "outcomePrices": "[\"0.7500\",\"0.7600\"]",
+     "ep3Status": "OPEN",
+     "status": "MARKET_STATUS_OPEN",
+     "assetPriceTerms": null,
+     "sportsMarketTypeV2": "SPORTS_MARKET_TYPE_MONEYLINE",
+     "hidden": false,
+     "tags": [],
+     "title": "San Antonio Spurs vs Dallas Mavericks",
+     "feeCoefficient": 0.11,
+     "bestBidQuote": {
+      "value": "0.7500",
+      "currency": "USD"
+     },
+     "bestAskQuote": {
+      "value": "0.7600",
+      "currency": "USD"
+     },
+     "titleShort": "SA vs DAL",
+     "ep3SyncedAt": "2026-11-28T06:00:19Z",
+     "minimumTradeQty": 0.01,
+     "comboEnabled": true,
+     "politics": null,
+     "eventSubcategory": "BASKETBALL",
+     "singlesRfqConfig": {
+      "enabled": true,
+      "midpointDeviation": 0.2,
+      "minOrderValueUsd": 500,
+      "maxQuoteAgeSeconds": 30,
+      "quoteWindows": [
+       {
+        "windowMs": "400"
+       }
+      ],
+      "ruleName": "singles-rfq-half-markets",
+      "version": "singles-half-markets-v3"
+     },
+     "contractTermsUrl": "https://www.polymarketexchange.com/files/product-terms/AEC.pdf"
+    }
+   ],
+   "gameId": 20025093,
+   "sportradarGameId": "291c57bd-bee7-4742-bac6-d791409c5293",
+   "eventState": {
+    "id": 147252977,
+    "gameId": 20025093,
+    "sportradarGameId": "291c57bd-bee7-4742-bac6-d791409c5293",
+    "type": "basketball",
+    "createdAt": "2026-12-01T05:00:14.239967Z",
+    "updatedAt": "2026-12-04T04:14:29.703541Z",
+    "mainSpreadLine": -8.5,
+    "mainTotalLine": 222.5,
+    "marketGroupStats": [
+     {
+      "marketGroupId": "game-lines/spread/full-game",
+      "line": -8.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/full-game",
+      "line": 222.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-half",
+      "line": 114.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-quarter",
+      "line": -2.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/1st-quarter",
+      "line": 57.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/2nd-quarter",
+      "line": 56.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/3rd-quarter",
+      "line": -2.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/3rd-quarter",
+      "line": 54.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/4th-quarter",
+      "line": -1.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/4th-quarter",
+      "line": 53.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/1st-half",
+      "line": -4.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/2nd-quarter",
+      "line": -1.5
+     },
+     {
+      "marketGroupId": "game-lines/spread/2nd-half",
+      "line": -3.5
+     },
+     {
+      "marketGroupId": "game-lines/totals/2nd-half",
+      "line": 107.5
+     }
+    ],
+    "periodScores": [],
+    "eventId": 322268
+   },
+   "participants": [],
+   "hidden": false,
+   "tags": [
+    {
+     "id": "2",
+     "label": "Sports",
+     "slug": "sports",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/sports.png"
+    },
+    {
+     "id": "3",
+     "label": "Games",
+     "slug": "games",
+     "createdAt": "2025-09-25T16:13:27Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "5",
+     "label": "NBA",
+     "slug": "nba",
+     "createdAt": "2025-10-21T18:23:05Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+     "tradable": false,
+     "league": {
+      "id": 2,
+      "name": "NBA",
+      "sportId": 1,
+      "tagId": 5,
+      "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+      "resolution": "https://www.nba.com/",
+      "ordering": "away",
+      "activeSeriesId": 4,
+      "isOperational": true,
+      "automaticResolution": false,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "nba",
+      "abbreviation": "NBA"
+     },
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    },
+    {
+     "id": "11",
+     "label": "Basketball",
+     "slug": "basketball",
+     "createdAt": "2026-03-05T18:30:42Z",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png",
+     "tradable": false,
+     "sport": {
+      "id": 1,
+      "name": "Basketball",
+      "tagId": 11,
+      "createdAt": "2026-03-05T18:30:42Z",
+      "slug": "basketball",
+      "image": "https://static.polymarket.us/images/new-category-icons/Icon-Basketball.png"
+     },
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": [],
+     "templateImage": "https://static.polymarket.us/images/category-icons/templates/v1/basketball.png"
+    },
+    {
+     "id": "1700",
+     "label": "NBA Cup",
+     "slug": "nba-cup",
+     "updatedAt": "2026-12-04T04:09:34Z",
+     "image": "",
+     "tradable": false,
+     "subtags": [],
+     "hub": null,
+     "featuredEventIds": []
+    }
+   ],
+   "teams": [
+    {
+     "id": 33,
+     "name": "San Antonio Spurs",
+     "abbreviation": "sa",
+     "league": "nba",
+     "record": "18-5",
+     "logo": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+     "alias": "San Antonio Spurs",
+     "safeName": "Spurs",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+     "colorPrimary": "#8492a4",
+     "providerId": 24,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-sa/SAS_light_inset6.png",
+     "displayAbbreviation": "SA",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ecd4f-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "E89F51275352"
+      },
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "24"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-sa/SAS_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-sa/SAS_dark_inset6.png",
+     "color": {
+      "light": "#8492A4",
+      "dark": "#8492A4"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    },
+    {
+     "id": 39,
+     "name": "Dallas Mavericks",
+     "abbreviation": "dal",
+     "league": "nba",
+     "record": "12-9",
+     "logo": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+     "alias": "Dallas Mavericks",
+     "safeName": "Mavericks",
+     "homeIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+     "awayIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+     "colorPrimary": "#0b6dda",
+     "providerId": 25,
+     "longIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+     "shortIcon": "https://static.polymarket.us/images/teams/nba-dal/DAL_light_inset6.png",
+     "displayAbbreviation": "DAL",
+     "providerIds": [
+      {
+       "provider": "PROVIDER_SPORTSDATAIO",
+       "providerId": "25"
+      },
+      {
+       "provider": "PROVIDER_SPORTRADAR",
+       "providerId": "583ecf50-fb46-11e1-82cb-f4ce4684ea4c"
+      },
+      {
+       "provider": "PROVIDER_OPTICODDS",
+       "providerId": "7165DAB9CAE4"
+      }
+     ],
+     "longIconDark": "https://static.polymarket.us/images/teams/nba-dal/DAL_dark_inset6.png",
+     "shortIconDark": "https://static.polymarket.us/images/teams/nba-dal/DAL_dark_inset6.png",
+     "color": {
+      "light": "#0B6DDA",
+      "dark": "#497BBC"
+     },
+     "imageDisplayType": "IMAGE_DISPLAY_TYPE_LOGO"
+    }
+   ],
+   "metadata": {
+    "politics": null,
+    "gameState": {
+     "id": 147252977,
+     "gameId": 20025093,
+     "sportradarGameId": "291c57bd-bee7-4742-bac6-d791409c5293",
+     "type": "basketball",
+     "createdAt": "2026-12-01T05:00:14.239967Z",
+     "updatedAt": "2026-12-04T04:14:29.703541Z",
+     "mainSpreadLine": -8.5,
+     "mainTotalLine": 222.5,
+     "marketGroupStats": [
+      {
+       "marketGroupId": "game-lines/spread/full-game",
+       "line": -8.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/full-game",
+       "line": 222.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-half",
+       "line": 114.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-quarter",
+       "line": -2.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/1st-quarter",
+       "line": 57.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/2nd-quarter",
+       "line": 56.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/3rd-quarter",
+       "line": -2.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/3rd-quarter",
+       "line": 54.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/4th-quarter",
+       "line": -1.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/4th-quarter",
+       "line": 53.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/1st-half",
+       "line": -4.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/2nd-quarter",
+       "line": -1.5
+      },
+      {
+       "marketGroupId": "game-lines/spread/2nd-half",
+       "line": -3.5
+      },
+      {
+       "marketGroupId": "game-lines/totals/2nd-half",
+       "line": 107.5
+      }
+     ],
+     "periodScores": [],
+     "eventId": 0
+    }
+   },
+   "sortType": "price",
+   "marketGroups": [],
+   "streamProvider": "",
+   "streamRequiresAuth": false,
+   "combos": {
+    "enabled": true,
+    "numMarkets": 585,
+    "numSpreadsAndTotalsMarkets": 258
+   },
+   "marketCounts": {
+    "numMarkets": 595,
+    "numSpreadsAndTotalsMarkets": 258
+   },
+   "fixtureId": "jvhEqkxcWtd2sOA080Tw",
+   "insiderTradingRules": null,
+   "payoutEstimateMessage": "",
+   "payoutEstimateTime": "",
+   "liveStartTime": "",
+   "liveEndTime": ""
+  }
+ ],
+ "league": {
+  "name": "NBA",
+  "slug": "nba",
+  "image": "https://static-preprod.polymarket.us/images/leagues/nba/NBA_dark.png",
+  "isOperational": true,
+  "id": 2,
+  "sportId": 1,
+  "tagId": 5,
+  "resolution": "https://www.nba.com/",
+  "ordering": "away",
+  "activeSeriesId": 4,
+  "createdAt": "2026-03-05T18:30:42Z",
+  "abbreviation": "NBA"
+ }
+}

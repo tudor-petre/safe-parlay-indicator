@@ -1,0 +1,23 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "teams": [],
+  "players": [
+   {
+    "name": "Tomas Vidovic",
+    "slug": "tomas-vidovic",
+    "position": "F-G",
+    "team": "LAL",
+    "url": "https://statz.ai/nba/players/tomas-vidovic?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+   }
+  ]
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "Player: Tomas Vidovic, LAL (slug tomas-vidovic)",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

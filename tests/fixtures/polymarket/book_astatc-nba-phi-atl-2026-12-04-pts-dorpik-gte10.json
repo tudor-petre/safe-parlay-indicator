@@ -1,0 +1,83 @@
+{
+ "marketData": {
+  "marketSlug": "astatc-nba-phi-atl-2026-12-04-pts-dorpik-gte10",
+  "bids": [
+   {
+    "px": {
+     "value": "0.8800",
+     "currency": "USD"
+    },
+    "qty": "24.0000"
+   },
+   {
+    "px": {
+     "value": "0.8700",
+     "currency": "USD"
+    },
+    "qty": "277.0000"
+   },
+   {
+    "px": {
+     "value": "0.8600",
+     "currency": "USD"
+    },
+    "qty": "20.0000"
+   },
+   {
+    "px": {
+     "value": "0.8500",
+     "currency": "USD"
+    },
+    "qty": "20.0000"
+   },
+   {
+    "px": {
+     "value": "0.0100",
+     "currency": "USD"
+    },
+    "qty": "5007.0000"
+   }
+  ],
+  "offers": [
+   {
+    "px": {
+     "value": "0.9800",
+     "currency": "USD"
+    },
+    "qty": "7.0000"
+   },
+   {
+    "px": {
+     "value": "0.9900",
+     "currency": "USD"
+    },
+    "qty": "8.0000"
+   }
+  ],
+  "state": "MARKET_STATE_OPEN",
+  "stats": {
+   "sharesTraded": "0.0000",
+   "notionalTraded": {
+    "value": "0.0000",
+    "currency": "USD"
+   },
+   "notionalSetTime": "2026-12-03T04:06:14.523350984Z",
+   "currentPx": {
+    "value": "0.9300",
+    "currency": "USD"
+   },
+   "lastPriceSample": {
+    "longPx": {
+     "value": "0.9300",
+     "currency": "USD"
+    },
+    "shortPx": {
+     "value": "0.07",
+     "currency": "USD"
+    },
+    "ts": "2026-12-04T03:10:09.884957854Z"
+   }
+  },
+  "transactTime": "2026-12-04T03:10:09.884957854Z"
+ }
+}

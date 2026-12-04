@@ -1,0 +1,126 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "NBA Injury Report - Atlanta Hawks",
+  "subtitle": "6 listed players",
+  "panels": [
+   {
+    "key": "injuries",
+    "title": "Injury report",
+    "subtitle": "Most serious first",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "Kofi Ansah",
+      "detail": "ATL · F · Out · expected back 2026-12-12",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/kofi-ansah.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/kofi-ansah?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "kofi-ansah",
+      "team": "ATL",
+      "status": "Out",
+      "return_date": "2026-12-12",
+      "note": "Injury/Illness - Left Foot Fracture. Synthetic test note: listed Out, expected back 2026-12-12.",
+      "updated": "2026-12-03T22:30:29Z"
+     },
+     {
+      "rank": 2,
+      "name": "Marek Kettering",
+      "detail": "ATL · G · Out · expected back 2026-12-19",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/marek-kettering.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/marek-kettering?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "marek-kettering",
+      "team": "ATL",
+      "status": "Out",
+      "return_date": "2026-12-19",
+      "note": "Injury/Illness - Wrist Sprain. Synthetic test note: listed Out, expected back 2026-12-19.",
+      "updated": "2026-12-03T22:30:29Z"
+     },
+     {
+      "rank": 3,
+      "name": "Yorick Ellery",
+      "detail": "ATL · F · Out · expected back 2027-03-17",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/yorick-ellery.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/yorick-ellery?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "yorick-ellery",
+      "team": "ATL",
+      "status": "Out",
+      "return_date": "2027-03-17",
+      "note": "Injury/Illness - Shoulder Sprain. Synthetic test note: listed Out, expected back 2027-03-17.",
+      "updated": "2026-12-03T22:30:29Z"
+     },
+     {
+      "rank": 4,
+      "name": "Briar Abernethy",
+      "detail": "ATL · C · Out · expected back 2027-07-01",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/briar-abernethy.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/briar-abernethy?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "briar-abernethy",
+      "team": "ATL",
+      "status": "Out",
+      "return_date": "2027-07-01",
+      "note": "Injury/Illness - Hamstring Strain. Synthetic test note: listed Out, expected back 2027-07-01.",
+      "updated": "2026-12-03T22:30:29Z"
+     },
+     {
+      "rank": 5,
+      "name": "Rafe Jarrow",
+      "detail": "ATL · C · Questionable",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/rafe-jarrow.png",
+      "round": false,
+      "badge": null,
+      "url": "https://statz.ai/nba/players/rafe-jarrow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "rafe-jarrow",
+      "team": "ATL",
+      "status": "Questionable",
+      "return_date": null,
+      "note": "Injury/Illness - Hamstring Strain. Synthetic test note: listed Questionable, no return date given.",
+      "updated": "2026-12-03T22:30:30Z"
+     },
+     {
+      "rank": 6,
+      "name": "Yates Northcote",
+      "detail": "ATL · F · Questionable",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/yates-northcote.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/yates-northcote?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "yates-northcote",
+      "team": "ATL",
+      "status": "Questionable",
+      "return_date": null,
+      "note": "Injury/Illness - Knee Soreness. Synthetic test note: listed Questionable, no return date given.",
+      "updated": "2026-12-03T22:30:30Z"
+     }
+    ]
+   }
+  ],
+  "link": {
+   "label": "Full injury report on Statz",
+   "url": "https://statz.ai/nba/injuries?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "image": "https://statz.ai/nba/images/team-logos/ATL.png"
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "NBA Injury Report - Atlanta Hawks - 6 listed players\n\nInjury report (Most serious first):\n1. Kofi Ansah - - (ATL · F · Out · expected back 2026-12-12)\n2. Marek Kettering - - (ATL · G · Out · expected back 2026-12-19)\n3. Yorick Ellery - - (ATL · F · Out · expected back 2027-03-17)\n4. Briar Abernethy - - (ATL · C · Out · expected back 2027-07-01)\n5. Rafe Jarrow - - (ATL · C · Questionable)\n(6 rows in full in the structured result)\n\nFull injury report on Statz: https://statz.ai/nba/injuries?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

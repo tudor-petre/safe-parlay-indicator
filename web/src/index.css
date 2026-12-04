@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Dark, card-based sports-stats look: near-black page, charcoal rounded cards, indigo accents. */
+@theme {
+  --color-page: #0c0d10;
+  --color-card: #1a1c20;
+  --color-well: #111316;
+  --color-line: #2a2d33;
+  --color-ink: #ececee;
+  --color-mute: #8d929b;
+  --color-tab: #6f7ad9;
+  --color-accent: #7c83ff;
+  --color-hit: #4fb35a;
+  --color-miss: #e0613d;
+  --color-r-blue: #4a4cf0;
+  --color-r-teal: #3aa3b2;
+  --color-r-green: #5fae3c;
+  --color-r-yellow: #d5a22b;
+  --color-r-orange: #e07a2c;
+  --color-r-red: #d9473b;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { background: var(--color-page); color: var(--color-ink); }
+body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+input[type="range"] { accent-color: var(--color-accent); }

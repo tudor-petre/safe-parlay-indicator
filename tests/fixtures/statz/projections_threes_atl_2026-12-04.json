@@ -1,0 +1,282 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "Statz Projections - Projected 3-pointers made",
+  "subtitle": "Friday, December 4, 2026 · Atlanta Hawks · Statz model",
+  "panels": [
+   {
+    "key": "threes",
+    "title": "Projected 3-pointers made",
+    "subtitle": "Statz model projection per player",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "Cosmo Sallow",
+      "detail": "ATL vs PHI · 7.3 pts · 7.3 reb · 3.6 ast",
+      "value": 2.4,
+      "image": "https://example.com/synthetic-headshots/cosmo-sallow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/cosmo-sallow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "cosmo-sallow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 7.3,
+       "reb": 7.3,
+       "ast": 3.6,
+       "fg3m": 2.4,
+       "stl": 0.7,
+       "blk": 0.5
+      }
+     },
+     {
+      "rank": 2,
+      "name": "Milo Zane",
+      "detail": "ATL vs PHI · 23.6 pts · 8.4 reb · 1.4 ast",
+      "value": 2.4,
+      "image": "https://example.com/synthetic-headshots/milo-zane.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/milo-zane?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "milo-zane",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 23.6,
+       "reb": 8.4,
+       "ast": 1.4,
+       "fg3m": 2.4,
+       "stl": 0.6,
+       "blk": 0.5
+      }
+     },
+     {
+      "rank": 3,
+      "name": "Marek Marlow",
+      "detail": "ATL vs PHI · 20.1 pts · 5.6 reb · 6.8 ast",
+      "value": 2.4,
+      "image": "https://example.com/synthetic-headshots/marek-marlow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/marek-marlow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "marek-marlow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 20.1,
+       "reb": 5.6,
+       "ast": 6.8,
+       "fg3m": 2.4,
+       "stl": 0.4,
+       "blk": 0.7
+      }
+     },
+     {
+      "rank": 4,
+      "name": "Dorian Pike",
+      "detail": "ATL vs PHI · 17.7 pts · 6.2 reb · 5.7 ast",
+      "value": 1.9,
+      "image": "https://example.com/synthetic-headshots/dorian-pike.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/dorian-pike?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "dorian-pike",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 17.7,
+       "reb": 6.2,
+       "ast": 5.7,
+       "fg3m": 1.9,
+       "stl": 0.4,
+       "blk": 0.8
+      }
+     },
+     {
+      "rank": 5,
+      "name": "Cael Ellery",
+      "detail": "ATL vs PHI · 15.9 pts · 6.7 reb · 3.8 ast",
+      "value": 1.8,
+      "image": "https://example.com/synthetic-headshots/cael-ellery.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/cael-ellery?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "cael-ellery",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 15.9,
+       "reb": 6.7,
+       "ast": 3.8,
+       "fg3m": 1.8,
+       "stl": 0.6,
+       "blk": 0.7
+      }
+     },
+     {
+      "rank": 6,
+      "name": "Vance Hartigan",
+      "detail": "ATL vs PHI · 14.1 pts · 6.7 reb · 0.9 ast",
+      "value": 1.7,
+      "image": "https://example.com/synthetic-headshots/vance-hartigan.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/vance-hartigan?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "vance-hartigan",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 14.1,
+       "reb": 6.7,
+       "ast": 0.9,
+       "fg3m": 1.7,
+       "stl": 1.6,
+       "blk": 0.9
+      }
+     },
+     {
+      "rank": 7,
+      "name": "Otis Orwell",
+      "detail": "ATL vs PHI · 10.7 pts · 4.5 reb · 5.2 ast",
+      "value": 1.6,
+      "image": "https://example.com/synthetic-headshots/otis-orwell.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/otis-orwell?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "otis-orwell",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 10.7,
+       "reb": 4.5,
+       "ast": 5.2,
+       "fg3m": 1.6,
+       "stl": 1.6,
+       "blk": 0.8
+      }
+     },
+     {
+      "rank": 8,
+      "name": "Yates Northcote",
+      "detail": "ATL vs PHI · 11.9 pts · 4.9 reb · 4 ast",
+      "value": 1.3,
+      "image": "https://example.com/synthetic-headshots/yates-northcote.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/yates-northcote?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "yates-northcote",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 11.9,
+       "reb": 4.9,
+       "ast": 4.0,
+       "fg3m": 1.3,
+       "stl": 1.1,
+       "blk": 0.7
+      }
+     },
+     {
+      "rank": 9,
+      "name": "Otis Oakley",
+      "detail": "ATL vs PHI · 13.8 pts · 2.5 reb · 3 ast",
+      "value": 1.2,
+      "image": "https://example.com/synthetic-headshots/otis-oakley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/otis-oakley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "otis-oakley",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 13.8,
+       "reb": 2.5,
+       "ast": 3.0,
+       "fg3m": 1.2,
+       "stl": 1.3,
+       "blk": 0.3
+      }
+     },
+     {
+      "rank": 10,
+      "name": "Jory Farrow",
+      "detail": "ATL vs PHI · 9.1 pts · 4.5 reb · 1.1 ast",
+      "value": 1.2,
+      "image": "https://example.com/synthetic-headshots/jory-farrow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/jory-farrow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "jory-farrow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 9.1,
+       "reb": 4.5,
+       "ast": 1.1,
+       "fg3m": 1.2,
+       "stl": 1.1,
+       "blk": 1.4
+      }
+     },
+     {
+      "rank": 11,
+      "name": "Ansel Grantham",
+      "detail": "ATL vs PHI · 8.9 pts · 4.5 reb · 7 ast",
+      "value": 0.8,
+      "image": "https://example.com/synthetic-headshots/ansel-grantham.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/ansel-grantham?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "ansel-grantham",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 8.9,
+       "reb": 4.5,
+       "ast": 7.0,
+       "fg3m": 0.8,
+       "stl": 0.8,
+       "blk": 0.9
+      }
+     },
+     {
+      "rank": 12,
+      "name": "Ivo Marlow",
+      "detail": "ATL vs PHI · 24.7 pts · 9 reb · 4.9 ast",
+      "value": 0.6,
+      "image": "https://example.com/synthetic-headshots/ivo-marlow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/players/ivo-marlow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "ivo-marlow",
+      "team": "ATL",
+      "opponent": "PHI",
+      "statz_projected": {
+       "pts": 24.7,
+       "reb": 9.0,
+       "ast": 4.9,
+       "fg3m": 0.6,
+       "stl": 1.1,
+       "blk": 0.9
+      }
+     }
+    ]
+   }
+  ],
+  "note": "Projections are Statz model estimates, not certainties.",
+  "link": {
+   "label": "Every player projection on Statz",
+   "url": "https://statz.ai/nba/projections/players?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "Statz Projections - Projected 3-pointers made - Friday, December 4, 2026 · Atlanta Hawks · Statz model\n\nProjected 3-pointers made (Statz model projection per player):\n1. Cosmo Sallow - 2.4 (ATL vs PHI · 7.3 pts · 7.3 reb · 3.6 ast)\n2. Milo Zane - 2.4 (ATL vs PHI · 23.6 pts · 8.4 reb · 1.4 ast)\n3. Marek Marlow - 2.4 (ATL vs PHI · 20.1 pts · 5.6 reb · 6.8 ast)\n4. Dorian Pike - 1.9 (ATL vs PHI · 17.7 pts · 6.2 reb · 5.7 ast)\n5. Cael Ellery - 1.8 (ATL vs PHI · 15.9 pts · 6.7 reb · 3.8 ast)\n(12 rows in full in the structured result)\n\nProjections are Statz model estimates, not certainties.\n\nEvery player projection on Statz: https://statz.ai/nba/projections/players?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

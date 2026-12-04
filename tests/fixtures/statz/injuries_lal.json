@@ -1,0 +1,46 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "NBA Injury Report - Los Angeles Lakers",
+  "subtitle": "1 listed player",
+  "panels": [
+   {
+    "key": "injuries",
+    "title": "Injury report",
+    "subtitle": "Most serious first",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "Rory Vance",
+      "detail": "LAL · G-F · Day-To-Day · expected back 2026-12-06",
+      "value": null,
+      "image": "https://example.com/synthetic-headshots/rory-vance.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/LAL.png",
+      "url": "https://statz.ai/nba/players/rory-vance?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "slug": "rory-vance",
+      "team": "LAL",
+      "status": "Day-To-Day",
+      "return_date": "2026-12-06",
+      "note": "Injury/Illness - Hip Contusion. Synthetic test note: listed Day-To-Day, expected back 2026-12-06.",
+      "updated": "2026-12-03T06:40:03Z"
+     }
+    ]
+   }
+  ],
+  "link": {
+   "label": "Full injury report on Statz",
+   "url": "https://statz.ai/nba/injuries?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "image": "https://statz.ai/nba/images/team-logos/LAL.png"
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "NBA Injury Report - Los Angeles Lakers - 1 listed player\n\nInjury report (Most serious first):\n1. Rory Vance - - (LAL · G-F · Day-To-Day · expected back 2026-12-06)\n\nFull injury report on Statz: https://statz.ai/nba/injuries?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

@@ -1,0 +1,598 @@
+[
+ {
+  "name": "search",
+  "title": "Search Statz NBA",
+  "description": "Synthetic description of the search tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "The query argument."
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "Search Statz NBA",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done"
+  }
+ },
+ {
+  "name": "get_player_stat_leaders",
+  "title": "NBA player stat leaders",
+  "description": "Synthetic description of the get_player_stat_leaders tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "stat": {
+     "type": "string",
+     "enum": [
+      "points",
+      "rebounds",
+      "assists",
+      "threes",
+      "steals",
+      "blocks",
+      "turnovers",
+      "field_goal_pct",
+      "three_point_pct",
+      "free_throw_pct",
+      "offensive_rebounds",
+      "defensive_rebounds",
+      "field_goals_made",
+      "free_throws_made",
+      "plus_minus"
+     ],
+     "description": "The stat argument."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 25,
+     "description": "The limit argument."
+    },
+    "min_games": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 82,
+     "description": "The min_games argument."
+    },
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    },
+    "position": {
+     "type": "string",
+     "enum": [
+      "guard",
+      "forward",
+      "center"
+     ],
+     "description": "The position argument."
+    }
+   },
+   "required": [
+    "stat"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA player stat leaders",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_team_stat_leaders",
+  "title": "NBA team stat leaders",
+  "description": "Synthetic description of the get_team_stat_leaders tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "stat": {
+     "type": "string",
+     "enum": [
+      "wins",
+      "win_pct",
+      "points",
+      "points_allowed",
+      "rebounds",
+      "assists",
+      "steals",
+      "blocks",
+      "turnovers",
+      "threes",
+      "three_attempts",
+      "field_goal_pct",
+      "three_point_pct",
+      "free_throw_pct"
+     ],
+     "description": "The stat argument."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30,
+     "description": "The limit argument."
+    }
+   },
+   "required": [
+    "stat"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA team stat leaders",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_player",
+  "title": "NBA player profile",
+  "description": "Synthetic description of the get_player tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player": {
+     "type": "string",
+     "description": "The player argument."
+    }
+   },
+   "required": [
+    "player"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA player profile",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_player_game_log",
+  "title": "NBA player game log",
+  "description": "Synthetic description of the get_player_game_log tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player": {
+     "type": "string",
+     "description": "The player argument."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30,
+     "description": "The limit argument."
+    }
+   },
+   "required": [
+    "player"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA player game log",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_team_game_by_game",
+  "title": "NBA team game by game",
+  "description": "Synthetic description of the get_team_game_by_game tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    },
+    "stat": {
+     "type": "string",
+     "enum": [
+      "points",
+      "rebounds",
+      "assists",
+      "threes_made",
+      "steals",
+      "blocks",
+      "turnovers",
+      "minutes",
+      "field_goals_made",
+      "field_goals_attempted",
+      "threes_attempted",
+      "free_throws_made",
+      "free_throws_attempted",
+      "offensive_rebounds",
+      "defensive_rebounds",
+      "fouls"
+     ],
+     "description": "The stat argument."
+    },
+    "last": {
+     "type": "integer",
+     "minimum": 5,
+     "maximum": 15,
+     "description": "The last argument."
+    },
+    "location": {
+     "type": "string",
+     "enum": [
+      "home",
+      "away"
+     ],
+     "description": "The location argument."
+    }
+   },
+   "required": [
+    "team",
+    "stat"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA team game by game",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_team",
+  "title": "NBA team profile",
+  "description": "Synthetic description of the get_team tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    }
+   },
+   "required": [
+    "team"
+   ],
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA team profile",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_standings",
+  "title": "NBA standings",
+  "description": "Synthetic description of the get_standings tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "conference": {
+     "type": "string",
+     "enum": [
+      "east",
+      "west"
+     ],
+     "description": "The conference argument."
+    }
+   },
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA standings",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_games",
+  "title": "NBA games",
+  "description": "Synthetic description of the get_games tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "description": "The date argument."
+    },
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    }
+   },
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA games",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_player_projections",
+  "title": "NBA player projections",
+  "description": "Synthetic description of the get_player_projections tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "description": "The date argument."
+    },
+    "stat": {
+     "type": "string",
+     "enum": [
+      "points",
+      "rebounds",
+      "assists",
+      "threes",
+      "steals",
+      "blocks"
+     ],
+     "description": "The stat argument."
+    },
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 25,
+     "description": "The limit argument."
+    }
+   },
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA player projections",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "get_injuries",
+  "title": "NBA injury report",
+  "description": "Synthetic description of the get_injuries tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "type": "string",
+     "description": "The team argument."
+    }
+   },
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "NBA injury report",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done"
+  }
+ },
+ {
+  "name": "open_statz_nba",
+  "title": "Statz NBA",
+  "description": "Synthetic description of the open_statz_nba tool (fixture placeholder).",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "icons": [
+   {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=",
+    "mime_type": "image/svg+xml",
+    "sizes": [
+     "any"
+    ]
+   }
+  ],
+  "annotations": {
+   "title": "Statz NBA",
+   "read_only_hint": true,
+   "destructive_hint": false,
+   "idempotent_hint": true,
+   "open_world_hint": false
+  },
+  "meta": {
+   "openai/toolInvocation/invoking": "Working…",
+   "openai/toolInvocation/invoked": "Done",
+   "ui": "Done",
+   "openai/outputTemplate": "Done",
+   "openai/ui": "Done"
+  }
+ }
+]

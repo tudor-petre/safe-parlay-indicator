@@ -1,0 +1,1043 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "Philadelphia 76ers Minutes - game by game",
+  "subtitle": "Last 15 games · 2026-27",
+  "panels": [
+   {
+    "key": "minutes",
+    "title": "Minutes",
+    "subtitle": "",
+    "layout": "grid",
+    "unit": "count",
+    "columns": [
+     {
+      "key": "1655",
+      "label": "12/2",
+      "date": "2026-12-02",
+      "sub": "DEN",
+      "image": "https://statz.ai/nba/images/team-logos/DEN.png",
+      "venue": "H",
+      "result": "L",
+      "score": "94-114",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-denver-nuggets-2026-12-02/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1647",
+      "label": "12/1",
+      "date": "2026-12-01",
+      "sub": "MEM",
+      "image": "https://statz.ai/nba/images/team-logos/MEM.png",
+      "venue": "H",
+      "result": "W",
+      "score": "125-98",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-memphis-grizzlies-2026-12-01/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1628",
+      "label": "11/28",
+      "date": "2026-11-28",
+      "sub": "HOU",
+      "image": "https://statz.ai/nba/images/team-logos/HOU.png",
+      "venue": "A",
+      "result": "W",
+      "score": "125-117",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/houston-rockets-vs-philadelphia-76ers-2026-11-28/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1615",
+      "label": "11/27",
+      "date": "2026-11-27",
+      "sub": "IND",
+      "image": "https://statz.ai/nba/images/team-logos/IND.png",
+      "venue": "A",
+      "result": "W",
+      "score": "115-96",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/indiana-pacers-vs-philadelphia-76ers-2026-11-27/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1604",
+      "label": "11/25",
+      "date": "2026-11-25",
+      "sub": "MIA",
+      "image": "https://statz.ai/nba/images/team-logos/MIA.png",
+      "venue": "H",
+      "result": "W",
+      "score": "101-100",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-miami-heat-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1592",
+      "label": "11/23",
+      "date": "2026-11-23",
+      "sub": "POR",
+      "image": "https://statz.ai/nba/images/team-logos/POR.png",
+      "venue": "H",
+      "result": "W",
+      "score": "125-92",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-portland-trail-blazers-2026-11-23/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1578",
+      "label": "11/21",
+      "date": "2026-11-21",
+      "sub": "MIL",
+      "image": "https://statz.ai/nba/images/team-logos/MIL.png",
+      "venue": "H",
+      "result": "L",
+      "score": "92-104",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-milwaukee-bucks-2026-11-21/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1556",
+      "label": "11/18",
+      "date": "2026-11-18",
+      "sub": "ORL",
+      "image": "https://statz.ai/nba/images/team-logos/ORL.png",
+      "venue": "A",
+      "result": "L",
+      "score": "104-128",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/orlando-magic-vs-philadelphia-76ers-2026-11-18/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1543",
+      "label": "11/16",
+      "date": "2026-11-16",
+      "sub": "BKN",
+      "image": "https://statz.ai/nba/images/team-logos/BKN.png",
+      "venue": "A",
+      "result": "L",
+      "score": "107-120",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/brooklyn-nets-vs-philadelphia-76ers-2026-11-16/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1531",
+      "label": "11/15",
+      "date": "2026-11-15",
+      "sub": "IND",
+      "image": "https://statz.ai/nba/images/team-logos/IND.png",
+      "venue": "H",
+      "result": "W",
+      "score": "101-99",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-indiana-pacers-2026-11-15/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1513",
+      "label": "11/12",
+      "date": "2026-11-12",
+      "sub": "TOR",
+      "image": "https://statz.ai/nba/images/team-logos/TOR.png",
+      "venue": "H",
+      "result": "L",
+      "score": "103-124",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-toronto-raptors-2026-11-12/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1498",
+      "label": "11/10",
+      "date": "2026-11-10",
+      "sub": "BOS",
+      "image": "https://statz.ai/nba/images/team-logos/BOS.png",
+      "venue": "H",
+      "result": "W",
+      "score": "122-95",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-boston-celtics-2026-11-10/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1482",
+      "label": "11/8",
+      "date": "2026-11-08",
+      "sub": "CHI",
+      "image": "https://statz.ai/nba/images/team-logos/CHI.png",
+      "venue": "A",
+      "result": "W",
+      "score": "127-109",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/chicago-bulls-vs-philadelphia-76ers-2026-11-08/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1468",
+      "label": "11/6",
+      "date": "2026-11-06",
+      "sub": "CLE",
+      "image": "https://statz.ai/nba/images/team-logos/CLE.png",
+      "venue": "A",
+      "result": "L",
+      "score": "116-124",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/cleveland-cavaliers-vs-philadelphia-76ers-2026-11-06/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     },
+     {
+      "key": "1450",
+      "label": "11/4",
+      "date": "2026-11-04",
+      "sub": "DET",
+      "image": "https://statz.ai/nba/images/team-logos/DET.png",
+      "venue": "A",
+      "result": "W",
+      "score": "118-108",
+      "competition": null,
+      "url": "https://statz.ai/nba/games/detroit-pistons-vs-philadelphia-76ers-2026-11-04/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+     }
+    ],
+    "total": null,
+    "rows": [
+     {
+      "name": "Kellan Calloway",
+      "detail": "G · 15 games",
+      "url": "https://statz.ai/nba/players/kellan-calloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/kellan-calloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 15,
+      "avg": 11,
+      "cells": [
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 13,
+        "sub": null
+       },
+       {
+        "v": 6,
+        "sub": null
+       },
+       {
+        "v": 5,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 10,
+        "sub": null
+       },
+       {
+        "v": 7,
+        "sub": null
+       },
+       {
+        "v": 6,
+        "sub": null
+       },
+       {
+        "v": 12,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 8,
+        "sub": null
+       },
+       {
+        "v": 6,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Hart Galloway",
+      "detail": "G · 14 games",
+      "url": "https://statz.ai/nba/players/hart-galloway?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/hart-galloway.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 14,
+      "avg": 16,
+      "cells": [
+       {
+        "v": 18,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 11,
+        "sub": null
+       },
+       {
+        "v": 22,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 22,
+        "sub": null
+       },
+       null,
+       {
+        "v": 22,
+        "sub": null
+       },
+       {
+        "v": 21,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 10,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 13,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Keon Delacroix",
+      "detail": "F · 11 games",
+      "url": "https://statz.ai/nba/players/keon-delacroix?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/keon-delacroix.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 11,
+      "avg": 18,
+      "cells": [
+       null,
+       {
+        "v": 21,
+        "sub": null
+       },
+       null,
+       {
+        "v": 12,
+        "sub": null
+       },
+       {
+        "v": 18,
+        "sub": null
+       },
+       {
+        "v": 20,
+        "sub": null
+       },
+       {
+        "v": 18,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       null,
+       {
+        "v": 22,
+        "sub": null
+       },
+       null,
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 21,
+        "sub": null
+       },
+       {
+        "v": 23,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Marcus Hale",
+      "detail": "F-C · 10 games",
+      "url": "https://statz.ai/nba/players/marcus-hale?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/marcus-hale.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 10,
+      "avg": 31,
+      "cells": [
+       null,
+       {
+        "v": 34,
+        "sub": null
+       },
+       null,
+       {
+        "v": 28,
+        "sub": null
+       },
+       null,
+       null,
+       {
+        "v": 36,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       null,
+       {
+        "v": 35,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       },
+       {
+        "v": 31,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Theo Barnett",
+      "detail": "G · 9 games",
+      "url": "https://statz.ai/nba/players/theo-barnett?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/theo-barnett.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 9,
+      "avg": 31,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 27,
+        "sub": null
+       },
+       null,
+       null,
+       {
+        "v": 38,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       },
+       {
+        "v": 25,
+        "sub": null
+       },
+       {
+        "v": 30,
+        "sub": null
+       },
+       {
+        "v": 37,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Ulric Abernethy",
+      "detail": "F · 9 games",
+      "url": "https://statz.ai/nba/players/ulric-abernethy?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/ulric-abernethy.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 9,
+      "avg": 19,
+      "cells": [
+       null,
+       null,
+       null,
+       null,
+       {
+        "v": 21,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       null,
+       null,
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 21,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       {
+        "v": 24,
+        "sub": null
+       },
+       {
+        "v": 18,
+        "sub": null
+       },
+       {
+        "v": 25,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Yorick Lowell",
+      "detail": "G · 15 games",
+      "url": "https://statz.ai/nba/players/yorick-lowell?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/yorick-lowell.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 15,
+      "avg": 25,
+      "cells": [
+       {
+        "v": 24,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       {
+        "v": 26,
+        "sub": null
+       },
+       {
+        "v": 25,
+        "sub": null
+       },
+       {
+        "v": 21,
+        "sub": null
+       },
+       {
+        "v": 22,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       },
+       {
+        "v": 22,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       },
+       {
+        "v": 22,
+        "sub": null
+       },
+       {
+        "v": 27,
+        "sub": null
+       },
+       {
+        "v": 20,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       {
+        "v": 21,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Tobin Jarrow",
+      "detail": "G · 15 games",
+      "url": "https://statz.ai/nba/players/tobin-jarrow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/tobin-jarrow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 15,
+      "avg": 30,
+      "cells": [
+       {
+        "v": 36,
+        "sub": null
+       },
+       {
+        "v": 26,
+        "sub": null
+       },
+       {
+        "v": 27,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       {
+        "v": 29,
+        "sub": null
+       },
+       {
+        "v": 26,
+        "sub": null
+       },
+       {
+        "v": 32,
+        "sub": null
+       },
+       {
+        "v": 28,
+        "sub": null
+       },
+       {
+        "v": 32,
+        "sub": null
+       },
+       {
+        "v": 35,
+        "sub": null
+       },
+       {
+        "v": 27,
+        "sub": null
+       },
+       {
+        "v": 26,
+        "sub": null
+       },
+       {
+        "v": 26,
+        "sub": null
+       },
+       {
+        "v": 35,
+        "sub": null
+       },
+       {
+        "v": 36,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Soren Oakley",
+      "detail": "F · 5 games",
+      "url": "https://statz.ai/nba/players/soren-oakley?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/soren-oakley.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 5,
+      "avg": 33,
+      "cells": [
+       null,
+       {
+        "v": 29,
+        "sub": null
+       },
+       null,
+       {
+        "v": 33,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       },
+       {
+        "v": 34,
+        "sub": null
+       },
+       {
+        "v": 36,
+        "sub": null
+       },
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "name": "Lazar Jessop",
+      "detail": "F · 14 games",
+      "url": "https://statz.ai/nba/players/lazar-jessop?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/lazar-jessop.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 14,
+      "avg": 15,
+      "cells": [
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       {
+        "v": 8,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 12,
+        "sub": null
+       },
+       {
+        "v": 19,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 8,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 18,
+        "sub": null
+       },
+       {
+        "v": 17,
+        "sub": null
+       },
+       null
+      ]
+     },
+     {
+      "name": "Jaro Ashgrove",
+      "detail": "F · 7 games",
+      "url": "https://statz.ai/nba/players/jaro-ashgrove?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/jaro-ashgrove.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 7,
+      "avg": 12,
+      "cells": [
+       {
+        "v": 10,
+        "sub": null
+       },
+       {
+        "v": 13,
+        "sub": null
+       },
+       {
+        "v": 7,
+        "sub": null
+       },
+       {
+        "v": 13,
+        "sub": null
+       },
+       {
+        "v": 16,
+        "sub": null
+       },
+       {
+        "v": 10,
+        "sub": null
+       },
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       {
+        "v": 16,
+        "sub": null
+       }
+      ]
+     },
+     {
+      "name": "Milo Lowell",
+      "detail": "F · 7 games",
+      "url": "https://statz.ai/nba/players/milo-lowell?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/milo-lowell.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 7,
+      "avg": 30,
+      "cells": [
+       {
+        "v": 27,
+        "sub": null
+       },
+       null,
+       {
+        "v": 24,
+        "sub": null
+       },
+       {
+        "v": 31,
+        "sub": null
+       },
+       null,
+       {
+        "v": 28,
+        "sub": null
+       },
+       null,
+       {
+        "v": 36,
+        "sub": null
+       },
+       null,
+       null,
+       null,
+       {
+        "v": 30,
+        "sub": null
+       },
+       null,
+       {
+        "v": 33,
+        "sub": null
+       },
+       null
+      ]
+     },
+     {
+      "name": "Keon Sallow",
+      "detail": "G · 11 games",
+      "url": "https://statz.ai/nba/players/keon-sallow?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/keon-sallow.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 11,
+      "avg": 11,
+      "cells": [
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 9,
+        "sub": null
+       },
+       {
+        "v": 11,
+        "sub": null
+       },
+       {
+        "v": 7,
+        "sub": null
+       },
+       null,
+       {
+        "v": 9,
+        "sub": null
+       },
+       {
+        "v": 7,
+        "sub": null
+       },
+       {
+        "v": 7,
+        "sub": null
+       },
+       null,
+       {
+        "v": 19,
+        "sub": null
+       },
+       {
+        "v": 15,
+        "sub": null
+       },
+       {
+        "v": 11,
+        "sub": null
+       },
+       null,
+       {
+        "v": 8,
+        "sub": null
+       },
+       null
+      ]
+     },
+     {
+      "name": "Dax Blackwood",
+      "detail": "C · 6 games",
+      "url": "https://statz.ai/nba/players/dax-blackwood?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "image": "https://example.com/synthetic-headshots/dax-blackwood.png",
+      "round": true,
+      "badge": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "games": 6,
+      "avg": 11,
+      "cells": [
+       {
+        "v": 10,
+        "sub": null
+       },
+       null,
+       {
+        "v": 14,
+        "sub": null
+       },
+       {
+        "v": 14,
+        "sub": null
+       },
+       null,
+       null,
+       null,
+       {
+        "v": 10,
+        "sub": null
+       },
+       null,
+       {
+        "v": 7,
+        "sub": null
+       },
+       null,
+       null,
+       null,
+       {
+        "v": 11,
+        "sub": null
+       },
+       null
+      ]
+     }
+    ],
+    "hidden": {
+     "count": 2,
+     "min_games": 5,
+     "fewer": 2,
+     "more": 0
+    }
+   }
+  ],
+  "note": "A blank is a game the player did not play. 2 players with fewer than 5 games not shown.",
+  "link": {
+   "label": "See Philadelphia 76ers Minutes on Statz",
+   "url": "https://statz.ai/nba/teams/philadelphia-76ers?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "image": "https://statz.ai/nba/images/team-logos/PHI.png"
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "Philadelphia 76ers Minutes - game by game - Last 15 games · 2026-27\n\nMinutes:\nGames, newest first: 12/2 v DEN (H) L 94-114 | 12/1 v MEM (H) W 125-98 | 11/28 at HOU (A) W 125-117 | 11/27 at IND (A) W 115-96 | 11/25 v MIA (H) W 101-100 | 11/23 v POR (H) W 125-92 | 11/21 v MIL (H) L 92-104 | 11/18 at ORL (A) L 104-128 | 11/16 at BKN (A) L 107-120 | 11/15 v IND (H) W 101-99 | 11/12 v TOR (H) L 103-124 | 11/10 v BOS (H) W 122-95 | 11/8 at CHI (A) W 127-109 | 11/6 at CLE (A) L 116-124 | 11/4 at DET (A) W 118-108\nEach player: average per game played, then the figure in each game in that order (\"-\" = did not play).\nKellan Calloway (G · 15 games): avg 10.7 | 14, 15, 13, 6, 5, 15, 14, 16, 10, 7, 6, 12, 14, 8, 6\nHart Galloway (G · 14 games): avg 16.5 | 18, 15, 11, 22, 16, 14, 22, -, 22, 21, 17, 16, 10, 14, 13\nKeon Delacroix (F · 11 games): avg 18.4 | -, 21, -, 12, 18, 20, 18, 15, -, 22, -, 16, 16, 21, 23\nMarcus Hale (F-C · 10 games): avg 31.2 | -, 34, -, 28, -, -, 36, 29, 28, -, 35, 28, 34, 31, 29\nTheo Barnett (G · 9 games): avg 30.6 | -, -, -, -, 16, 27, -, -, 38, 34, 34, 25, 30, 37, 34\nUlric Abernethy (F · 9 games): avg 19 | -, -, -, -, 21, 15, -, -, 14, 21, 17, 24, 18, 25, 16\nYorick Lowell (G · 15 games): avg 24.9 | 24, 28, 26, 25, 21, 22, 29, 22, 29, 22, 27, 20, 29, 28, 21\nTobin Jarrow (G · 15 games): avg 29.9 | 36, 26, 27, 28, 29, 26, 32, 28, 32, 35, 27, 26, 26, 35, 36\nSoren Oakley (F · 5 games): avg 33.2 | -, 29, -, 33, 34, 34, 36, -, -, -, -, -, -, -, -\nLazar Jessop (F · 14 games): avg 14.9 | 15, 17, 8, 15, 16, 12, 19, 17, 17, 14, 8, 16, 18, 17, -\nJaro Ashgrove (F · 7 games): avg 12.1 | 10, 13, 7, 13, 16, 10, -, -, -, -, -, -, -, -, 16\nMilo Lowell (F · 7 games): avg 29.9 | 27, -, 24, 31, -, 28, -, 36, -, -, -, 30, -, 33, -\nKeon Sallow (G · 11 games): avg 10.6 | 14, 9, 11, 7, -, 9, 7, 7, -, 19, 15, 11, -, 8, -\nDax Blackwood (C · 6 games): avg 11 | 10, -, 14, 14, -, -, -, 10, -, 7, -, -, -, 11, -\nNot drawn on the board (2 players with fewer than 5 games not shown):\nRemy Zeller (G-F · 3 games): avg 12.3 | -, -, -, -, -, -, 23, 10, -, 4, -, -, -, -, -\nQuill Grantham (G · 3 games): avg 13 | -, -, 8, 7, -, -, -, -, -, -, -, -, -, 24, -\n\nA blank is a game the player did not play. 2 players with fewer than 5 games not shown.\n\nSee Philadelphia 76ers Minutes on Statz: https://statz.ai/nba/teams/philadelphia-76ers?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

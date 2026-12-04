@@ -1,0 +1,90 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "NBA Games - Dec 4",
+  "subtitle": "Friday, December 4, 2026 · New York time (ET)",
+  "panels": [
+   {
+    "key": "games",
+    "title": "Games",
+    "subtitle": "Statz model win probability for the projected winner",
+    "unit": "percent",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "PHI @ ATL",
+      "detail": "Statz projection: PHI 110.4, ATL 112.9",
+      "value": 52.4,
+      "sub": "ATL win chance",
+      "kickoff": "2026-12-05T00:00:00Z",
+      "image": "https://statz.ai/nba/images/team-logos/ATL.png",
+      "url": "https://statz.ai/nba/games/atlanta-hawks-vs-philadelphia-76ers-2026-12-04/preview?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 7826,
+      "date": "2026-12-04",
+      "status": "scheduled",
+      "start_time": "2026-12-05T00:00:00Z",
+      "away": {
+       "abbr": "PHI",
+       "name": "Philadelphia 76ers",
+       "score": null,
+       "statz_projected_points": 110.4,
+       "statz_win_probability": 47.6
+      },
+      "home": {
+       "abbr": "ATL",
+       "name": "Atlanta Hawks",
+       "score": null,
+       "statz_projected_points": 112.9,
+       "statz_win_probability": 52.4
+      }
+     },
+     {
+      "rank": 2,
+      "name": "SAS @ DAL",
+      "detail": "Statz projection: SAS 117, DAL 108.3",
+      "value": 71.8,
+      "sub": "SAS win chance",
+      "kickoff": "2026-12-05T02:30:00Z",
+      "image": "https://statz.ai/nba/images/team-logos/DAL.png",
+      "url": "https://statz.ai/nba/games/dallas-mavericks-vs-san-antonio-spurs-2026-12-04/preview?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 7827,
+      "date": "2026-12-04",
+      "status": "scheduled",
+      "start_time": "2026-12-05T02:30:00Z",
+      "away": {
+       "abbr": "SAS",
+       "name": "San Antonio Spurs",
+       "score": null,
+       "statz_projected_points": 117.0,
+       "statz_win_probability": 71.8
+      },
+      "home": {
+       "abbr": "DAL",
+       "name": "Dallas Mavericks",
+       "score": null,
+       "statz_projected_points": 108.3,
+       "statz_win_probability": 28.2
+      }
+     }
+    ]
+   }
+  ],
+  "note": "Projected scores and win probabilities are Statz model estimates, not certainties.",
+  "link": {
+   "label": "Schedule and results on Statz",
+   "url": "https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "timezone": {
+   "zone": "America/New_York",
+   "label": "ET"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "NBA Games - Dec 4 - Friday, December 4, 2026 · New York time (ET)\n\nGames (Statz model win probability for the projected winner):\n1. PHI @ ATL - 52.4% (Statz projection: PHI 110.4, ATL 112.9)\n2. SAS @ DAL - 71.8% (Statz projection: SAS 117, DAL 108.3)\n\nProjected scores and win probabilities are Statz model estimates, not certainties.\n\nSchedule and results on Statz: https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

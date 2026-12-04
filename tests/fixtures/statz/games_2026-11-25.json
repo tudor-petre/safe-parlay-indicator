@@ -1,0 +1,286 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "NBA Games - Nov 25",
+  "subtitle": "Wednesday, November 25, 2026 · New York time (ET)",
+  "panels": [
+   {
+    "key": "games",
+    "title": "Games",
+    "subtitle": "Statz model win probability for the projected winner",
+    "unit": "percent",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "MIA @ PHI",
+      "detail": "Final: MIA 100, PHI 101",
+      "value": 55.0,
+      "sub": "MIA win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/PHI.png",
+      "url": "https://statz.ai/nba/games/philadelphia-76ers-vs-miami-heat-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1604,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "MIA",
+       "name": "Miami Heat",
+       "score": 100,
+       "statz_projected_points": 108.1,
+       "statz_win_probability": 55.0
+      },
+      "home": {
+       "abbr": "PHI",
+       "name": "Philadelphia 76ers",
+       "score": 101,
+       "statz_projected_points": 118.0,
+       "statz_win_probability": 45.0
+      }
+     },
+     {
+      "rank": 2,
+      "name": "CHI @ CHA",
+      "detail": "Final: CHI 104, CHA 123",
+      "value": 73.6,
+      "sub": "CHA win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/CHA.png",
+      "url": "https://statz.ai/nba/games/charlotte-hornets-vs-chicago-bulls-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1605,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "CHI",
+       "name": "Chicago Bulls",
+       "score": 104,
+       "statz_projected_points": 112.0,
+       "statz_win_probability": 26.4
+      },
+      "home": {
+       "abbr": "CHA",
+       "name": "Charlotte Hornets",
+       "score": 123,
+       "statz_projected_points": 104.6,
+       "statz_win_probability": 73.6
+      }
+     },
+     {
+      "rank": 3,
+      "name": "CLE @ NYK",
+      "detail": "Final: CLE 106, NYK 103",
+      "value": 65.8,
+      "sub": "NYK win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/NYK.png",
+      "url": "https://statz.ai/nba/games/new-york-knicks-vs-cleveland-cavaliers-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1606,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "CLE",
+       "name": "Cleveland Cavaliers",
+       "score": 106,
+       "statz_projected_points": 105.5,
+       "statz_win_probability": 34.2
+      },
+      "home": {
+       "abbr": "NYK",
+       "name": "New York Knicks",
+       "score": 103,
+       "statz_projected_points": 112.0,
+       "statz_win_probability": 65.8
+      }
+     },
+     {
+      "rank": 4,
+      "name": "MIN @ OKC",
+      "detail": "Final: MIN 96, OKC 104",
+      "value": 58.1,
+      "sub": "MIN win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/OKC.png",
+      "url": "https://statz.ai/nba/games/oklahoma-city-thunder-vs-minnesota-timberwolves-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1607,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "MIN",
+       "name": "Minnesota Timberwolves",
+       "score": 96,
+       "statz_projected_points": 119.7,
+       "statz_win_probability": 58.1
+      },
+      "home": {
+       "abbr": "OKC",
+       "name": "Oklahoma City Thunder",
+       "score": 104,
+       "statz_projected_points": 113.7,
+       "statz_win_probability": 41.9
+      }
+     },
+     {
+      "rank": 5,
+      "name": "LAC @ MEM",
+      "detail": "Final: LAC 105, MEM 123",
+      "value": 64.0,
+      "sub": "MEM win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/MEM.png",
+      "url": "https://statz.ai/nba/games/memphis-grizzlies-vs-la-clippers-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1608,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "LAC",
+       "name": "LA Clippers",
+       "score": 105,
+       "statz_projected_points": 119.5,
+       "statz_win_probability": 36.0
+      },
+      "home": {
+       "abbr": "MEM",
+       "name": "Memphis Grizzlies",
+       "score": 123,
+       "statz_projected_points": 111.8,
+       "statz_win_probability": 64.0
+      }
+     },
+     {
+      "rank": 6,
+      "name": "BKN @ MIL",
+      "detail": "Final: BKN 113, MIL 107",
+      "value": 55.4,
+      "sub": "BKN win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/MIL.png",
+      "url": "https://statz.ai/nba/games/milwaukee-bucks-vs-brooklyn-nets-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1609,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "BKN",
+       "name": "Brooklyn Nets",
+       "score": 113,
+       "statz_projected_points": 107.9,
+       "statz_win_probability": 55.4
+      },
+      "home": {
+       "abbr": "MIL",
+       "name": "Milwaukee Bucks",
+       "score": 107,
+       "statz_projected_points": 113.8,
+       "statz_win_probability": 44.6
+      }
+     },
+     {
+      "rank": 7,
+      "name": "PHX @ HOU",
+      "detail": "Final: PHX 124, HOU 110",
+      "value": 70.2,
+      "sub": "PHX win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/HOU.png",
+      "url": "https://statz.ai/nba/games/houston-rockets-vs-phoenix-suns-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1610,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "PHX",
+       "name": "Phoenix Suns",
+       "score": 124,
+       "statz_projected_points": 108.5,
+       "statz_win_probability": 70.2
+      },
+      "home": {
+       "abbr": "HOU",
+       "name": "Houston Rockets",
+       "score": 110,
+       "statz_projected_points": 115.7,
+       "statz_win_probability": 29.8
+      }
+     },
+     {
+      "rank": 8,
+      "name": "SAC @ GSW",
+      "detail": "Final: SAC 122, GSW 101",
+      "value": 70.2,
+      "sub": "SAC win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/GSW.png",
+      "url": "https://statz.ai/nba/games/golden-state-warriors-vs-sacramento-kings-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1611,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "SAC",
+       "name": "Sacramento Kings",
+       "score": 122,
+       "statz_projected_points": 113.7,
+       "statz_win_probability": 70.2
+      },
+      "home": {
+       "abbr": "GSW",
+       "name": "Golden State Warriors",
+       "score": 101,
+       "statz_projected_points": 104.2,
+       "statz_win_probability": 29.8
+      }
+     },
+     {
+      "rank": 9,
+      "name": "SAS @ POR",
+      "detail": "Final: SAS 116, POR 95",
+      "value": 72.2,
+      "sub": "SAS win chance",
+      "kickoff": null,
+      "image": "https://statz.ai/nba/images/team-logos/POR.png",
+      "url": "https://statz.ai/nba/games/portland-trail-blazers-vs-san-antonio-spurs-2026-11-25/box-score?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+      "game_id": 1612,
+      "date": "2026-11-25",
+      "status": "final",
+      "start_time": null,
+      "away": {
+       "abbr": "SAS",
+       "name": "San Antonio Spurs",
+       "score": 116,
+       "statz_projected_points": 107.7,
+       "statz_win_probability": 72.2
+      },
+      "home": {
+       "abbr": "POR",
+       "name": "Portland Trail Blazers",
+       "score": 95,
+       "statz_projected_points": 108.6,
+       "statz_win_probability": 27.8
+      }
+     }
+    ]
+   }
+  ],
+  "note": "Projected scores and win probabilities are Statz model estimates, not certainties.",
+  "link": {
+   "label": "Schedule and results on Statz",
+   "url": "https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt"
+  },
+  "timezone": {
+   "zone": "America/New_York",
+   "label": "ET"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "NBA Games - Nov 25 - Wednesday, November 25, 2026 · New York time (ET)\n\nGames (Statz model win probability for the projected winner):\n1. MIA @ PHI - 55% (Final: MIA 100, PHI 101)\n2. CHI @ CHA - 73.6% (Final: CHI 104, CHA 123)\n3. CLE @ NYK - 65.8% (Final: CLE 106, NYK 103)\n4. MIN @ OKC - 58.1% (Final: MIN 96, OKC 104)\n5. LAC @ MEM - 64% (Final: LAC 105, MEM 123)\n(9 rows in full in the structured result)\n\nProjected scores and win probabilities are Statz model estimates, not certainties.\n\nSchedule and results on Statz: https://statz.ai/nba/schedule?utm_source=chatgpt&utm_medium=app&utm_campaign=statz-chatgpt",
+   "annotations": null,
+   "meta": null
+  }
+ ]
+}

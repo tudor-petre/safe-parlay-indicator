@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "statz-nba": {
+      "type": "http",
+      "url": "https://statz.ai/nba/mcp"
+    }
+  }
+}
