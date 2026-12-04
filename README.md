@@ -1,34 +1,158 @@
 # Safe Parlay Indicator
 
-A personal research tool for NBA player props on **Polymarket US**. It finds props where the
-player has hit that exact line in a long run of recent games, then ranks those single legs by
-**edge**: estimated probability minus what the leg really costs (fill price + taker fee).
+A personal research tool for NBA player props on **Polymarket US**.
 
-It never places orders, never needs a key and never builds combos. You pick the legs.
+In plain terms: it finds players who have reached a stat line (for example, 4+ rebounds) in a long
+run of recent games, checks what that bet costs right now on Polymarket US, and ranks those bets by
+**edge**: how much more likely the bet looks to win than its price suggests.
+
+It runs on your own computer and shows up in your web browser. It never places bets, never asks for
+a login, password or key, and never builds parlays for you. You pick the legs yourself.
 
 > **Research tool, not betting advice.** Streaks are not guarantees, and the edge estimate is
 > unvalidated until enough logged picks have settled (see the Results tab). Polymarket US is
 > available only in some locations and to users above a minimum age; check that you're allowed to
 > use it before trading anything you see here.
 
-## Quick start
+---
 
-Requirements: Python 3.12 with [uv](https://docs.astral.sh/uv/), and Node 22 with npm.
+## Setting it up (no experience needed)
+
+You only do this once, and it takes about 15 minutes. You'll copy and paste a few commands into a
+program called the **terminal**. You don't need a GitHub account, and you don't need to know how
+to code.
+
+> Built and tested on a Mac. Windows steps are included below but haven't been tested yet.
+
+### What you'll install
+
+| What | What it is | Why the app needs it |
+|---|---|---|
+| **uv** | A small free tool that runs Python programs. It downloads the right version of Python by itself | Runs the part of the app that fetches and scores the data |
+| **Node.js** (comes with **npm**) | A free tool that runs JavaScript programs | Builds the web page you look at |
+
+You don't need to install Python separately; uv takes care of it.
+
+### Step 1: Open the terminal
+
+The terminal is a window where you type commands instead of clicking. For each command below:
+paste it, press **Enter**, and wait until the text stops and you can type again.
+
+- **Mac:** press **Cmd + Space**, type `Terminal`, press **Enter**.
+- **Windows:** click **Start**, type `PowerShell`, open **Windows PowerShell**.
+
+### Step 2: Install uv
+
+Paste the line for your computer and press Enter:
+
+- **Mac:**
+  ```
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+- **Windows:**
+  ```
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+
+When it finishes, **close the terminal window and open a new one** (the new window is what notices
+uv). Check it worked:
 
 ```
-git clone https://github.com/tudor-petre/safe-parlay-indicator.git
-cd safe-parlay-indicator
-uv run python api.py      # then open http://localhost:8000
+uv --version
 ```
 
-The first start runs `npm install` and `npm run build` in `web/` for you; later starts rebuild
-only when `web/src` changed. If port 8000 is busy: `lsof -ti :8000 | xargs kill`.
+You should see a version number. If you see "command not found" or "not recognized", see
+[If something goes wrong](#if-something-goes-wrong).
+
+### Step 3: Install Node.js
+
+1. Go to [nodejs.org](https://nodejs.org) and download the **LTS** version (22 or newer).
+2. Open the downloaded file and click through the installer with the default options.
+3. Close the terminal and open a new one, then check:
+   ```
+   node --version
+   ```
+   You should see `v22` or a higher number.
+
+### Step 4: Download this project
+
+1. At the top of this GitHub page, click the green **Code** button, then **Download ZIP**.
+2. Unzip it: on a Mac, double-click the file; on Windows, right-click it and choose **Extract All**.
+3. You'll get a folder called `safe-parlay-indicator-main`. Move it somewhere easy to find, such as
+   your **Documents** folder.
+
+(If you already use git: `git clone https://github.com/tudor-petre/safe-parlay-indicator.git`.)
+
+### Step 5: Point the terminal at the folder
+
+In the terminal, type `cd` followed by a space (don't press Enter yet). Then drag the
+`safe-parlay-indicator-main` folder from your Finder or File Explorer window into the terminal
+window. Its location gets filled in for you. Now press **Enter**.
+
+If dragging doesn't work and the folder is in Documents, type this instead:
 
 ```
-uv run pytest             # 137 tests, no network needed
+cd Documents/safe-parlay-indicator-main
 ```
 
-### Data sources (no accounts or keys)
+### Step 6: Start the app
+
+```
+uv run python api.py
+```
+
+The **first time** takes a few minutes: it downloads Python and everything else the app needs and
+builds the web page. Lots of text will scroll by; that's normal. When it stops scrolling, open your
+web browser and go to:
+
+**http://localhost:8000**
+
+"localhost" means your own computer. Nothing is put on the internet, and nobody else can see it.
+
+**Keep the terminal window open while you use the app.** Closing it turns the app off.
+
+### Stopping it, and starting it next time
+
+- **To stop:** click on the terminal window and press **Ctrl + C** (on Mac too), or close the window.
+- **Next time:** open the terminal and repeat **Step 5** and **Step 6**. It starts much faster
+  after the first time.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `command not found: uv` or `uv is not recognized` | Close the terminal and open a new one. If it still happens, redo Step 2 |
+| `npm` or `node` not found | Redo Step 3, then open a new terminal |
+| `can't open file 'api.py'` or `No such file` | The terminal isn't in the project folder. Redo Step 5 |
+| `address already in use` or port 8000 is busy | The app is probably already running in another terminal window. Use that one, or close it and try again. On a Mac you can also run `lsof -ti :8000 \| xargs kill` |
+| The page loads but the board is empty | Props usually appear about a day before the games. Use the date arrows to look at another day |
+| A red "Polymarket ✗" or "Statz ✗" at the top | One of the data sources didn't answer. Wait a minute and press **Refresh** |
+
+### Getting a newer version
+
+Download the ZIP again (Step 4). Your saved picks live in the `data` folder inside the old project
+folder (`data/picks.csv`), so **copy that `data` folder into the new project folder** before you
+delete the old one.
+
+---
+
+## Key terms
+
+| Term | Meaning |
+|---|---|
+| **Prop / leg** | A single bet on one player, e.g. "Player X scores 20 or more points" |
+| **YES price / ask** | What one YES contract costs on Polymarket US, in dollars. A contract pays $1 if the prop hits. Price 0.90 = 90¢ to win $1 |
+| **Stake** | How much you'd spend on one leg (default $20). Bigger stakes can cost a little more per contract |
+| **Fill** | The average price you'd actually pay for your whole stake |
+| **Fee** | Polymarket US's trading fee per contract |
+| **Edge** | Estimated chance of winning minus the real cost (fill + fee). Positive = looks underpriced |
+| **pp** | Percentage points. Edge of +3 pp means, e.g., 93% estimated chance vs a 90¢ cost |
+| **Streak** | How many games in a row he's reached the line |
+| **LFMP** | "Last fair market price": if a player doesn't play at all, Polymarket settles the bet at roughly the price before the news, close to a refund |
+
+---
+
+## Data sources (no accounts or keys)
 
 | Source | Used for | Access |
 |---|---|---|
@@ -38,19 +162,6 @@ uv run pytest             # 137 tests, no network needed
 **Statz terms:** Statz's terms don't mention the MCP endpoint and forbid "automated bots or
 scripts". Written confirmation from Statz is pending. If you run this tool, you are responsible
 for using Statz within its terms.
-
-## How it's built
-
-`api.py` (FastAPI) serves JSON from the `spi` package (`src/spi/`) and the built React app in
-`web/` (Vite, TypeScript, Tailwind).
-
-- Frontend work: `uv run python api.py --no-build` in one shell and `npm --prefix web run dev` in
-  another (Vite proxies `/api`).
-- After editing Python code (`api.py`, `src/spi/`), restart the server.
-- Test fixtures in `tests/fixtures/` are saved sample responses used only by the tests. The app
-  never reads them; it always fetches live data.
-- Debug only: `SPI_DEBUG=polymarket_down,statz_down,started_game,out_player` forces those states
-  (with a banner). `SPI_PICKS_PATH=/tmp/x.csv` points the pick log somewhere else.
 
 ### When data is fetched
 
@@ -62,7 +173,9 @@ for using Statz within its terms.
 - The default date is the next slate with games not yet started. Props appear about a day ahead;
   an empty slate offers the previous date.
 
-## Layout
+## Using the app
+
+### Layout
 
 - **Featured** (left): the best leg on the slate by edge with current filters. Never an Out
   player, and only a leg with a verified price and a positive edge.
@@ -72,7 +185,7 @@ for using Statz within its terms.
   collapsible Filters panel (min streak, max price, stake, ranking, optional filters, Advanced)
   and the table below.
 
-## Board columns
+### Board columns
 
 | Column | Meaning |
 |---|---|
@@ -90,7 +203,9 @@ for using Statz within its terms.
 | Injury | Statz injury report (Healthy = not listed). Out players are greyed and moved to the bottom |
 | Flags | minutes (unstable minutes), B2B (team played the day before), blowout (a side ≥ 80% to win), proj<line (Statz projection < line + 1), injury, team? (Polymarket and Statz disagree on his team). `name?` = no data to tell |
 
-Click a row for the **leg detail** page:
+### Leg detail page
+
+Click a row to open it.
 
 | Item | Meaning |
 |---|---|
@@ -106,14 +221,15 @@ Click a row for the **leg detail** page:
 | Box score | Every game he played this season; the prop's column highlighted, hits green, misses red |
 | LOG PICK | Saves the leg as it is now to the pick log |
 
-**Results tab:** logged picks settle automatically on page load and on Refresh, from Statz box
-scores once the game is final: hit / miss on the box score (an early exit counts), or
-**void (LFMP)** if he never took the court (excluded from hit rate, P&L and calibration). It shows
-the record, P&L per $1 staked, and calibration by p_raw and p_adj. The log is `data/picks.csv`
-(gitignored).
+### Results and Skipped tabs
 
-**Skipped tab:** props with no Statz player match, Polymarket markets that couldn't be used (a
-started game is one line), and any Statz call that failed.
+**Results:** logged picks settle automatically on page load and on Refresh, from Statz box scores
+once the game is final: hit / miss on the box score (an early exit counts), or **void (LFMP)** if
+he never took the court (excluded from hit rate, P&L and calibration). It shows the record, P&L per
+$1 staked, and calibration by p_raw and p_adj. The log is `data/picks.csv`.
+
+**Skipped:** props with no Statz player match, Polymarket markets that couldn't be used (a started
+game is one line), and any Statz call that failed.
 
 ## Known limitations
 
@@ -132,9 +248,35 @@ started game is one line), and any Statz call that failed.
   instead of one fetch per visitor, and Statz's permission.
 - Not tested on very large slates beyond the Polymarket rate-limit handling above.
 
-## Docs
+---
 
-`docs/SPEC.md` (what and how), `docs/DATA_SOURCES.md` (verified facts about both sources),
+## For developers
+
+Requirements: Python 3.12 with [uv](https://docs.astral.sh/uv/), and Node 22 with npm.
+
+```
+git clone https://github.com/tudor-petre/safe-parlay-indicator.git
+cd safe-parlay-indicator
+uv run python api.py      # then open http://localhost:8000
+uv run pytest             # 137 tests, no network needed
+```
+
+The first start runs `npm install` and `npm run build` in `web/`; later starts rebuild only when
+`web/src` changed.
+
+`api.py` (FastAPI) serves JSON from the `spi` package (`src/spi/`) and the built React app in
+`web/` (Vite, TypeScript, Tailwind).
+
+- Frontend work: `uv run python api.py --no-build` in one shell and `npm --prefix web run dev` in
+  another (Vite proxies `/api`).
+- After editing Python code (`api.py`, `src/spi/`), restart the server.
+- Test fixtures in `tests/fixtures/` are saved sample responses used only by the tests. The app
+  never reads them; it always fetches live data.
+- Debug only: `SPI_DEBUG=polymarket_down,statz_down,started_game,out_player` forces those states
+  (with a banner). `SPI_PICKS_PATH=/tmp/x.csv` points the pick log somewhere else.
+- `data/picks.csv` is gitignored.
+
+Docs: `docs/SPEC.md` (what and how), `docs/DATA_SOURCES.md` (verified facts about both sources),
 `CLAUDE.md` (project rules).
 
 ## License
