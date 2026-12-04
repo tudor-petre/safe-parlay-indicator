@@ -299,7 +299,6 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
             <th className="px-1.5 text-right font-normal">H/G</th>
             <th className="px-1.5 text-right font-normal">Comfort</th>
             <th className="px-1.5 font-normal">Injury</th>
-            <th className="px-1.5 font-normal">Flags</th>
           </tr>
         </thead>
         <tbody>
@@ -325,7 +324,6 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
               <td className="px-1.5 text-right">{l.hits}/{l.games}</td>
               <td className="px-1.5 text-right">{l.comfort == null ? '—' : l.comfort.toFixed(0)}</td>
               <td className="px-1.5"><Injury status={l.injury} note={l.injury_note} /></td>
-              <td className="max-w-44 truncate px-1.5 text-xs text-warn" title={l.flag_text}>{l.flag_text || <span className="text-mute">—</span>}</td>
             </tr>
           ))}
         </tbody>
