@@ -279,11 +279,12 @@ if (WEB / "dist" / "index.html").exists():
 
 
 def _build_frontend() -> None:
-    """npm install (first run) and build when web/src is newer than web/dist."""
+    """npm install (first run) and build when web/src, web/public or index.html is newer than web/dist."""
     index = WEB / "dist" / "index.html"
     if not (WEB / "node_modules").exists():
         subprocess.run(["npm", "install"], cwd=WEB, check=True)
-    newest = max(f.stat().st_mtime for f in (WEB / "src").rglob("*") if f.is_file())
+    sources = [*(WEB / "src").rglob("*"), *(WEB / "public").rglob("*"), WEB / "index.html"]
+    newest = max(f.stat().st_mtime for f in sources if f.is_file())
     if not index.exists() or index.stat().st_mtime < newest:
         subprocess.run(["npm", "run", "build"], cwd=WEB, check=True)
 
