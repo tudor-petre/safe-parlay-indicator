@@ -23,7 +23,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
         <button
           key={t.id}
           onClick={() => onChange(t.id)}
-          className={`relative flex-1 px-4 py-3 text-[15px] font-semibold transition-colors ${value === t.id ? 'text-accent' : 'text-tab hover:text-accent'}`}
+          className={`press relative flex-1 px-4 py-3 text-[15px] font-semibold transition-colors ${value === t.id ? 'text-accent' : 'text-tab hover:text-accent'}`}
         >
           {t.label}
           {value === t.id && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-accent" />}
@@ -41,7 +41,7 @@ export function Pills<T extends string>({ options, value, onChange, className = 
         <button
           key={o.id}
           onClick={() => onChange(o.id)}
-          className={`whitespace-nowrap rounded-pill ${compact ? 'px-3' : 'px-4'} py-1.5 text-sm font-semibold transition-colors ${value === o.id ? 'bg-seg-on text-seg-on-ink' : 'text-ink hover:bg-raised-hover'}`}
+          className={`press whitespace-nowrap rounded-pill ${compact ? 'px-3' : 'px-4'} py-1.5 text-sm font-semibold transition-colors ${value === o.id ? 'bg-seg-on text-seg-on-ink' : 'text-ink hover:bg-raised-hover'}`}
         >
           {o.label}
         </button>
@@ -133,10 +133,19 @@ export function Chip({ children, tone = 'mute' }: { children: ReactNode; tone?: 
   return <span className={`inline-flex items-center gap-1 rounded-tag px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>
 }
 
-export function Button({ children, onClick, kind = 'ghost', disabled, title }: { children: ReactNode; onClick?: () => void; kind?: 'primary' | 'ghost'; disabled?: boolean; title?: string }) {
-  const k = kind === 'primary' ? 'bg-accent-fill text-on-fill hover:brightness-110' : 'bg-raised text-ink hover:bg-raised-hover'
+/** primary: pushable 3D button (face on a darker edge) for main actions; ghost: flat secondary button.
+ *  busy: shows the button held down (pressed) while its action runs. */
+export function Button({ children, onClick, kind = 'ghost', disabled, busy = false, title }: { children: ReactNode; onClick?: () => void; kind?: 'primary' | 'ghost'; disabled?: boolean; busy?: boolean; title?: string }) {
+  if (kind === 'primary')
+    return (
+      <button title={title} disabled={disabled || busy} aria-busy={busy} onClick={onClick} className="btn-push">
+        <span className="btn-push-edge" aria-hidden />
+        <span className="btn-push-face">{children}</span>
+      </button>
+    )
   return (
-    <button title={title} disabled={disabled} onClick={onClick} className={`inline-flex items-center gap-2 rounded-control px-4 py-2 text-sm font-bold transition-colors disabled:opacity-40 ${k}`}>
+    <button title={title} disabled={disabled || busy} aria-busy={busy} onClick={onClick}
+      className="press inline-flex items-center gap-2 rounded-control bg-raised px-4 py-2 text-sm font-bold text-ink hover:bg-raised-hover">
       {children}
     </button>
   )

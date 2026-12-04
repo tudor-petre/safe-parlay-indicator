@@ -28,6 +28,7 @@
   /* accent */
   --color-accent: #8f97ff;          /* accent text, links, active tab */
   --color-accent-fill: #4650f0;     /* primary button face */
+  --color-accent-edge: #2b32a8;     /* primary button edge (the "side" under the face) */
   --color-accent-bg: #1c2050;
 
   /* results and status */
@@ -76,3 +77,61 @@
 html, body { background: var(--color-page); color: var(--color-ink); }
 body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 input[type="range"] { accent-color: var(--color-accent); }
+
+/* ---- Buttons: two tiers, shared timing ----
+   Press snaps in fast (34ms), release springs back with a slight overshoot (250ms), leaving settles
+   slowly (600ms). Only transform and filter animate. Ref: Josh Comeau, "Building a Magical 3D Button". */
+:root {
+  --press-in: 34ms;
+  --release: 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
+  --settle: 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  --push-depth: 3px;
+}
+
+/* One keyboard focus ring for every control; never shown for mouse clicks. */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@layer components {
+  /* Primary: a face sitting on a darker edge. Hover lifts 1px, press sinks onto the edge. */
+  .btn-push {
+    position: relative; display: inline-flex; padding: 0; border: 0; background: transparent;
+    border-radius: var(--radius-control); margin-bottom: var(--push-depth); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; user-select: none; transition: filter var(--settle);
+  }
+  .btn-push:focus-visible { outline-offset: calc(var(--push-depth) + 2px); }
+  .btn-push-edge {
+    position: absolute; inset: 0; border-radius: inherit; background: var(--color-accent-edge);
+    transform: translateY(var(--push-depth));
+  }
+  .btn-push-face {
+    position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 8px 16px;
+    border-radius: inherit; background: var(--color-accent-fill); color: var(--color-on-fill);
+    font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap;
+    will-change: transform; transition: transform var(--settle);
+  }
+  .btn-push:hover:not(:disabled) { filter: brightness(1.1); transition: filter 120ms; }
+  .btn-push:hover:not(:disabled) .btn-push-face { transform: translateY(-1px); transition: transform var(--release); }
+  .btn-push:active:not(:disabled) .btn-push-face,
+  .btn-push[aria-busy="true"] .btn-push-face { transform: translateY(var(--push-depth)); transition: transform var(--press-in); }
+  .btn-push:disabled { cursor: not-allowed; }
+  .btn-push:disabled:not([aria-busy="true"]) { filter: saturate(0.3) brightness(0.7); }
+  .btn-push[aria-busy="true"] { cursor: progress; filter: brightness(0.9); }
+
+  /* Secondary: no edge; a 1px press plus a brightness change, same timing. */
+  .press {
+    -webkit-tap-highlight-color: transparent; user-select: none;
+    transition: transform var(--settle), filter var(--settle), background-color 150ms, color 150ms;
+  }
+  .press:hover:not(:disabled) { filter: brightness(1.15); transition: transform var(--release), filter 120ms, background-color 120ms, color 120ms; }
+  .press:active:not(:disabled) { transform: translateY(1px) scale(0.98); filter: brightness(0.9); transition: transform var(--press-in), filter var(--press-in); }
+  .press:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Rows (game list, table rows, the featured card): brightness feedback, no scale. */
+  .press-row { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter var(--settle), background-color 150ms; }
+  .press-row:active { filter: brightness(1.25); transition: filter var(--press-in); }
+}
+
+/* Reduced motion: keep the colour/brightness feedback, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-push-face, .press { transform: none !important; transition-property: filter, background-color, color !important; }
+}

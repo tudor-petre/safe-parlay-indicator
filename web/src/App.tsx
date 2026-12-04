@@ -174,7 +174,7 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
         {board && <span className="text-sm text-mute">refreshed {etTime(board.fetched_at)} ET</span>}
         <input type="date" value={date} onChange={(e) => e.target.value && onDate(e.target.value)}
           className="rounded-control bg-raised px-3 py-2 text-sm [color-scheme:dark]" />
-        <Button kind="primary" onClick={onRefresh} disabled={loading}>{loading ? 'Refreshing…' : '↻ Refresh'}</Button>
+        <Button kind="primary" onClick={onRefresh} busy={loading}>{loading ? 'Refreshing…' : '↻ Refresh'}</Button>
       </div>
     </Card>
   )
