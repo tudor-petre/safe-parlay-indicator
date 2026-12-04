@@ -1,23 +1,67 @@
 @import "tailwindcss";
 
-/* Dark, card-based sports-stats look: near-black page, charcoal rounded cards, indigo accents. */
+/* Design tokens: every colour and radius the UI uses lives here (Tailwind v4 theme -> bg-*, text-*, rounded-*). */
 @theme {
+  /* surfaces */
   --color-page: #0c0d10;
   --color-card: #1a1c20;
-  --color-well: #111316;
+  --color-raised: #111316;          /* controls and boxes inside cards */
+  --color-raised-hover: #292b2d;
+  --color-row-hover: #212327;
+  --color-subtle: #25272b;          /* neutral badge background */
+  --color-selected: #242636;        /* selected game */
+  --color-row-best: #1e2724;        /* best leg in its game */
+  --color-col-hi: #20222d;          /* highlighted stat column */
   --color-line: #2a2d33;
+  --color-line-soft: #24262b;       /* row dividers */
+
+  /* text */
   --color-ink: #ececee;
+  --color-ink-soft: #cfd0d2;
   --color-mute: #8d929b;
-  --color-tab: #6f7ad9;
-  --color-accent: #7c83ff;
+  --color-tab: #6f7ad9;             /* inactive tab label */
+  --color-on-fill: #ffffff;         /* text on saturated fills */
+  --color-on-bright: #111111;       /* text on light fills */
+  --color-seg-on: #ffffff;          /* selected segment / switch knob */
+  --color-seg-on-ink: #000000;
+
+  /* accent */
+  --color-accent: #7c83ff;          /* accent text, links, active tab */
+  --color-accent-fill: #7c83ff;     /* primary button face */
+  --color-accent-bg: #2e314d;
+
+  /* results and status */
   --color-hit: #4fb35a;
   --color-miss: #e0613d;
+  --color-good-bg: #253a2c;
+  --color-bad-bg: #3c2425;
+  --color-warn-bg: #302c21;
+  --color-depth-ask: #4c2d27;
+  --color-depth-bid: #27422e;
+
+  /* edge rating scale */
   --color-r-blue: #4a4cf0;
   --color-r-teal: #3aa3b2;
   --color-r-green: #5fae3c;
   --color-r-yellow: #d5a22b;
   --color-r-orange: #e07a2c;
   --color-r-red: #d9473b;
+
+  /* charts */
+  --color-chart-over: #62c46b;
+  --color-chart-under: #7a80f0;
+  --color-chart-over-bg: #213827;
+  --color-chart-under-bg: #262847;
+  --color-mark: #ffb300;            /* the line, on charts */
+
+  /* radii */
+  --radius-card: 24px;              /* cards */
+  --radius-panel: 12px;             /* panels and boxes inside cards */
+  --radius-control: 10px;           /* buttons, inputs */
+  --radius-chip: 5px;               /* small badges, squares */
+  --radius-pill: 9999px;            /* segmented controls, toggles */
+  --radius-tag: 9999px;             /* text chips */
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 

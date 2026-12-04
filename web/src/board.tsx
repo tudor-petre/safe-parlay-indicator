@@ -14,7 +14,7 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
       ) : (
         <div className="px-5 pb-5">
           <div className="mb-4 flex justify-center">
-            <span className="rounded-full bg-well px-4 py-1.5 text-sm font-semibold">{etDateTime(leg.tip_off)}</span>
+            <span className="rounded-tag bg-raised px-4 py-1.5 text-sm font-semibold">{etDateTime(leg.tip_off)}</span>
           </div>
           <button onClick={() => onOpen(leg)} className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
             <div className="flex flex-col items-center gap-1.5">
@@ -58,7 +58,7 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
 
 function PriceBox({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className={`flex flex-col items-center rounded-lg border px-2 py-1.5 ${highlight ? 'border-accent' : 'border-line'} bg-well`}>
+    <div className={`flex flex-col items-center rounded-panel border px-2 py-1.5 ${highlight ? 'border-accent' : 'border-line'} bg-raised`}>
       <span className="text-xs text-mute">{label}</span>
       <span className="font-bold">{value}</span>
     </div>
@@ -100,7 +100,7 @@ export function Games({ games, known, blocked, blockedIsError = true, date, sele
               <li key={g.key}>
                 <button
                   onClick={() => onSelect(isSel ? null : g.key)}
-                  className={`grid w-full grid-cols-[60px_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left transition-colors ${isSel ? 'bg-accent/10' : 'hover:bg-white/[0.03]'}`}
+                  className={`grid w-full grid-cols-[60px_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left transition-colors ${isSel ? 'bg-selected' : 'hover:bg-row-hover'}`}
                 >
                   <div className="text-center text-xs leading-5 text-mute">
                     <div>{g.start_time ? etTime(g.start_time) : '—'}</div>
@@ -137,14 +137,14 @@ function TeamRow({ abbr, at }: { abbr: string; at?: boolean }) {
 }
 const Proj = ({ v }: { v: number | null }) => <span className="text-[15px] font-semibold">{v == null ? '—' : v.toFixed(1)}</span>
 const Win = ({ v }: { v: number | null }) => (
-  <span className={`min-w-12 rounded-md px-1.5 py-0.5 text-center text-xs font-bold ${v != null && v >= 50 ? 'bg-hit/20 text-hit' : 'bg-white/5 text-mute'}`}>
+  <span className={`min-w-12 rounded-chip px-1.5 py-0.5 text-center text-xs font-bold ${v != null && v >= 50 ? 'bg-good-bg text-hit' : 'bg-subtle text-mute'}`}>
     {v == null ? '—' : `${v.toFixed(0)}%`}
   </span>
 )
 
 export function ArrowButton({ dir, onClick, title }: { dir: 'left' | 'right'; onClick: () => void; title: string }) {
   return (
-    <button title={title} onClick={onClick} className="flex h-9 w-8 shrink-0 items-center justify-center rounded-xl bg-well text-ink hover:bg-white/10">
+    <button title={title} onClick={onClick} className="flex h-9 w-8 shrink-0 items-center justify-center rounded-control bg-raised text-ink hover:bg-raised-hover">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         {dir === 'left' ? <path d="M9 2 4 7l5 5" /> : <path d="M5 2l5 5-5 5" />}
       </svg>
@@ -168,7 +168,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
   const toggleHide = (id: string) => set({ hide: p.hide.includes(id) ? p.hide.filter((h) => h !== id) : [...p.hide, id] })
   const active = p.hide.length + (p.best ? 1 : 0)
   return (
-    <div className="mx-4 mt-4 rounded-2xl border border-line">
+    <div className="mx-4 mt-4 rounded-panel border border-line">
       <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold">
         <span>
           Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)} · stake ${p.stake}{active ? ` · ${active} optional on` : ''}</span>
@@ -189,7 +189,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
           <label className="flex items-center gap-3">
             <span className="text-mute">Stake per leg ($)</span>
             <input type="number" min={1} step={5} value={p.stake} onChange={(e) => Number(e.target.value) > 0 && set({ stake: Number(e.target.value) })}
-              className="w-24 rounded-lg bg-well px-2 py-1.5 text-right" />
+              className="w-24 rounded-control bg-raised px-2 py-1.5 text-right" />
             <span className="text-xs text-mute">fee and edge use the average fill for this stake</span>
           </label>
           <div className="md:col-span-2">
@@ -197,7 +197,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
             <div className="flex flex-wrap gap-2">
               {HIDES.map((h) => (
                 <button key={h.id} onClick={() => toggleHide(h.id)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold ${p.hide.includes(h.id) ? 'bg-accent text-white' : 'bg-well text-ink hover:bg-white/10'}`}>
+                  className={`rounded-pill px-3 py-1.5 text-xs font-semibold ${p.hide.includes(h.id) ? 'bg-accent text-on-fill' : 'bg-raised text-ink hover:bg-raised-hover'}`}>
                   {h.label}
                 </button>
               ))}
@@ -212,7 +212,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
             <div className="flex flex-wrap gap-2">
               {cfg.injury_statuses.map((s) => (
                 <button key={s} onClick={() => set({ inj: p.inj.includes(s) ? p.inj.filter((x) => x !== s) : [...p.inj, s] })}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold ${p.inj.includes(s) ? 'bg-white text-black' : 'bg-well text-ink hover:bg-white/10'}`}>
+                  className={`rounded-pill px-3 py-1.5 text-xs font-semibold ${p.inj.includes(s) ? 'bg-seg-on text-seg-on-ink' : 'bg-raised text-ink hover:bg-raised-hover'}`}>
                   {s}
                 </button>
               ))}
@@ -226,7 +226,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
                 <Slider label="Prior mean m (capped at his hit rate)" value={p.m} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ m: v })} />
                 <label className="flex items-center gap-3">
                   <span className="text-mute">Fee tier</span>
-                  <select value={p.tier} onChange={(e) => set({ tier: e.target.value })} className="rounded-lg bg-well px-2 py-1.5">
+                  <select value={p.tier} onChange={(e) => set({ tier: e.target.value })} className="rounded-control bg-raised px-2 py-1.5">
                     {Object.entries(cfg.fee_tiers).map(([name, theta]) => <option key={name} value={name}>{name} · θ {theta}</option>)}
                   </select>
                 </label>
@@ -236,7 +236,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
                     <label key={key} className="flex items-center gap-1">
                       <span className="text-xs text-mute">{cfg.stats[i]}</span>
                       <input type="number" min={0} max={10} value={p[key]} onChange={(e) => set({ [key]: Number(e.target.value) } as Partial<Params>)}
-                        className="w-12 rounded-md bg-well px-1.5 py-1 text-center" />
+                        className="w-12 rounded-control bg-raised px-1.5 py-1 text-center" />
                     </label>
                   ))}
                 </div>
@@ -261,8 +261,8 @@ function Slider({ label, value, min, max, step, fmt, onChange }: { label: string
 function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button onClick={() => onChange(!on)} className="flex items-center gap-3 text-left">
-      <span className={`relative h-5 w-9 rounded-full transition-colors ${on ? 'bg-accent' : 'bg-line'}`}>
-        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${on ? 'left-4.5' : 'left-0.5'}`} />
+      <span className={`relative h-5 w-9 rounded-pill transition-colors ${on ? 'bg-accent' : 'bg-line'}`}>
+        <span className={`absolute top-0.5 h-4 w-4 rounded-pill bg-seg-on transition-all ${on ? 'left-4.5' : 'left-0.5'}`} />
       </span>
       <span>{label}</span>
     </button>
@@ -296,7 +296,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
         <tbody>
           {legs.map((l, i) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
-              className={`cursor-pointer border-t border-line/60 transition-colors hover:bg-white/[0.03] ${l.injury === 'Out' ? 'opacity-45' : ''} ${l.best ? 'bg-hit/[0.07]' : ''}`}>
+              className={`cursor-pointer border-t border-line-soft transition-colors hover:bg-row-hover ${l.injury === 'Out' ? 'opacity-45' : ''} ${l.best ? 'bg-row-best' : ''}`}>
               <td className="px-1.5 py-3 text-center font-semibold">{i + 1}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">

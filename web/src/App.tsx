@@ -173,7 +173,7 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
         })}
         {board && <span className="text-sm text-mute">refreshed {etTime(board.fetched_at)} ET</span>}
         <input type="date" value={date} onChange={(e) => e.target.value && onDate(e.target.value)}
-          className="rounded-xl bg-well px-3 py-2 text-sm [color-scheme:dark]" />
+          className="rounded-control bg-raised px-3 py-2 text-sm [color-scheme:dark]" />
         <Button kind="primary" onClick={onRefresh} disabled={loading}>{loading ? 'Refreshing…' : '↻ Refresh'}</Button>
       </div>
     </Card>
@@ -181,5 +181,5 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
 }
 
 function Banner({ children, tone }: { children: React.ReactNode; tone: 'bad' | 'warn' }) {
-  return <div className={`rounded-2xl px-5 py-3 text-sm ${tone === 'bad' ? 'bg-r-red/15 text-r-red' : 'bg-r-yellow/10 text-r-yellow'}`}>{children}</div>
+  return <div className={`rounded-panel px-5 py-3 text-sm ${tone === 'bad' ? 'bg-bad-bg text-r-red' : 'bg-warn-bg text-r-yellow'}`}>{children}</div>
 }

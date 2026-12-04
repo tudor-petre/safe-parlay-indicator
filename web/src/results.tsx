@@ -14,7 +14,7 @@ export function ResultsTab({ settledNote }: { settledNote: string | null }) {
   return (
     <div className="pb-4">
       <p className="px-6 pt-4 text-xs text-mute">
-        Pick log <code className="text-ink/80">{r.path}</code> · settled from Statz box scores on page load and on Refresh{settledNote ? ` · ${settledNote}` : ''}
+        Pick log <code className="text-ink-soft">{r.path}</code> · settled from Statz box scores on page load and on Refresh{settledNote ? ` · ${settledNote}` : ''}
       </p>
       {!s ? (
         <p className="p-10 text-center text-mute">No picks logged yet. Open a leg and press <b className="text-ink">LOG PICK</b>.</p>
@@ -46,7 +46,7 @@ export function ResultsTab({ settledNote }: { settledNote: string | null }) {
 
 function Tile({ label, value, tone }: { label: string; value: string; tone?: 'good' | 'bad' }) {
   return (
-    <div className="rounded-2xl bg-well px-4 py-3">
+    <div className="rounded-panel bg-raised px-4 py-3">
       <div className="text-xs text-mute">{label}</div>
       <div className={`mt-1 text-2xl font-extrabold ${tone === 'good' ? 'text-hit' : tone === 'bad' ? 'text-r-red' : ''}`}>{value}</div>
     </div>
@@ -61,14 +61,14 @@ function Calibration({ title, rows }: { title: string; rows: CalRow[] }) {
         <thead><tr className="text-mute"><th className="py-1.5 text-left font-normal">Bucket</th><th className="text-right font-normal">Picks</th><th className="text-right font-normal">Predicted</th><th className="text-right font-normal">Actual</th><th /></tr></thead>
         <tbody>
           {rows.map((b) => (
-            <tr key={b.bucket} className="border-t border-line/60">
+            <tr key={b.bucket} className="border-t border-line-soft">
               <td className="py-2 font-semibold">{b.bucket}%</td>
               <td className="text-right">{b.picks}</td>
               <td className="text-right">{pct(b.predicted)}</td>
               <td className="text-right font-semibold">{pct(b.actual)}</td>
               <td className="w-24 pl-3">
                 {b.picks > 0 && b.actual != null && b.predicted != null && (
-                  <span className={`inline-block rounded px-1.5 text-xs font-bold ${b.actual >= b.predicted ? 'bg-hit/20 text-hit' : 'bg-r-red/20 text-r-red'}`}>
+                  <span className={`inline-block rounded-chip px-1.5 text-xs font-bold ${b.actual >= b.predicted ? 'bg-good-bg text-hit' : 'bg-bad-bg text-r-red'}`}>
                     {signed((b.actual - b.predicted) * 100)} pp
                   </span>
                 )}
@@ -100,7 +100,7 @@ function PicksTable({ picks }: { picks: Results['picks'] }) {
             const status = String(k.status)
             const pnl = k.pnl as number | null
             return (
-              <tr key={i} className="border-t border-line/60">
+              <tr key={i} className="border-t border-line-soft">
                 <td className="px-2 py-2.5 text-mute">{shortDate(String(k.game_date))}</td>
                 <td className="px-2"><span className="inline-flex items-center gap-2"><TeamBadge abbr={String(k.team)} size={24} />{k.player}<span className="text-xs text-mute">vs {k.opponent}</span></span></td>
                 <td className="px-2 font-semibold">{k.stat} {k.line}+</td>
@@ -133,7 +133,7 @@ export function SkippedTab({ board }: { board: BoardSummary | null }) {
         {board.unmatched.length === 0 ? <p className="text-mute">Every listed prop matched a Statz player.</p> : (
           <table className="w-full"><tbody>
             {board.unmatched.map((u) => (
-              <tr key={`${u.player}-${u.team}-${u.reason}`} className="border-t border-line/60">
+              <tr key={`${u.player}-${u.team}-${u.reason}`} className="border-t border-line-soft">
                 <td className="py-2"><span className="inline-flex items-center gap-2"><TeamBadge abbr={u.team} size={22} />{u.player}</span></td>
                 <td className="text-mute">{u.reason}</td>
                 <td className="text-right text-mute">{u.props} props</td>
@@ -145,13 +145,13 @@ export function SkippedTab({ board }: { board: BoardSummary | null }) {
       <section>
         <h3 className="mb-2 font-bold">Skipped markets <span className="font-normal text-mute">({board.skipped_count})</span></h3>
         {board.skipped.length === 0 ? <p className="text-mute">None.</p> : (
-          <ul className="space-y-1">{board.skipped.map((s) => <li key={s} className="border-t border-line/60 py-1.5 text-mute"><span className="text-ink">{s.split(': ')[0]}</span>: {s.split(': ').slice(1).join(': ')}</li>)}</ul>
+          <ul className="space-y-1">{board.skipped.map((s) => <li key={s} className="border-t border-line-soft py-1.5 text-mute"><span className="text-ink">{s.split(': ')[0]}</span>: {s.split(': ').slice(1).join(': ')}</li>)}</ul>
         )}
       </section>
       {errs.length > 0 && (
         <section>
           <h3 className="mb-2 font-bold text-r-yellow">Statz errors ({errs.length})</h3>
-          <ul className="space-y-1">{errs.map(([what, e]) => <li key={what} className="border-t border-line/60 py-1.5"><b>{what}</b>: <span className="text-mute">{e}</span></li>)}</ul>
+          <ul className="space-y-1">{errs.map(([what, e]) => <li key={what} className="border-t border-line-soft py-1.5"><b>{what}</b>: <span className="text-mute">{e}</span></li>)}</ul>
         </section>
       )}
     </div>

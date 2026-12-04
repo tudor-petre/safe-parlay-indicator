@@ -59,7 +59,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
           <span>Injury: <Injury status={l.injury} note={l.injury_note} />{l.injury_note ? <span className="ml-1 text-mute">— {l.injury_note.slice(0, 80)}</span> : null}</span>
           <span>If he doesn't play: <b className="text-ink">{l.dnp_rule === 'LFMP' ? 'last fair market price (LFMP)' : 'see rules'}</b></span>
           <a href={l.market_url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">Open on Polymarket US ↗</a>
-          {l.flag_text && <span className="rounded-full bg-r-yellow/10 px-2.5 py-0.5 text-xs font-semibold text-r-yellow">{l.flag_text}</span>}
+          {l.flag_text && <span className="rounded-tag bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-r-yellow">{l.flag_text}</span>}
         </div>
       </Card>
 
@@ -76,7 +76,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <Box label={`Fill $${p.stake}`} value={l.book_error ? '?' : price(l.fill_price, 3)} hi />
               <Box label="Fee" value={price(l.fee, 3)} />
             </div>
-            <div className="mt-2 flex items-center justify-between rounded-lg bg-well px-3 py-2">
+            <div className="mt-2 flex items-center justify-between rounded-panel bg-raised px-3 py-2">
               <span className="text-sm text-mute">Cost per contract (fill + fee)</span>
               <span className="font-bold">{price(l.cost, 3)}</span>
             </div>
@@ -127,7 +127,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <BoxScore games={games} stat={l.stat} teamAbbr={l.team} />
             </>
           ) : (
-            <p className="whitespace-pre-line px-6 py-5 text-sm leading-6 text-ink/90">{d.rules_text}</p>
+            <p className="whitespace-pre-line px-6 py-5 text-sm leading-6 text-ink-soft">{d.rules_text}</p>
           )}
         </Card>
       </div>
@@ -136,13 +136,13 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
 }
 
 const Box = ({ label, value, hi }: { label: string; value: string; hi?: boolean }) => (
-  <div className={`flex items-center justify-between rounded-lg border px-3 py-2 ${hi ? 'border-accent' : 'border-line'} bg-well`}>
+  <div className={`flex items-center justify-between rounded-panel border px-3 py-2 ${hi ? 'border-accent' : 'border-line'} bg-raised`}>
     <span className="text-sm text-mute">{label}</span>
     <span className="font-bold">{value}</span>
   </div>
 )
 const Stat = ({ k, v }: { k: string; v: string }) => (
-  <div className="flex justify-between border-b border-line/50 py-1"><dt className="text-mute">{k}</dt><dd className="font-semibold">{v}</dd></div>
+  <div className="flex justify-between border-b border-line-soft py-1"><dt className="text-mute">{k}</dt><dd className="font-semibold">{v}</dd></div>
 )
 
 function Depth({ d, ask }: { d: LegDetail; ask: number }) {
@@ -160,8 +160,8 @@ function Depth({ d, ask }: { d: LegDetail; ask: number }) {
             <p className="mb-2 text-xs text-r-yellow">The best ask is now {d.depth.asks[0][0].toFixed(2)} (board shows {ask.toFixed(2)} from this refresh).</p>
           )}
           <div className="grid grid-cols-2 gap-4">
-            <Side title="Asks (buy YES)" rows={d.depth.asks} color="bg-miss/25" />
-            <Side title="Bids" rows={d.depth.bids} color="bg-hit/25" />
+            <Side title="Asks (buy YES)" rows={d.depth.asks} color="bg-depth-ask" />
+            <Side title="Bids" rows={d.depth.bids} color="bg-depth-bid" />
           </div>
         </>
       )}
@@ -175,7 +175,7 @@ function Side({ title, rows, color }: { title: string; rows: [number, number][];
     <div>
       <div className="mb-1 text-xs text-mute">{title}</div>
       {rows.length === 0 ? <div className="text-sm text-mute">none</div> : rows.map(([px, size]) => (
-        <div key={px} className="relative mb-1 flex justify-between overflow-hidden rounded px-2 py-1 text-sm">
+        <div key={px} className="relative mb-1 flex justify-between overflow-hidden rounded-chip px-2 py-1 text-sm">
           <span className={`absolute inset-y-0 left-0 ${color}`} style={{ width: `${(size / max) * 100}%` }} />
           <span className="relative font-semibold">{px.toFixed(2)}</span>
           <span className={`relative ${size < 1 ? 'text-r-yellow' : 'text-mute'}`} title={size < 1 ? 'Less than one contract at this price' : undefined}>{qty(size)}</span>
@@ -205,16 +205,16 @@ function Momentum({ games, line }: { games: BoxRow[]; line: number }) {
             <clipPath id="above"><rect x="0" y="0" width={W} height={y0} /></clipPath>
             <clipPath id="below"><rect x="0" y={y0} width={W} height={H - y0} /></clipPath>
           </defs>
-          <rect x="0" y="0" width={W} height={y0} fill="#2f6b34" opacity="0.35" />
-          <rect x="0" y={y0} width={W} height={H - y0} fill="#3b3f8f" opacity="0.35" />
-          <path d={area} fill="#62c46b" clipPath="url(#above)" />
-          <path d={area} fill="#7a80f0" clipPath="url(#below)" />
-          {g.map((_, i) => i > 0 && i % 5 === 0 && <line key={i} x1={x(i)} x2={x(i)} y1="0" y2={H} stroke="#0c0d10" strokeWidth="2" />)}
-          <line x1="0" x2={W} y1={y0} y2={y0} stroke="#ffb300" strokeWidth="1.5" strokeDasharray="5 4" />
+          <rect x="0" y="0" width={W} height={y0} style={{ fill: 'var(--color-chart-over-bg)' }} />
+          <rect x="0" y={y0} width={W} height={H - y0} style={{ fill: 'var(--color-chart-under-bg)' }} />
+          <path d={area} style={{ fill: 'var(--color-chart-over)' }} clipPath="url(#above)" />
+          <path d={area} style={{ fill: 'var(--color-chart-under)' }} clipPath="url(#below)" />
+          {g.map((_, i) => i > 0 && i % 5 === 0 && <line key={i} x1={x(i)} x2={x(i)} y1="0" y2={H} style={{ stroke: 'var(--color-page)' }} strokeWidth="2" />)}
+          <line x1="0" x2={W} y1={y0} y2={y0} style={{ stroke: 'var(--color-mark)' }} strokeWidth="1.5" strokeDasharray="5 4" />
         </svg>
         <div className="flex w-10 flex-col justify-between text-right text-xs text-mute" style={{ height: H }}>
           <span>{line + top}</span>
-          <span className="text-[#ffb300]">{line}</span>
+          <span className="text-mark">{line}</span>
           <span>{line + bottom}</span>
         </div>
       </div>
@@ -242,23 +242,23 @@ function BoxScore({ games, stat, teamAbbr }: { games: BoxRow[]; stat: keyof type
             {cols.map((c) => (
               <th key={c.key} className={`relative px-3 text-center font-semibold ${c.stat === stat ? 'text-accent' : ''}`}>
                 {c.label}
-                {c.stat === stat && <span className="absolute inset-x-1 bottom-0 h-0.5 rounded bg-accent" />}
+                {c.stat === stat && <span className="absolute inset-x-1 bottom-0 h-0.5 rounded-chip bg-accent" />}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {games.map((g) => (
-            <tr key={g.date} className="border-t border-line/60">
+            <tr key={g.date} className="border-t border-line-soft">
               <td className="p-0"><span className="block h-12 w-1" style={{ background: team(teamAbbr).bg }} /></td>
               <td className="px-3">{shortDate(g.date)}</td>
               <td className="px-3">
                 <span className="inline-flex items-center gap-2"><span className="text-mute">{g.home ? 'vs' : '@'}</span><TeamBadge abbr={g.opponent} size={24} />{g.opponent}</span>
               </td>
               {cols.map((c) => (
-                <td key={c.key} className={`px-3 text-center ${c.stat === stat ? 'bg-accent/[0.06]' : ''}`}>
+                <td key={c.key} className={`px-3 text-center ${c.stat === stat ? 'bg-col-hi' : ''}`}>
                   {c.stat === stat ? (
-                    <span className={`inline-block min-w-9 rounded-md px-1.5 py-0.5 font-bold text-white ${g.hit ? 'bg-hit' : 'bg-miss'}`}>{g[c.key] as number}</span>
+                    <span className={`inline-block min-w-9 rounded-chip px-1.5 py-0.5 font-bold text-on-fill ${g.hit ? 'bg-hit' : 'bg-miss'}`}>{g[c.key] as number}</span>
                   ) : c.key === 'min' ? `${g.min}'` : (g[c.key] as number)}
                 </td>
               ))}
