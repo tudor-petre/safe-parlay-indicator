@@ -3,9 +3,9 @@ import { team } from './teams'
 
 export function Card({ title, children, className = '', right }: { title?: ReactNode; children: ReactNode; className?: string; right?: ReactNode }) {
   return (
-    <section className={`rounded-card bg-card ${className}`}>
+    <section className={`rounded-card border border-line-soft bg-card shadow-card ${className}`}>
       {title != null && (
-        <div className="relative px-5 pt-5 pb-3">
+        <div className="relative px-4 pt-4 pb-3">
           <h2 className="text-center text-[17px] font-bold">{title}</h2>
           {right && <div className="absolute right-4 top-4">{right}</div>}
         </div>
@@ -23,10 +23,10 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
         <button
           key={t.id}
           onClick={() => onChange(t.id)}
-          className={`relative flex-1 px-4 pt-4 pb-3.5 text-[15px] font-semibold transition-colors ${value === t.id ? 'text-accent' : 'text-tab hover:text-accent'}`}
+          className={`relative flex-1 px-4 py-3 text-[15px] font-semibold transition-colors ${value === t.id ? 'text-accent' : 'text-tab hover:text-accent'}`}
         >
           {t.label}
-          {value === t.id && <span className="absolute inset-x-0 -bottom-px h-1 rounded-t-chip bg-accent" />}
+          {value === t.id && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-accent" />}
         </button>
       ))}
     </div>

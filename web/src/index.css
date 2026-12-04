@@ -55,12 +55,15 @@
   --color-mark: #ffb300;            /* the line, on charts */
 
   /* radii */
-  --radius-card: 24px;              /* cards */
-  --radius-panel: 12px;             /* panels and boxes inside cards */
-  --radius-control: 10px;           /* buttons, inputs */
-  --radius-chip: 5px;               /* small badges, squares */
-  --radius-pill: 9999px;            /* segmented controls, toggles */
-  --radius-tag: 9999px;             /* text chips */
+  --radius-card: 4px;               /* cards, table containers */
+  --radius-panel: 4px;              /* panels and boxes inside cards */
+  --radius-control: 3px;            /* buttons, inputs */
+  --radius-chip: 2px;               /* small badges, squares */
+  --radius-pill: 3px;               /* segmented controls, toggles */
+  --radius-tag: 2px;                /* text chips */
+
+  /* elevation: a crisp 1px edge, no blur */
+  --shadow-card: 0 1px 0 0 rgb(0 0 0 / 0.5);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
