@@ -272,6 +272,16 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
 
 // ---------- Board table ----------
 
+/** What the edge was computed from, for the edge cells' tooltip: the $stake fill (= the ask on a deep book) plus the fee. */
+function costTip(l: Leg): string {
+  if (l.book_error) return `order book unavailable: price unverified (ask ${price(l.ask)}; ${l.book_error})`
+  if (l.fill_price == null) return `no asks to buy at (ask ${price(l.ask)})`
+  const thin = l.thin ? ` · thin: only $${(l.fillable ?? 0).toFixed(2)} fillable` : ''
+  return Math.abs(l.fill_price - l.ask) < 0.0005
+    ? `ask ${price(l.ask)} + fee ${price(l.fee, 3)}${thin}`
+    : `fill ${price(l.fill_price, 3)} + fee ${price(l.fee, 3)} (ask ${price(l.ask)})${thin}`
+}
+
 export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void }) {
   return (
     <div className="overflow-x-auto px-1.5 pb-3">
@@ -282,8 +292,6 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
             <th className="px-1.5 font-normal">Player</th>
             <th className="px-1.5 font-normal">Leg</th>
             <th className="px-1.5 text-right font-normal" title="Raw best ask">Ask</th>
-            <th className="px-1.5 text-right font-normal" title="Average price to buy the stake (walks the order book)">Fill</th>
-            <th className="px-1.5 text-right font-normal" title="Taker fee per contract at the fill">Fee</th>
             <th className={`px-1.5 text-center font-normal ${rankBy === 'edge_adj' ? 'text-accent' : ''}`}>Edge (adj)</th>
             <th className={`px-1.5 text-right font-normal ${rankBy === 'edge_raw' ? 'text-accent' : ''}`}>Edge (raw)</th>
             <th className="px-1.5 text-center font-normal">STR</th>
@@ -310,12 +318,8 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
               </td>
               <td className="px-1.5 font-semibold whitespace-nowrap">{l.stat} {l.line}+</td>
               <td className="px-1.5 text-right text-mute">{price(l.ask)}</td>
-              <td className={`px-1.5 text-right font-semibold ${l.thin ? 'text-warn' : ''}`} title={l.book_error ? `order book unavailable: ${l.book_error}` : l.thin ? `thin: only $${(l.fillable ?? 0).toFixed(2)} fillable` : undefined}>
-                {l.book_error ? '?' : price(l.fill_price, 3)}{l.thin ? '*' : ''}
-              </td>
-              <td className="px-1.5 text-right text-mute">{price(l.fee, 3)}</td>
-              <td className="px-1.5 text-center"><EdgeBadge edge={l.edge_adj} /></td>
-              <td className="px-1.5 text-right">{l.edge_raw == null ? '—' : `${l.edge_raw >= 0 ? '+' : '−'}${Math.abs(l.edge_raw * 100).toFixed(1)}`}</td>
+              <td className="px-1.5 text-center" title={costTip(l)}><EdgeBadge edge={l.edge_adj} /></td>
+              <td className="px-1.5 text-right" title={costTip(l)}>{l.edge_raw == null ? '—' : `${l.edge_raw >= 0 ? '+' : '−'}${Math.abs(l.edge_raw * 100).toFixed(1)}`}</td>
               <td className="px-1.5 text-center font-semibold">H{l.streak_label}</td>
               <td className="px-1.5 text-center"><HitSquares hits={l.last10} size={13} /></td>
               <td className="px-1.5 text-right">{l.hits}/{l.games}</td>
