@@ -137,42 +137,6 @@ def test_board_rows_joins_log_and_context():
     assert (r.dnps_last15, r.injury, r.projection, r.proj_margin) == (5, "Questionable", 21.5, 11.5)
 
 
-def test_fill_dust_level_then_real_depth():
-    # Galloway AST 4+ book on 2026-12-04: 0.01 @ 0.82, 21 @ 0.84, 242 @ 0.85; $20 stake
-    # 0.01 x 0.82 = $0.0082; 21 x 0.84 = $17.64 (total 17.6482); 2.3518 / 0.85 = 2.766824 contracts
-    f = a.fill_for_stake([(0.82, 0.01), (0.84, 21), (0.85, 242)], 20, THETA)
-    assert f["filled"] and f["spent"] == pytest.approx(20)
-    assert f["contracts"] == pytest.approx(0.01 + 21 + 2.3518 / 0.85)  # 23.776824
-    assert f["avg_price"] == pytest.approx(20 / (0.01 + 21 + 2.3518 / 0.85))  # 0.84116, not the 0.82 dust
-    fee = 0.01 * a.taker_fee(0.82, THETA) + 21 * a.taker_fee(0.84, THETA) + (2.3518 / 0.85) * a.taker_fee(0.85, THETA)
-    assert f["fee_per_contract"] == pytest.approx(fee / f["contracts"])  # 0.349431 / 23.776824 = 0.01470
-
-
-def test_fill_multi_level():
-    # $10: 10 contracts @ 0.50 = $5, then $5 / 0.60 = 8.3333 @ 0.60 -> 18.3333 contracts, avg 10/18.3333 = 6/11
-    f = a.fill_for_stake([(0.60, 100), (0.50, 10)], 10, THETA)  # unsorted input: cheapest is taken first
-    assert f["filled"] and f["avg_price"] == pytest.approx(6 / 11)
-    assert f["contracts"] == pytest.approx(10 + 5 / 0.6)
-
-
-def test_fill_single_level_is_the_ask():
-    f = a.fill_for_stake([(0.90, 1000)], 20, THETA)
-    assert f["avg_price"] == pytest.approx(0.90) and f["fee_per_contract"] == pytest.approx(0.0099)
-
-
-def test_fill_unfillable_book_is_thin():
-    # whole book: 5 @ 0.90 + 5 @ 0.95 = $4.50 + $4.75 = $9.25 < $20
-    f = a.fill_for_stake([(0.90, 5), (0.95, 5)], 20, THETA)
-    assert not f["filled"] and f["spent"] == pytest.approx(9.25) and f["contracts"] == 10
-    assert f["avg_price"] == pytest.approx(0.925)
-
-
-def test_fill_empty_or_zero_book():
-    assert a.fill_for_stake([], 20, THETA)["avg_price"] is None
-    assert a.fill_for_stake([(0.8, 0)], 20, THETA) == {"avg_price": None, "contracts": 0.0, "spent": 0.0,
-                                                        "fee_per_contract": None, "filled": False}
-
-
 def test_safer_is_streak_at_or_above_threshold():
     assert metrics([10] * 20, 10)["safer"] is True  # exactly 20 -> safer
     assert metrics([10] * 19, 10)["safer"] is False

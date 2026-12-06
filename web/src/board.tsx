@@ -7,7 +7,7 @@ import { Card, EdgeBadge, HitSquares, Injury, Pills, Streak, TeamBadge } from '.
 
 // ---------- Featured ----------
 
-export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; stake: number; onOpen: (l: Leg) => void; blocked?: ReactNode; blockedIsError?: boolean }) {
+export function Featured({ leg, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; onOpen: (l: Leg) => void; blocked?: ReactNode; blockedIsError?: boolean }) {
   return (
     <Card title="Featured">
       {!leg ? (
@@ -38,9 +38,9 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
             <EdgeBadge edge={leg.edge_adj} />
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
-            <PriceBox label="Ask" value={price(leg.ask)} />
-            <PriceBox label={`Fill $${stake}`} value={leg.book_error ? '?' : price(leg.fill_price, 3)} highlight />
-            <PriceBox label="+ fee = cost" value={price(leg.cost, 3)} />
+            <PriceBox label="Best ask" value={price(leg.ask)} highlight />
+            <PriceBox label="Fee" value={price(leg.fee, 3)} />
+            <PriceBox label="Cost" value={price(leg.cost, 3)} />
           </div>
           <div className="mt-4 flex items-center justify-between text-sm text-mute">
             <span>Streak <Streak l={leg} /></span>
@@ -172,7 +172,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
     <div className="mx-4 mt-4 rounded-panel border border-line">
       <button onClick={() => setOpen(!open)} className="press-row flex w-full items-center justify-between px-4 py-3 text-sm font-semibold">
         <span>
-          Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)} · stake ${p.stake}{active ? ` · ${active} optional on` : ''}</span>
+          Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)}{active ? ` · ${active} optional on` : ''}</span>
         </span>
         <svg width="14" height="14" viewBox="0 0 14 14" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
           <path d="m2 5 5 5 5-5" />
@@ -187,12 +187,6 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
             <Pills options={[{ id: 'edge_adj', label: 'Edge (adj)' }, { id: 'edge_raw', label: 'Edge (raw)' }]} value={p.rank_by} onChange={(v) => set({ rank_by: v })} />
           </div>
           <Toggle label="Highlight best leg per game (display only)" on={p.best} onChange={(v) => set({ best: v })} />
-          <label className="flex items-center gap-3">
-            <span className="text-mute">Stake per leg ($)</span>
-            <input type="number" min={1} step={5} value={p.stake} onChange={(e) => Number(e.target.value) > 0 && set({ stake: Number(e.target.value) })}
-              className="w-24 rounded-control bg-raised px-2 py-1.5 text-right" />
-            <span className="text-xs text-mute">fee and edge use the average fill for this stake</span>
-          </label>
           <div className="md:col-span-2">
             <div className="mb-2 text-mute">Hide flagged legs (flags always show in the table; unknown “?” never hides)</div>
             <div className="flex flex-wrap gap-2">
@@ -272,22 +266,18 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
 
 // ---------- Board table ----------
 
-/** What the edge was computed from, for the edge cells' tooltip: the $stake fill (= the ask on a deep book) plus the fee. */
+/** What the edge was computed from, for the edge cells' tooltip: the best ask plus the fee. */
 function costTip(l: Leg): string {
-  if (l.book_error) return `order book unavailable: price unverified (ask ${price(l.ask)}; ${l.book_error})`
-  if (l.fill_price == null) return `no asks to buy at (ask ${price(l.ask)})`
-  const thin = l.thin ? ` · thin: only $${(l.fillable ?? 0).toFixed(2)} fillable` : ''
-  return Math.abs(l.fill_price - l.ask) < 0.0005
-    ? `ask ${price(l.ask)} + fee ${price(l.fee, 3)}${thin}`
-    : `fill ${price(l.fill_price, 3)} + fee ${price(l.fee, 3)} (ask ${price(l.ask)})${thin}`
+  return `ask ${price(l.ask)} + fee ${price(l.fee, 3)} = cost ${price(l.cost, 3)}`
 }
 
-export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void }) {
+export function BoardTable({ legs, rankBy, onOpen, ticked, tickKey, onTick }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void; ticked: Set<string>; tickKey: (l: Leg) => string; onTick: (l: Leg) => void }) {
   return (
     <div className="overflow-x-auto px-1.5 pb-3">
       <table className="w-full text-[14px] whitespace-nowrap">
         <thead>
           <tr className="text-left text-[13px] text-mute">
+            <th className="w-8 px-1.5 py-3 font-normal"><span className="sr-only">Pick for combo</span></th>
             <th className="w-10 px-1.5 py-3 text-center font-normal">#</th>
             <th className="px-1.5 font-normal">Player</th>
             <th className="px-1.5 font-normal">Leg</th>
@@ -305,7 +295,11 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
           {legs.map((l, i) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
               className={`press-row border-t border-line-soft hover:bg-row-hover ${l.injury === 'Out' ? 'text-mute grayscale' : ''} ${l.best ? 'bg-row-best' : ''}`}>
-              <td className={`px-1.5 py-3 text-center font-semibold ${l.safer ? 'row-safer' : ''}`}>{i + 1}</td>
+              <td className={`px-1.5 py-3 text-center ${l.safer ? 'row-safer' : ''}`} onClick={(e) => e.stopPropagation()}>
+                <input type="checkbox" checked={ticked.has(tickKey(l))} onChange={() => onTick(l)}
+                  aria-label={`Pick ${l.player} ${l.stat} ${l.line}+ for the combo checker`} className="h-4 w-4 cursor-pointer accent-accent-fill" />
+              </td>
+              <td className="px-1.5 text-center font-semibold">{i + 1}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">
                   <TeamBadge abbr={l.team} size={30} />

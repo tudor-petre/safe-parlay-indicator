@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { api, type BoardSummary, type Config, type Leg, type LegsResponse, type Params } from './api'
+import { api, type BoardSummary, type Config, type Leg, type LegsResponse, type Params, type Picked } from './api'
 import { BoardTable, Featured, FilterPanel, Games } from './board'
+import { ComboPanel } from './combo'
 import { LegDetailView } from './detail'
 import { ResultsTab, SkippedTab } from './results'
 import { addDays, etTime, longDate } from './format'
@@ -16,10 +17,11 @@ export default function App() {
   const [board, setBoard] = useState<BoardSummary | null>(null)
   const [legs, setLegs] = useState<LegsResponse | null>(null)
   const [loading, setLoading] = useState(false)
-  const [pricing, setPricing] = useState(false)  // legs request in flight (may be fetching order books)
+  const [scoring, setScoring] = useState(false)  // legs request in flight
   const [apiError, setApiError] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('board')
   const [open, setOpen] = useState<Leg | null>(null)
+  const [picked, setPicked] = useState<Picked[]>([])  // legs the user ticked or typed in, for the combo checker
   const [settled, setSettled] = useState<{ settled: number; errors: Record<string, string> } | null>(null)
   const seq = useRef(0)
   const boardSeq = useRef(0)  // only the newest refresh may land (dates can change faster than fetches finish)
@@ -37,6 +39,7 @@ export default function App() {
     setLoading(true)
     setLegs(null)
     setOpen(null)
+    setPicked((old) => old.filter((x) => x.ref.manual))  // a new refresh: board ticks belong to the old one
     setP((old) => (old ? { ...old, game: null } : old))
     api.newBoard(d)
       .then((b) => { if (mine === boardSeq.current) { setBoard(b); setApiError(null) } })
@@ -45,28 +48,27 @@ export default function App() {
   }, [])
   useEffect(() => { if (date) refresh(date) }, [date, refresh])
 
-  // Re-score the same fetch whenever a filter changes (debounced for sliders). Order books are read in the
-  // background, best legs first: poll and show each answer, so priced legs appear as they arrive.
+  // Re-score the same fetch whenever a filter changes (debounced for sliders).
   useEffect(() => {
     if (!board || !p) return
     const mine = ++seq.current
-    let t: ReturnType<typeof setTimeout>
-    const poll = () => {
-      setPricing(true)
+    const t = setTimeout(() => {
+      setScoring(true)
       api.legs(board.id, p)
-        .then((r) => {
-          if (mine !== seq.current) return
-          setLegs(r)
-          if (r.pricing.done < r.pricing.total) t = setTimeout(poll, 300)
-          else setPricing(false)
-        })
-        .catch((e) => { if (mine === seq.current) { setApiError(String(e)); setPricing(false) } })
-    }
-    t = setTimeout(poll, 150)
+        .then((r) => { if (mine === seq.current) setLegs(r) })
+        .catch((e) => { if (mine === seq.current) setApiError(String(e)) })
+        .finally(() => { if (mine === seq.current) setScoring(false) })
+    }, 150)
     return () => clearTimeout(t)
   }, [board, p])
 
   const set = (patch: Partial<Params>) => setP((old) => (old ? { ...old, ...patch } : old))
+  const tick = (l: Leg) => {
+    if (!board) return
+    const key = `${board.id}:${l.market_slug}`
+    setPicked((old) => old.some((x) => x.key === key) ? old.filter((x) => x.key !== key)
+      : [...old, { key, ref: { board_id: board.id, slug: l.market_slug }, leg: l }])
+  }
   const onRefresh = () => {
     if (!date) return
     refresh(date)
@@ -104,9 +106,12 @@ export default function App() {
       ) : (
       <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className="space-y-4">
-          <Featured leg={legs?.featured ?? null} stake={p.stake} onOpen={setOpen}
+          <ComboPanel picked={picked} onRemove={(k) => setPicked((old) => old.filter((x) => x.key !== k))}
+            onAdd={(x) => setPicked((old) => old.some((y) => y.key === x.key) ? old : [...old, x])} onClear={() => setPicked([])}
+            p={p} date={date} stats={cfg.stats} />
+          <Featured leg={legs?.featured ?? null} onOpen={setOpen}
             blocked={blocked ?? (loading ? <PricingProgress label="Loading the slate…" />
-              : (!legs && pricing) || (legs && legs.pricing.done < legs.pricing.total) ? <PricingProgress pricing={legs?.pricing} />
+              : !legs && scoring ? <PricingProgress label="Scoring legs…" />
               : legs?.passing === 0 ? 'No legs pass your current filters' : null)} blockedIsError={!!blocked && !emptySlate} />
           <Games games={board?.games ?? []} known={board?.games_known ?? false} blocked={blocked} blockedIsError={!emptySlate} date={date} selected={p.game}
             onSelect={(g) => set({ game: g })} onShiftDate={(n) => setDate((d) => (d ? addDays(d, n) : d))} />
@@ -133,7 +138,7 @@ export default function App() {
               ) : !legs ? (
                 <p className="p-10 text-center text-mute">{loading ? 'Fetching Polymarket US props and Statz stats…'
                   : board && !polyOk ? 'No legs: Polymarket failed (see above).'
-                  : pricing ? <PricingProgress />
+                  : scoring ? <PricingProgress label="Scoring legs…" />
                   : 'Loading…'}</p>
               ) : (
                 <>
@@ -141,17 +146,17 @@ export default function App() {
                     <h3 className="text-lg font-bold">{legs.legs.length} leg{legs.legs.length === 1 ? '' : 's'}
                       <span className="ml-2 text-sm font-normal text-mute">of {legs.total_matched} matched props{p.game ? ` · ${p.game.replace('-', ' @ ')}` : ''}</span>
                     </h3>
-                    <span className="text-xs text-mute">{legs.pricing.done < legs.pricing.total ? <PricingProgress pricing={legs.pricing} />
-                      : pricing ? 'updating…' : `edge = p − (fill + fee) at $${p.stake} · Out players greyed at the bottom · click a row`}</span>
+                    <span className="text-xs text-mute">{scoring ? 'updating…' : 'edge = p − (best ask + fee) · tick legs to check a combo · click a row for detail'}</span>
                   </div>
-                  {legs.legs.length ? <BoardTable legs={legs.legs} rankBy={p.rank_by} onOpen={setOpen} />
+                  {legs.legs.length ? <BoardTable legs={legs.legs} rankBy={p.rank_by} onOpen={setOpen}
+                    ticked={new Set(picked.map((x) => x.key))} tickKey={(l) => `${board?.id}:${l.market_slug}`} onTick={tick} />
                     : <p className={`p-10 text-center ${blocked ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}
                 </>
               )}
             </>
           )}
           {tab === 'results' && <ResultsTab key={settled ? `${settled.settled}-${board?.id}` : 'r'}
-            settledNote={settled?.settled ? `${settled.settled} settled just now` : null} />}
+            settledNote={settled?.settled ? `${settled.settled} settled just now` : null} p={p} date={date} stats={cfg.stats} />}
           {tab === 'skipped' && <SkippedTab board={board} />}
         </Card>
       </div>
@@ -169,7 +174,7 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
     <Card className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
       <div>
         <h1 className="text-xl font-extrabold tracking-tight">Safe Parlay Indicator</h1>
-        <p className="text-sm text-mute">NBA player props on Polymarket US · {longDate(date)} · research only, single legs</p>
+        <p className="text-sm text-mute">NBA player props on Polymarket US · {longDate(date)} · research only · ranks single legs, checks only the combos you pick</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         {board && Object.entries(board.sources).map(([name, err]) => {

@@ -4,11 +4,13 @@ import json
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
 import api
 import spi.board as bd
+import spi.combos as cb
 import spi.picks as pk
 from spi.board import Board
 from spi.models import Injury, Match, StatzPlayer
@@ -56,6 +58,7 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "build_board", fake_board)
     monkeypatch.setattr(bd, "fetch_book", fake_book)
     monkeypatch.setattr(pk, "PICKS_PATH", tmp_path / "picks.csv")
+    monkeypatch.setattr(cb, "COMBOS_DIR", tmp_path)
     api._boards.clear()
     return TestClient(api.app)
 
@@ -113,24 +116,15 @@ def test_leg_detail_with_depth(client):
     assert "last fair market price" in d["rules_text"]
 
 
-def test_thin_leg_is_priced_at_its_fill_and_flagged(client):
-    s = new(client)
-    jj = client.get(f"/api/boards/{s['id']}/legs/{JJ_PTS}").json()["leg"]
-    # quoted ask 0.88, but the book is 7 @ 0.98 + 8 @ 0.99 = $14.78 for a $20 stake
-    assert jj["ask"] == 0.88 and jj["thin"] and jj["fillable"] == pytest.approx(14.78)
-    assert jj["fill_price"] == pytest.approx(14.78 / 15) and "thin: $14.78 of $20" in jj["flag_text"]
-    big = client.get(f"/api/boards/{s['id']}/legs/{JJ_PTS}?stake=10").json()["leg"]
-    assert not big["thin"] and big["fill_price"] == pytest.approx(10 / (7 + 3.14 / 0.99))  # $6.86 @ .98, rest @ .99
-
-
-def test_books_fetched_only_for_legs_passing_filters(client, monkeypatch):
+def test_board_reads_no_books_and_detail_reads_one(client, monkeypatch):
     seen = []
     monkeypatch.setattr(bd, "fetch_book", lambda slug: seen.append(slug) or fake_book(slug))
     s = new(client)
-    client.get(f"/api/boards/{s['id']}/legs")  # default streak >= 15: emb15 (streak 0) doesn't pass
-    assert sorted(seen) == sorted(["emb6", JJ_PTS])
-    client.get(f"/api/boards/{s['id']}/legs?stat=PTS")  # same refresh: no refetch
-    assert len(seen) == 2
+    out = client.get(f"/api/boards/{s['id']}/legs").json()
+    assert seen == [] and out["legs"][0]["cost"] == pytest.approx(0.90 + 0.11 * 0.9 * 0.1)  # best ask + fee
+    client.get(f"/api/boards/{s['id']}/legs/emb6")
+    client.get(f"/api/boards/{s['id']}/legs/emb6")  # same refresh: no refetch
+    assert seen == ["emb6"]
 
 
 def test_leg_detail_depth_failure_is_an_error_not_data(client, monkeypatch):
@@ -141,14 +135,65 @@ def test_leg_detail_depth_failure_is_an_error_not_data(client, monkeypatch):
     assert d["depth"] is None and d["depth_error"] == "ConnectionError: refused"
 
 
-def test_log_pick_then_results(client):
+def test_check_then_log_edit_and_delete_a_combo(client):
     s = new(client)
-    r = client.post(f"/api/boards/{s['id']}/legs/emb6/pick").json()
-    assert r["logged"] and "0.910" in r["message"]  # ask 0.90 + fee 0.0099
-    assert not client.post(f"/api/boards/{s['id']}/legs/emb6/pick").json()["logged"]
+    legs = client.get(f"/api/boards/{s['id']}/legs?min_streak=0").json()["legs"]
+    ticked = [l for l in legs if l["market_slug"] in ("emb6", "emb15")]
+    # both Hale legs: same game; P = 24/26 x 0.6875 = 0.634615; at 1.7x EV per $1 = 0.634615 x 1.7 - 1 = +0.0788
+    chk = client.post("/api/check", json={"legs": ticked, "multiplier": 1.7}).json()
+    assert chk["p_all"] == pytest.approx(24 / 26 * 0.6875) and chk["ev_per_dollar"] == pytest.approx(24 / 26 * 0.6875 * 1.7 - 1)
+    assert chk["same_game"] == ["2026-12-04:ATL-PHI"]
+    assert client.post("/api/check", json={"legs": ticked[:1]}).status_code == 422
+
+    refs = [{"board_id": s["id"], "slug": "emb6"}, {"board_id": s["id"], "slug": "emb15"}]
+    r = client.post("/api/combos?min_streak=0", json={"legs": refs, "cost": 10, "multiplier": 1.7})
+    assert r.status_code == 200, r.text
+    cid = r.json()["combo_id"]
     res = client.get("/api/results").json()
-    assert res["summary"]["pending"] == 1 and res["picks"][0]["cost"] == pytest.approx(0.9099)
-    assert [b["bucket"] for b in res["calibration"]["p_adj"]] == ["<80", "80–85", "85–90", "90–95", "95–100"]
+    c = res["combos"][0]
+    assert c["combo_id"] == cid and c["status"] == "pending" and [l["line"] for l in c["legs"]] == [6, 15]
+    assert c["legs"][0]["cost"] == pytest.approx(0.9099) and c["legs"][0]["game_date"] == "2026-12-04"
+    assert c["fair_multiplier"] == pytest.approx(1 / (24 / 26 * 0.6875)) and c["same_game"] == ["2026-12-04:ATL-PHI"]
+    assert res["summary"]["pending"] == 1 and res["single"] is None
+
+    assert client.patch(f"/api/combos/{cid}", json={"multiplier": 1.8}).json() == {"ok": True}
+    assert client.get("/api/results").json()["combos"][0]["multiplier"] == 1.8
+    assert client.patch(f"/api/combos/{cid}", json={"cost": -1}).status_code == 422
+    assert client.delete(f"/api/combos/{cid}/legs/1").status_code == 422  # would leave one leg
+    assert client.put(f"/api/combos/{cid}/legs/1/lfmp", json={"lfmp": 0.5}).status_code == 422  # not void
+    assert client.delete("/api/combos/nope").status_code == 404
+    assert client.delete(f"/api/combos/{cid}").json() == {"ok": True}
+    assert client.get("/api/results").json()["combos"] == []
+
+
+def test_combo_with_an_expired_board_leg_is_refused(client):
+    r = client.post("/api/combos", json={"legs": [{"board_id": "gone", "slug": "emb6"}, {"board_id": "gone", "slug": "x"}],
+                                         "cost": 5, "multiplier": 2})
+    assert r.status_code == 404 and "expired" in r.json()["detail"]
+
+
+def test_manual_leg_and_its_errors(client, monkeypatch):
+    def fake(name, stat, line, day, slug=None, now=None):
+        if name == "Nobody":
+            raise cb.ManualLegError("Statz has no player named 'Nobody'")
+        return {"player": name, "stat": stat, "line": line, "game_date": day.isoformat(), "p_adj": 0.9,
+                "team": "BOS", "opponent": "NYK", "tip_off": "2026-12-05T00:00:00+00:00", "ask": float("nan")}
+    monkeypatch.setattr(cb, "resolve_manual_leg", fake)
+    ok = client.post("/api/manual-leg", json={"player": "J. Doe", "stat": "REB", "line": 8, "date": "2026-12-04"}).json()
+    assert ok["p_adj"] == 0.9 and ok["ask"] is None
+    bad = client.post("/api/manual-leg", json={"player": "Nobody", "stat": "REB", "line": 8, "date": "2026-12-04"})
+    assert bad.status_code == 422 and "no player" in bad.json()["detail"]
+
+
+def test_results_merge_single_picks_into_calibration_with_a_source_filter(client, tmp_path):
+    pk.save_picks(pd.DataFrame([{"logged_at": "2026-12-04T18:00:00+00:00", "player": "Old Pick", "status": "hit",
+                                 "p_adj": 0.93, "p_raw": 1.0, "cost": 0.9, "pnl": 0.1}]), tmp_path / "picks.csv")
+    res = client.get("/api/results").json()
+    assert res["single"]["picks"][0]["player"] == "Old Pick" and res["summary"] is None
+    count = lambda r: {b["bucket"]: b["picks"] for b in r["calibration"]["p_adj"]}["90–95"]
+    assert count(res) == 1 and count(client.get("/api/results?source=single").json()) == 1
+    assert count(client.get("/api/results?source=combo").json()) == 0
+    assert client.get("/api/results?source=nope").status_code == 422
 
 
 def test_failed_source_gives_no_rows(client, monkeypatch):
@@ -156,33 +201,17 @@ def test_failed_source_gives_no_rows(client, monkeypatch):
         day=day, fetched_at=datetime(2026, 12, 4, tzinfo=timezone.utc), sources={"Polymarket": "ConnectError: refused", "Statz": None}))
     s = new(client)
     assert s["sources"]["Polymarket"] == "ConnectError: refused" and s["games"] == [] and not s["games_known"]
-    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None,
-                                                                    "pricing": {"done": 0, "total": 0}}
+    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None}
 
 
-def test_featured_skips_unverified_and_non_positive_legs(client, monkeypatch):
-    books = {"emb6": "ConnectError: refused", "emb15": {"asks": [(0.75, 1000.0)], "bids": []}}  # p_adj 11/16 = 0.6875 < 0.75 fill
-    monkeypatch.setattr(bd, "fetch_book", lambda slug: books.get(slug) or fake_book(slug))
+def test_featured_skips_non_positive_and_out_legs(client):
     s = new(client)
+    out = client.get(f"/api/boards/{s['id']}/legs?min_streak=0&max_price=0.5").json()
+    assert out["legs"] == [] and out["featured"] is None  # every ask > 0.5
     out = client.get(f"/api/boards/{s['id']}/legs?min_streak=0").json()
-    # emb6: price unverified, emb15: edge <= 0 at its fill, Pike: Out -> nothing to feature
-    legs = {l["market_slug"]: l for l in out["legs"]}
-    assert legs["emb15"]["edge_adj"] <= 0 and "price unverified" in legs["emb6"]["flag_text"]
-    assert [l["market_slug"] for l in out["legs"]][-2:] == ["emb6", JJ_PTS]  # unverified below priced, Out last
-    assert out["featured"] is None
+    # emb15: p_adj 11/16 = 0.6875 (prior capped at the hit rate) - (0.60 + 0.0264) = +0.061
+    # emb6: 24/26 - (0.90 + 0.0099) = +0.013; Pike: Out -> never featured
+    assert out["featured"]["market_slug"] == "emb15"
+    assert out["legs"][-1]["market_slug"] == JJ_PTS  # Out last
 
 
-def test_board_finishes_when_the_book_endpoint_keeps_answering_429(client, monkeypatch):
-    import time
-    from spi.sources.polymarket import fetch_book
-    from tests.test_board import _gateway
-    monkeypatch.setattr(bd, "fetch_book", fetch_book)  # the real one, against the local gateway
-    srv = _gateway(monkeypatch, "429")
-    s, deadline = new(client), time.monotonic() + 10
-    while True:  # what the UI does: poll until every leg is priced
-        out = client.get(f"/api/boards/{s['id']}/legs").json()
-        if out["pricing"]["done"] == out["pricing"]["total"] or time.monotonic() > deadline:
-            break
-    srv.shutdown()
-    assert out["pricing"] == {"done": 2, "total": 2}  # default filters: Hale 6+ and Pike 10+
-    assert all("price unverified" in l["flag_text"] for l in out["legs"]) and out["featured"] is None

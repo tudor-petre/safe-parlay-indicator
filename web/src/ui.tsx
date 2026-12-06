@@ -152,12 +152,12 @@ export function Button({ children, onClick, kind = 'ghost', disabled, busy = fal
   )
 }
 
-/** One-line pricing progress with a small spinner: "Pricing 6 / 10 legs" (or "Pricing legs…" before the first count). */
-export function PricingProgress({ pricing, label }: { pricing?: { done: number; total: number } | null; label?: string }) {
+/** One-line progress with a small spinner, e.g. "Loading the slate…". */
+export function PricingProgress({ label }: { label: string }) {
   return (
     <span role="status" className="inline-flex items-center gap-2 text-sm text-mute">
       <span className="spinner" aria-hidden />
-      {label ?? (pricing?.total ? `Pricing ${pricing.done} / ${pricing.total} legs` : 'Pricing legs…')}
+      {label}
     </span>
   )
 }

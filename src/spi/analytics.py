@@ -86,28 +86,3 @@ def prop_metrics(xs: list[int], t: int, ask: float, stat: str, *, k: float, m: f
         "near_misses": sum(x - t <= near_miss[stat] for x in in_streak),
         "comfort": comfort_score(mean(x - t for x in in_streak), pstdev(xs)) if s else None,
     }
-
-
-def fill_for_stake(asks: list[tuple[float, float]], stake: float, theta: float) -> dict:
-    """Buy `stake` dollars of YES by walking the ask levels (price, contracts), cheapest first.
-
-    Returns avg_price (dollars per contract, before fees), contracts, spent (dollars, at most stake),
-    fee_per_contract (taker fee theta*p*(1-p) charged per fill at each level's price, on top of the
-    stake) and filled (False when the whole book is worth less than the stake: "thin").
-    Contract amounts are not rounded to the exchange's 0.01 step.
-    """
-    spent = contracts = fee = 0.0
-    for px, qty in sorted(asks):
-        left = stake - spent
-        if left <= 1e-9:
-            break
-        if px <= 0 or qty <= 0:
-            continue
-        take = min(qty, left / px)
-        spent += take * px
-        contracts += take
-        fee += taker_fee(px, theta) * take
-    if contracts == 0:
-        return {"avg_price": None, "contracts": 0.0, "spent": 0.0, "fee_per_contract": None, "filled": False}
-    return {"avg_price": spent / contracts, "contracts": contracts, "spent": spent,
-            "fee_per_contract": fee / contracts, "filled": spent >= stake - 1e-6}

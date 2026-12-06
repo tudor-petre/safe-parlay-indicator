@@ -1,6 +1,7 @@
-"""Pick log (data/picks.csv) and settlement against Statz box scores. SPEC.md "Pick log".
+"""Leg settlement against Statz box scores, and the old single-pick log (data/picks.csv, history).
+SPEC.md "Pick log". Combo legs (spi.combos) settle with the same rules.
 
-Settlement of a logged pick, per Polymarket US rules (docs/DATA_SOURCES.md):
+Settlement of a leg, per Polymarket US rules (docs/DATA_SOURCES.md):
 - game not final yet                       -> pending
 - player's log has a row for the game date -> hit / miss on that box score (an early exit is a
   normal row with few minutes; a 0-minute row counts as not playing)
@@ -50,26 +51,34 @@ def new_pick(row: Mapping, now: datetime) -> dict:
             "status": PENDING, "actual": None, "minutes": None, "pnl": None, "settled_at": None, "note": ""}
 
 
-def load_picks(path: Path = PICKS_PATH) -> pd.DataFrame:
+def load_csv(path: Path, columns: list[str], numeric: list[str]) -> pd.DataFrame:
     if not path.exists():
-        return pd.DataFrame(columns=COLUMNS)
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    for c in NUMERIC:
+        return pd.DataFrame(columns=columns)
+    df = pd.read_csv(path, dtype=str, keep_default_na=False).reindex(columns=columns, fill_value="")
+    for c in numeric:
         df[c] = pd.to_numeric(df[c].mask(df[c] == ""), errors="coerce")
-    return df.reindex(columns=COLUMNS)
+    return df
 
 
-def save_picks(df: pd.DataFrame, path: Path = PICKS_PATH) -> None:
+def save_csv(df: pd.DataFrame, path: Path, columns: list[str]) -> None:
     """Atomic: write a temp file next to it, then rename, so a crash never leaves a half-written log."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
         with os.fdopen(fd, "w", newline="") as f:
-            df.reindex(columns=COLUMNS).to_csv(f, index=False)
+            df.reindex(columns=columns).to_csv(f, index=False)
         os.replace(tmp, path)
     except BaseException:
         os.unlink(tmp)
         raise
+
+
+def load_picks(path: Path = PICKS_PATH) -> pd.DataFrame:
+    return load_csv(path, COLUMNS, NUMERIC)
+
+
+def save_picks(df: pd.DataFrame, path: Path = PICKS_PATH) -> None:
+    save_csv(df, path, COLUMNS)
 
 
 def append_pick(pick: dict, path: Path = PICKS_PATH) -> bool:
@@ -111,8 +120,9 @@ def settle(pick: Mapping, *, final: bool | None, log: GameLog | None, grid: Team
     if row is not None and row.minutes > 0:
         actual = getattr(row, STAT_FIELD[pick["stat"]])
         hit = actual >= pick["line"]
-        return {"status": HIT if hit else MISS, "actual": actual, "minutes": row.minutes,
-                "pnl": (1 - pick["cost"]) if hit else -pick["cost"], "note": ""}
+        cost = pick.get("cost")  # blank for manual combo legs (no price): no per-leg P&L
+        pnl = None if cost is None or pd.isna(cost) else (1 - cost) if hit else -cost
+        return {"status": HIT if hit else MISS, "actual": actual, "minutes": row.minutes, "pnl": pnl, "note": ""}
     if row is not None or (log is not None and _grid_says_dnp(grid, pick["statz_slug"], day)):
         return {"status": VOID, "actual": None, "minutes": 0, "pnl": 0.0,
                 "note": "did not play: settles at last fair market price (≈ refund at pre-news price)"}
@@ -154,14 +164,14 @@ async def _inputs(pending: pd.DataFrame):
     return schedules, logs, grids
 
 
-def settle_pending(path: Path = PICKS_PATH, now: datetime | None = None) -> tuple[int, dict[str, str]]:
-    """Settle every pending pick whose game has tipped off. Returns (number settled, errors).
-    If Statz can't be reached nothing changes; per-item failures leave those picks pending."""
-    now = now or datetime.now(timezone.utc)
-    df = load_picks(path)
+def settle_legs(df: pd.DataFrame, now: datetime) -> tuple[pd.DataFrame, int, dict[str, str]]:
+    """Settle every pending leg (single pick or combo leg) whose game has tipped off. Returns (the updated
+    frame, number settled, errors). If Statz can't be reached nothing changes; per-item failures leave
+    those legs pending."""
+    df = df.copy()
     due = df[(df.status == PENDING) & (pd.to_datetime(df.tip_off, utc=True) < now)]
     if due.empty:
-        return 0, {}
+        return df, 0, {}
     try:
         schedules, logs, grids = asyncio.run(_inputs(due))
     except BaseException as e:
@@ -169,7 +179,7 @@ def settle_pending(path: Path = PICKS_PATH, now: datetime | None = None) -> tupl
             raise
         while isinstance(e, BaseExceptionGroup) and len(e.exceptions) == 1:
             e = e.exceptions[0]
-        return 0, {"Statz": f"{type(e).__name__}: {e}"}
+        return df, 0, {"Statz": f"{type(e).__name__}: {e}"}
     errors = {f"{what} {k}": v for what, res in (("schedule", schedules), ("game log", logs), ("team grid", grids))
               for k, v in res.items() if isinstance(v, str)}
     settled = 0
@@ -182,6 +192,15 @@ def settle_pending(path: Path = PICKS_PATH, now: datetime | None = None) -> tupl
             out["settled_at"] = now.isoformat()
             settled += 1
         for k, v in out.items():
-            df.loc[i, k] = v
-    save_picks(df, path)
+            if k in df.columns:
+                df.loc[i, k] = v
+    return df, settled, errors
+
+
+def settle_pending(path: Path = PICKS_PATH, now: datetime | None = None) -> tuple[int, dict[str, str]]:
+    """Settle the old single-pick log (history; nothing new is added to it)."""
+    orig = load_picks(path)
+    df, settled, errors = settle_legs(orig, now or datetime.now(timezone.utc))
+    if not df.equals(orig):  # settled legs, or a pending leg's note changed
+        save_picks(df, path)
     return settled, errors

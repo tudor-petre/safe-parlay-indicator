@@ -9,7 +9,6 @@ const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; slug: string; p: Params; onBack: () => void }) {
   const [d, setD] = useState<LegDetail | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const [note, setNote] = useState<string | null>(null)
   const [range, setRange] = useState<'season' | 'last10'>('season')
   const [tab, setTab] = useState<'box' | 'rules'>('box')
 
@@ -22,17 +21,12 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
 
   const l = d.leg
   const games = range === 'last10' ? d.games.slice(0, 10) : d.games
-  const logPick = () => api.logPick(boardId, slug, p).then((r) => setNote(r.message)).catch((e) => setNote(`Couldn't log: ${e}`))
 
   return (
     <div className="space-y-4">
       {/* Header card, like a match header */}
       <Card className="relative px-6 pb-5 pt-6">
         <div className="absolute left-5 top-5"><Button onClick={onBack}>← Board</Button></div>
-        <div className="absolute right-5 top-5 flex flex-col items-end gap-2">
-          <Button kind="primary" onClick={logPick} title="Save this leg as it is now (price incl. fee, p, edges, flags, injury)">☆ LOG PICK</Button>
-          {note && <span className="text-xs text-mute">{note}</span>}
-        </div>
         <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-6">
           <div className="flex items-center justify-end gap-4 text-right">
             <div>
@@ -70,23 +64,15 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <span className="font-bold">Price (YES)</span>
               <span className="text-xs text-mute">spread {price(l.spread)}</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <Box label="Best ask" value={price(l.ask)} />
+            <div className="grid grid-cols-3 gap-2">
+              <Box label="Best ask" value={price(l.ask)} hi />
               <Box label="Bid" value={price(l.bid)} />
-              <Box label={`Fill $${p.stake}`} value={l.book_error ? '?' : price(l.fill_price, 3)} hi />
               <Box label="Fee" value={price(l.fee, 3)} />
             </div>
             <div className="mt-2 flex items-center justify-between rounded-panel bg-raised px-3 py-2">
-              <span className="text-sm text-mute">Cost per contract (fill + fee)</span>
+              <span className="text-sm text-mute">Cost per contract (best ask + fee)</span>
               <span className="font-bold">{price(l.cost, 3)}</span>
             </div>
-            {l.fill_contracts != null && !l.thin && (
-              <p className="mt-2 text-xs text-mute">${p.stake} buys {l.fill_contracts.toFixed(2)} contracts at an average {price(l.fill_price, 4)}.</p>
-            )}
-            {l.thin && (
-              <p className="mt-2 text-xs text-warn">Thin: the whole ask book fills only ${(l.fillable ?? 0).toFixed(2)} of your ${p.stake}{l.fill_contracts ? ` (${l.fill_contracts.toFixed(2)} contracts at ${price(l.fill_price, 4)})` : ''}. Edge is at that price.</p>
-            )}
-            {l.book_error && <p className="mt-2 text-xs text-bad">Order book unavailable ({l.book_error}): fee and edge use the quoted best ask.</p>}
           </Card>
           <Depth d={d} ask={l.ask} />
           <Card className="p-5">
