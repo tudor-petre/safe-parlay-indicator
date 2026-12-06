@@ -48,6 +48,7 @@ export type Leg = {
   p_raw: number | null
   streak: number
   streak_label: string
+  safer: boolean
   hits: number
   games: number
   hit_rate: number | null
@@ -126,6 +127,7 @@ export type Config = {
   defaults: Params
   injury_statuses: string[]
   streak_cap: number
+  safer_streak: number
   simulations: Record<string, string>
 }
 

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { api, type BoxRow, type LegDetail, type Params } from './api'
 import { etDateTime, price, qty, shortDate, signed } from './format'
 import { team } from './teams'
-import { Button, Card, EdgeBadge, HitSquares, Injury, Pills, Tabs, TeamBadge } from './ui'
+import { Button, Card, EdgeBadge, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
 
 const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 
@@ -102,7 +102,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <Stat k="p (adj)" v={l.p_adj == null ? '—' : `${(l.p_adj * 100).toFixed(1)}%`} />
               <Stat k="p (raw)" v={l.p_raw == null ? '—' : `${(l.p_raw * 100).toFixed(0)}%`} />
               <Stat k="Edge (raw)" v={l.edge_raw == null ? '—' : `${signed(l.edge_raw * 100)} pp`} />
-              <Stat k="Streak" v={`H${l.streak_label}`} />
+              <Stat k="Streak" v={<Streak l={l} />} />
               <Stat k="Hits / games" v={`${l.hits}/${l.games}`} />
               <Stat k="Comfort" v={l.comfort == null ? '—' : l.comfort.toFixed(0)} />
               <Stat k="Min margin" v={l.min_margin == null ? '—' : String(l.min_margin)} />
@@ -141,7 +141,7 @@ const Box = ({ label, value, hi }: { label: string; value: string; hi?: boolean 
     <span className="font-bold">{value}</span>
   </div>
 )
-const Stat = ({ k, v }: { k: string; v: string }) => (
+const Stat = ({ k, v }: { k: string; v: ReactNode }) => (
   <div className="flex justify-between border-b border-line-soft py-1"><dt className="text-mute">{k}</dt><dd className="font-semibold">{v}</dd></div>
 )
 

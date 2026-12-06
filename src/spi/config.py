@@ -9,6 +9,7 @@ GAME_LOG_LIMIT = 30  # Statz max
 PRIOR_MEAN = 0.80  # m: skeptical prior hit rate for p_adj
 PRIOR_WEIGHT = 10  # k: prior strength, in games
 NEAR_MISS = {"PTS": 2, "REB": 1, "AST": 1, "3PM": 1}  # a streak game with x - T <= this is a near miss
+SAFER_STREAK = 20  # legs whose streak at this exact line is >= this are highlighted "safer" (visual only, never ranks)
 STREAK_CAP = 30  # Statz returns at most 30 games, so a full 30/30 streak displays as "30+"
 
 # Polymarket US taker fee coefficient (theta) by tier, docs.polymarket.us/fees
