@@ -181,3 +181,50 @@ def test_settlement_px_parse():
     fx = Path(__file__).parent / "fixtures/polymarket/bbo_settled_astatc-nba-phi-atl-2026-12-04-ast-tyrmax-gte4.json"
     assert parse_settlement_px(json.loads(fx.read_text())) == 1.0  # Maxey AST 4+ hit, 2026-12-04
     assert parse_settlement_px({"marketData": {}}) is None
+
+
+# --- manual legs ---
+
+import json as _json
+from pathlib import Path as _Path
+
+from spi.models import Injury, StatzPlayer
+from spi.sources.statz import parse_game_log, parse_games
+
+_FX = _Path(__file__).parent / "fixtures/statz"
+HALE = StatzPlayer(name="Marcus Hale", slug="marcus-hale", team="PHI")
+GAMES = parse_games(_json.loads((_FX / "games_2026-12-04.json").read_text())["structuredContent"])
+HALE_LOG = parse_game_log(_json.loads((_FX / "game_log_marcus_hale.json").read_text())["structuredContent"])
+BEFORE = datetime(2026, 12, 4, 20, tzinfo=timezone.utc)  # PHI @ ATL tips 2026-12-05 00:00 UTC
+
+
+def test_manual_leg_before_tip_gets_p_from_the_game_log():
+    # PTS 6+: 16/16, streak 16 -> p_raw 1, p_adj (16 + 0.8 x 10) / 26 = 0.923077; no price, so no edge
+    g = cb.find_game(GAMES, "PHI")
+    leg = cb.manual_leg(HALE, g, HALE_LOG, [], "PTS", 6, BEFORE)
+    assert (leg["team"], leg["opponent"], leg["game_date"], leg["tip_off"]) == ("PHI", "ATL", "2026-12-04", "2026-12-05T00:00:00+00:00")
+    assert leg["p_raw"] == 1.0 and leg["p_adj"] == pytest.approx(24 / 26) and leg["streak"] == 16
+    assert leg["ask"] is None and leg["edge_adj"] is None and leg["injury"] == "Healthy" and leg["flag_text"] == "manual"
+    # PTS 15+: newest game 12 -> streak 0, p_raw blank; 11/16 hits -> prior capped at 0.6875 -> p_adj 0.6875
+    leg15 = cb.manual_leg(HALE, g, HALE_LOG, [], "PTS", 15, BEFORE)
+    assert leg15["p_raw"] is None and leg15["p_adj"] == pytest.approx(0.6875) and leg15["hits"] == 11
+
+
+def test_manual_leg_after_tip_has_no_p_and_shows_injury():
+    g = cb.find_game(GAMES, "PHI")
+    inj = [Injury(name="Marcus Hale", slug="marcus-hale", team="PHI", status="Questionable", return_date=None, note="knee")]
+    leg = cb.manual_leg(HALE, g, HALE_LOG, inj, "PTS", 6, datetime(2026, 12, 5, 0, 1, tzinfo=timezone.utc))
+    assert leg["p_adj"] is None and leg["p_raw"] is None and "game started" in leg["flag_text"]
+    assert leg["injury"] == "Questionable"
+    assert cb.manual_leg(HALE, g, HALE_LOG, None, "PTS", 6, BEFORE)["injury"] == "unknown"  # report failed
+
+
+def test_pick_player_needs_one_match():
+    two = [HALE, StatzPlayer(name="Marcus Hale Jr.", slug="marcus-hale-jr", team="BOS")]
+    assert cb.pick_player([HALE], "Marcus Hale", None) == HALE
+    assert cb.pick_player(two, "Marcus Hale", "marcus-hale-jr").team == "BOS"
+    with pytest.raises(cb.ManualLegError, match="matches 2 players"):
+        cb.pick_player(two, "Marcus Hale", None)
+    with pytest.raises(cb.ManualLegError, match="no player"):
+        cb.pick_player([], "Nobody", None)
+    assert cb.find_game(GAMES, "BOS") is None

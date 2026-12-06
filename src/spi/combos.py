@@ -15,13 +15,16 @@ import os
 import uuid
 from collections import Counter
 from collections.abc import Iterable, Mapping
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 
 import pandas as pd
 
-from spi import picks
+from spi import config, picks
+from spi.analytics import p_adjusted, stat_values, streak, streak_label
+from spi.models import Game, GameLog, Injury, StatzPlayer
 from spi.picks import HIT, MISS, PENDING, VOID
+from spi.sources.polymarket import ET
 
 _DATA = Path(__file__).resolve().parents[2] / "data"
 # SPI_COMBOS_DIR lets a test session use scratch files instead of the real ones.
@@ -129,6 +132,101 @@ def leg_calibration(legs: pd.DataFrame, single: pd.DataFrame, col: str, source: 
     """picks.calibration over combo legs + single picks; `source` = all / combo / single."""
     df = all_legs(legs, single)
     return picks.calibration(df if source == "all" else df[df.source == source], col)
+
+
+# --- manual legs (placed, not on the board) ---
+
+
+class ManualLegError(ValueError):
+    """The manual leg can't be resolved (unknown or ambiguous player, no game that day). Message is for the user."""
+
+
+def game_started(game: Game, now: datetime) -> bool:
+    return game.status != "scheduled" or (game.start_time is not None and game.start_time <= now)
+
+
+def manual_leg(player: StatzPlayer, game: Game, log: GameLog | None, injuries: list[Injury] | None,
+               stat: str, line: int, now: datetime, *, k: float = config.PRIOR_WEIGHT,
+               m: float = config.PRIOR_MEAN) -> dict:
+    """A leg the user placed that isn't on the board. Pure. p_raw/p_adj come from his game log only if the
+    game hasn't started (no price, so no edge); after tip-off p is left blank."""
+    team = player.team
+    opponent = game.home.abbr if game.away.abbr == team else game.away.abbr
+    tip = game.start_time or datetime.combine(game.date, time(0), tzinfo=ET)
+    inj = next((i for i in injuries or [] if i.slug == player.slug), None)
+    leg = {"game_id": f"statz-{game.game_id}", "game_date": game.date.isoformat(), "tip_off": tip.isoformat(),
+           "player": player.name, "statz_slug": player.slug, "team": team, "statz_team": team, "opponent": opponent,
+           "stat": stat, "line": line, "ask": None, "fee": None, "cost": None, "p_raw": None, "p_adj": None,
+           "edge_raw": None, "edge_adj": None, "comfort": None, "streak": None, "hits": None, "games": None,
+           "injury": inj.status if inj else ("Healthy" if injuries is not None else "unknown"),
+           "dnp_rule": "", "market_slug": "", "market_url": "", "flag_text": "manual"}
+    if game_started(game, now) or log is None:
+        leg["flag_text"] = "manual, game started: no p" if game_started(game, now) else "manual, game log failed: no p"
+        return leg
+    xs = stat_values(log, stat)
+    s, n, h = streak(xs, line), len(xs), sum(x >= line for x in xs)
+    return {**leg, "p_raw": 1.0 if s > 0 else None, "p_adj": p_adjusted(h, n, k, m), "streak": s,
+            "streak_label": streak_label(s, n, config.STREAK_CAP), "hits": h, "games": n}
+
+
+def find_game(games: list[Game], team: str) -> Game | None:
+    return next((g for g in games if team in (g.away.abbr, g.home.abbr)), None)
+
+
+def pick_player(found: list[StatzPlayer], name: str, slug: str | None) -> StatzPlayer:
+    if slug:
+        hit = [p for p in found if p.slug == slug]
+        if hit:
+            return hit[0]
+        raise ManualLegError(f"no Statz player {slug!r} for {name!r}")
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise ManualLegError(f"Statz has no player named {name!r}")
+    raise ManualLegError(f"{name!r} matches {len(found)} players: "
+                         + ", ".join(f"{p.name} ({p.team}, {p.slug})" for p in found) + "; pick one")
+
+
+def resolve_manual_leg(name: str, stat: str, line: int, day: date, slug: str | None = None,
+                       now: datetime | None = None) -> dict:
+    """Look the player and his game up in Statz and build the manual leg. Raises ManualLegError for the user."""
+    import asyncio
+    from spi.sources.statz import Statz
+
+    if stat not in config.STATS:
+        raise ManualLegError(f"stat must be one of {', '.join(config.STATS)}")
+    if line < 1:
+        raise ManualLegError("line is the number needed (N or more), at least 1")
+    now = now or datetime.now(timezone.utc)
+
+    async def go():
+        async with Statz() as s:
+            found = (await s.search([name]))[name]
+            if isinstance(found, str):
+                raise ManualLegError(f"Statz search failed: {found}")
+            player = pick_player(found, name, slug)
+            games = await s.games(day)
+            game = find_game(games, player.team)
+            if game is None:
+                raise ManualLegError(f"{player.name} ({player.team}) has no game on {day.isoformat()}")
+            logs = await s.game_logs([player.slug])
+            inj = await s.injuries([player.team])
+            log, injuries = logs[player.slug], inj[player.team]
+            return manual_leg(player, game, None if isinstance(log, str) else log,
+                              None if isinstance(injuries, str) else injuries, stat, line, now)
+
+    try:
+        return asyncio.run(go())
+    except ManualLegError:
+        raise
+    except BaseException as e:
+        if isinstance(e, (KeyboardInterrupt, SystemExit)):
+            raise
+        while isinstance(e, BaseExceptionGroup) and len(e.exceptions) == 1:
+            e = e.exceptions[0]
+        if isinstance(e, ManualLegError):
+            raise e
+        raise ManualLegError(f"Statz failed: {type(e).__name__}: {e}") from e
 
 
 # --- the CSV log ---
