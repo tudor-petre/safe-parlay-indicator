@@ -21,7 +21,7 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, p, date, stats }:
     if (picked.length < 2) { setCheck(null); return }
     const t = setTimeout(() => {
       api.check(picked.map((x) => x.leg), m).then((c) => { setCheck(c); setCheckErr(null) }).catch((e) => setCheckErr(String(e)))
-    }, 150)
+    }, 300)  // debounce: typing the multiplier fires one check once input is idle for 300 ms
     return () => clearTimeout(t)
   }, [picked, m])
 
