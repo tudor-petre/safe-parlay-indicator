@@ -111,49 +111,16 @@ def test_filter_uses_ask_alone():
     assert bd.filter_and_rank(df, min_streak=1, max_price=0.89, stats=["PTS"], rank_by="edge_adj").empty
 
 
-# --- stake fills (Hale scored >= 6 and >= 1 in all 16 games: p_adj = (16 + 8) / 26 for both) ---
+# --- price: best ask + fee, no stake (Hale scored >= 6 in all 16 games: p_adj = (16 + 8) / 26) ---
 
 P_ADJ = (16 + 8) / 26
-FILL = dict(stake=20, theta=0.11, rank_by="edge_adj")
 
 
-def test_fill_prices_the_leg_past_a_dust_ask():
-    df = hale_board({6: 0.82}).score()
-    out = bd.with_fills(df, {"m6": {"asks": [(0.82, 0.01), (0.84, 21), (0.85, 242)], "bids": []}}, **FILL)
-    r = out.iloc[0]
-    contracts = 0.01 + 21 + 2.3518 / 0.85
-    assert r.ask == 0.82 and r.fill_price == pytest.approx(20 / contracts)  # 0.8412
-    assert r.cost == pytest.approx(r.fill_price + r.fee) and r.edge_adj == pytest.approx(P_ADJ - r.cost)
-    assert not r.thin and r.fillable == pytest.approx(20) and "thin" not in r.flag_text
-
-
-def test_thin_book_is_flagged_and_priced_at_what_it_fills():
-    df = hale_board({6: 0.90}).score()
-    r = bd.with_fills(df, {"m6": {"asks": [(0.90, 5), (0.95, 5)], "bids": []}}, **FILL).iloc[0]
-    assert r.thin and r.fillable == pytest.approx(9.25) and r.fill_price == pytest.approx(0.925)
-    assert r.flag_text.endswith("thin: $9.25 of $20")
-
-
-def test_failed_book_keeps_best_ask_pricing_and_says_so():
-    df = hale_board({6: 0.90}).score()
-    r = bd.with_fills(df, {"m6": "ConnectError: refused"}, **FILL).iloc[0]
-    assert r.book_error == "ConnectError: refused" and r.fill_price is None and "price unverified" in r.flag_text
-    assert r.cost == pytest.approx(0.90 + 0.11 * 0.9 * 0.1)  # unchanged: the quoted ask + its fee
-
-
-def test_book_with_no_asks_is_unpriced_and_ranked_last():
-    df = hale_board({6: 0.90, 1: 0.95}).score()
-    out = bd.with_fills(df, {"m6": {"asks": [], "bids": []}, "m1": {"asks": [(0.95, 1000)], "bids": []}}, **FILL)
-    assert list(out.line) == [1, 6]
-    assert pd.isna(out.iloc[1].edge_adj) and out.iloc[1].thin and "thin: no asks" in out.iloc[1].flag_text
-
-
-def test_fills_re_rank_the_board():
-    # by best ask the 6+ leg (0.82) beats the 1+ leg (0.90); its book above the dust is at 0.97
-    df = hale_board({6: 0.82, 1: 0.90}).score()
-    assert list(df.sort_values("edge_adj", ascending=False).line) == [6, 1]
-    books = {"m6": {"asks": [(0.82, 0.01), (0.97, 1000)], "bids": []}, "m1": {"asks": [(0.90, 1000)], "bids": []}}
-    assert list(bd.with_fills(df, books, **FILL).line) == [1, 6]
+def test_edge_is_p_minus_best_ask_plus_fee():
+    r = hale_board({6: 0.82}).score().iloc[0]
+    fee = 0.11 * 0.82 * 0.18  # theta * ask * (1 - ask) = 0.016236
+    assert r.ask == 0.82 and r.fee == pytest.approx(fee) and r.cost == pytest.approx(0.82 + fee)
+    assert r.edge_adj == pytest.approx(P_ADJ - 0.82 - fee)  # 0.923077 - 0.836236 = 0.086841
 
 
 def test_ensure_books_fetches_each_market_once_per_refresh(monkeypatch):
@@ -173,15 +140,7 @@ def test_ensure_books_fetches_each_market_once_per_refresh(monkeypatch):
     assert b.books["bad"] == "ConnectionError: refused" and b.books["m6"]["asks"] == [(0.9, 100)]
 
 
-def test_unverified_leg_ranks_below_priced_legs_even_with_a_better_edge_at_ask():
-    df = hale_board({6: 0.80, 1: 0.95}).score()
-    at_ask = df.set_index("line").edge_adj
-    assert at_ask[6] > at_ask[1]  # at the quoted ask, 6+ would rank first
-    out = bd.with_fills(df, {"m6": "ConnectError: refused", "m1": {"asks": [(0.95, 1000)], "bids": []}}, **FILL)
-    assert list(out.line) == [1, 6] and "price unverified" in out.iloc[1].flag_text
-
-
-# --- pricing must always finish: a /book endpoint that hangs or keeps answering 429 ---
+# --- the detail panel's book read always finishes: a /book endpoint that hangs or keeps answering 429 ---
 
 import threading as _threading
 import time as _time
@@ -217,22 +176,12 @@ def _gateway(monkeypatch, mode):
 
 
 @pytest.mark.parametrize("mode, error", [("hang", "Timeout"), ("429", "429")])
-def test_pricing_finishes_when_books_hang_or_stay_rate_limited(monkeypatch, mode, error):
+def test_book_read_finishes_when_books_hang_or_stay_rate_limited(monkeypatch, mode, error):
     srv = _gateway(monkeypatch, mode)
     b = hale_board({6: 0.90, 1: 0.95})
     t = _time.monotonic()
-    b.price(["m6", "m1"], wait=10)
+    b.ensure_books(["m6", "m1"])
     elapsed = _time.monotonic() - t
     srv.shutdown()
     assert set(b.books) == {"m6", "m1"} and elapsed < 3  # 2 books x 2 tries, each capped: finished, not stuck
     assert all(isinstance(v, str) and error in v for v in b.books.values())
-    out = bd.with_fills(b.score(), b.books, **FILL)
-    assert all("price unverified" in f for f in out.flag_text) and out.book_error.notna().all()
-
-
-def test_pricing_deadline_marks_the_rest_unverified(monkeypatch):
-    monkeypatch.setattr(config, "PRICING_DEADLINE", 0)
-    monkeypatch.setattr(bd, "fetch_book", lambda slug: pytest.fail("deadline passed: no more book calls"))
-    b = hale_board({6: 0.90})
-    b.price(["m6"], wait=5)
-    assert b.books == {"m6": "pricing took over 0s"}

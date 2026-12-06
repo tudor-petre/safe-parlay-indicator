@@ -113,24 +113,15 @@ def test_leg_detail_with_depth(client):
     assert "last fair market price" in d["rules_text"]
 
 
-def test_thin_leg_is_priced_at_its_fill_and_flagged(client):
-    s = new(client)
-    jj = client.get(f"/api/boards/{s['id']}/legs/{JJ_PTS}").json()["leg"]
-    # quoted ask 0.88, but the book is 7 @ 0.98 + 8 @ 0.99 = $14.78 for a $20 stake
-    assert jj["ask"] == 0.88 and jj["thin"] and jj["fillable"] == pytest.approx(14.78)
-    assert jj["fill_price"] == pytest.approx(14.78 / 15) and "thin: $14.78 of $20" in jj["flag_text"]
-    big = client.get(f"/api/boards/{s['id']}/legs/{JJ_PTS}?stake=10").json()["leg"]
-    assert not big["thin"] and big["fill_price"] == pytest.approx(10 / (7 + 3.14 / 0.99))  # $6.86 @ .98, rest @ .99
-
-
-def test_books_fetched_only_for_legs_passing_filters(client, monkeypatch):
+def test_board_reads_no_books_and_detail_reads_one(client, monkeypatch):
     seen = []
     monkeypatch.setattr(bd, "fetch_book", lambda slug: seen.append(slug) or fake_book(slug))
     s = new(client)
-    client.get(f"/api/boards/{s['id']}/legs")  # default streak >= 15: emb15 (streak 0) doesn't pass
-    assert sorted(seen) == sorted(["emb6", JJ_PTS])
-    client.get(f"/api/boards/{s['id']}/legs?stat=PTS")  # same refresh: no refetch
-    assert len(seen) == 2
+    out = client.get(f"/api/boards/{s['id']}/legs").json()
+    assert seen == [] and out["legs"][0]["cost"] == pytest.approx(0.90 + 0.11 * 0.9 * 0.1)  # best ask + fee
+    client.get(f"/api/boards/{s['id']}/legs/emb6")
+    client.get(f"/api/boards/{s['id']}/legs/emb6")  # same refresh: no refetch
+    assert seen == ["emb6"]
 
 
 def test_leg_detail_depth_failure_is_an_error_not_data(client, monkeypatch):
@@ -156,33 +147,17 @@ def test_failed_source_gives_no_rows(client, monkeypatch):
         day=day, fetched_at=datetime(2026, 12, 4, tzinfo=timezone.utc), sources={"Polymarket": "ConnectError: refused", "Statz": None}))
     s = new(client)
     assert s["sources"]["Polymarket"] == "ConnectError: refused" and s["games"] == [] and not s["games_known"]
-    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None,
-                                                                    "pricing": {"done": 0, "total": 0}}
+    assert client.get(f"/api/boards/{s['id']}/legs").json() == {"total_matched": 0, "passing": 0, "legs": [], "featured": None}
 
 
-def test_featured_skips_unverified_and_non_positive_legs(client, monkeypatch):
-    books = {"emb6": "ConnectError: refused", "emb15": {"asks": [(0.75, 1000.0)], "bids": []}}  # p_adj 11/16 = 0.6875 < 0.75 fill
-    monkeypatch.setattr(bd, "fetch_book", lambda slug: books.get(slug) or fake_book(slug))
+def test_featured_skips_non_positive_and_out_legs(client):
     s = new(client)
+    out = client.get(f"/api/boards/{s['id']}/legs?min_streak=0&max_price=0.5").json()
+    assert out["legs"] == [] and out["featured"] is None  # every ask > 0.5
     out = client.get(f"/api/boards/{s['id']}/legs?min_streak=0").json()
-    # emb6: price unverified, emb15: edge <= 0 at its fill, Pike: Out -> nothing to feature
-    legs = {l["market_slug"]: l for l in out["legs"]}
-    assert legs["emb15"]["edge_adj"] <= 0 and "price unverified" in legs["emb6"]["flag_text"]
-    assert [l["market_slug"] for l in out["legs"]][-2:] == ["emb6", JJ_PTS]  # unverified below priced, Out last
-    assert out["featured"] is None
+    # emb15: p_adj 11/16 = 0.6875 (prior capped at the hit rate) - (0.60 + 0.0264) = +0.061
+    # emb6: 24/26 - (0.90 + 0.0099) = +0.013; Pike: Out -> never featured
+    assert out["featured"]["market_slug"] == "emb15"
+    assert out["legs"][-1]["market_slug"] == JJ_PTS  # Out last
 
 
-def test_board_finishes_when_the_book_endpoint_keeps_answering_429(client, monkeypatch):
-    import time
-    from spi.sources.polymarket import fetch_book
-    from tests.test_board import _gateway
-    monkeypatch.setattr(bd, "fetch_book", fetch_book)  # the real one, against the local gateway
-    srv = _gateway(monkeypatch, "429")
-    s, deadline = new(client), time.monotonic() + 10
-    while True:  # what the UI does: poll until every leg is priced
-        out = client.get(f"/api/boards/{s['id']}/legs").json()
-        if out["pricing"]["done"] == out["pricing"]["total"] or time.monotonic() > deadline:
-            break
-    srv.shutdown()
-    assert out["pricing"] == {"done": 2, "total": 2}  # default filters: Hale 6+ and Pike 10+
-    assert all("price unverified" in l["flag_text"] for l in out["legs"]) and out["featured"] is None

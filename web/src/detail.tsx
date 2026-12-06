@@ -70,23 +70,15 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <span className="font-bold">Price (YES)</span>
               <span className="text-xs text-mute">spread {price(l.spread)}</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <Box label="Best ask" value={price(l.ask)} />
+            <div className="grid grid-cols-3 gap-2">
+              <Box label="Best ask" value={price(l.ask)} hi />
               <Box label="Bid" value={price(l.bid)} />
-              <Box label={`Fill $${p.stake}`} value={l.book_error ? '?' : price(l.fill_price, 3)} hi />
               <Box label="Fee" value={price(l.fee, 3)} />
             </div>
             <div className="mt-2 flex items-center justify-between rounded-panel bg-raised px-3 py-2">
-              <span className="text-sm text-mute">Cost per contract (fill + fee)</span>
+              <span className="text-sm text-mute">Cost per contract (best ask + fee)</span>
               <span className="font-bold">{price(l.cost, 3)}</span>
             </div>
-            {l.fill_contracts != null && !l.thin && (
-              <p className="mt-2 text-xs text-mute">${p.stake} buys {l.fill_contracts.toFixed(2)} contracts at an average {price(l.fill_price, 4)}.</p>
-            )}
-            {l.thin && (
-              <p className="mt-2 text-xs text-warn">Thin: the whole ask book fills only ${(l.fillable ?? 0).toFixed(2)} of your ${p.stake}{l.fill_contracts ? ` (${l.fill_contracts.toFixed(2)} contracts at ${price(l.fill_price, 4)})` : ''}. Edge is at that price.</p>
-            )}
-            {l.book_error && <p className="mt-2 text-xs text-bad">Order book unavailable ({l.book_error}): fee and edge use the quoted best ask.</p>}
           </Card>
           <Depth d={d} ask={l.ask} />
           <Card className="p-5">
