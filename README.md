@@ -1,4 +1,4 @@
-# Safe Parlay Indicator
+# NBA Safe Parlay Indicator
 
 A personal research tool for NBA player props on **Polymarket US**.
 
