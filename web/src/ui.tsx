@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Leg } from './api'
 import { team } from './teams'
 
 export function Card({ title, children, className = '', right }: { title?: ReactNode; children: ReactNode; className?: string; right?: ReactNode }) {
@@ -159,4 +160,11 @@ export function PricingProgress({ pricing, label }: { pricing?: { done: number; 
       {label ?? (pricing?.total ? `Pricing ${pricing.done} / ${pricing.total} legs` : 'Pricing legs…')}
     </span>
   )
+}
+
+/** Streak cell; safer legs (streak >= config.SAFER_STREAK, flag computed in spi) get a cyan chip. Display only. */
+export function Streak({ l }: { l: Leg }) {
+  return l.safer
+    ? <span title="Safer: long hit streak at this exact line (config.SAFER_STREAK). Display only, the ranking is unchanged." className="rounded-chip bg-safer-bg px-1.5 py-0.5 font-bold text-safer">H{l.streak_label}</span>
+    : <b className="text-ink">H{l.streak_label}</b>
 }

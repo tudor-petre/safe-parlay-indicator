@@ -60,6 +60,10 @@
   --color-chart-under-bg: #161a40;
   --color-mark: #ffb300;            /* the line, on charts */
 
+  /* safer legs (streak >= config.SAFER_STREAK): a cyan edge, distinct from best (green) and accent (indigo) */
+  --color-safer: #22d3ee;
+  --color-safer-bg: #0a2a30;
+
   /* radii */
   --radius-card: 4px;               /* cards, table containers */
   --radius-panel: 4px;              /* panels and boxes inside cards */
@@ -135,6 +139,9 @@ input[type="range"] { accent-color: var(--color-accent); }
   /* Rows (game list, table rows, the featured card): brightness feedback, no scale. */
   .press-row { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter var(--settle), background-color 150ms; }
   .press-row:active { filter: brightness(1.12); transition: filter var(--press-in); }
+
+  /* Safer leg: a square cyan bar on the row's left edge (no layout shift: inset shadow, not a border). */
+  .row-safer { box-shadow: inset 3px 0 0 var(--color-safer); }
 
   /* Switch knob slides on translate (compositor), not `left`. */
   .knob { transition: translate var(--settle); }

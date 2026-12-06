@@ -17,7 +17,7 @@ NEAR = {"PTS": 2, "REB": 1, "AST": 1, "3PM": 1}
 
 
 def metrics(xs, t, ask=0.90, stat="PTS"):
-    return a.prop_metrics(xs, t, ask, stat, k=K, m=M, theta=THETA, near_miss=NEAR, cap=30)
+    return a.prop_metrics(xs, t, ask, stat, k=K, m=M, theta=THETA, near_miss=NEAR, cap=30, safer=20)
 
 
 def test_p_adj_15_of_15():
@@ -171,3 +171,10 @@ def test_fill_empty_or_zero_book():
     assert a.fill_for_stake([], 20, THETA)["avg_price"] is None
     assert a.fill_for_stake([(0.8, 0)], 20, THETA) == {"avg_price": None, "contracts": 0.0, "spent": 0.0,
                                                         "fee_per_contract": None, "filled": False}
+
+
+def test_safer_is_streak_at_or_above_threshold():
+    assert metrics([10] * 20, 10)["safer"] is True  # exactly 20 -> safer
+    assert metrics([10] * 19, 10)["safer"] is False
+    assert metrics([9] + [10] * 25, 10)["safer"] is False  # 25 hits but the active streak is 0
+

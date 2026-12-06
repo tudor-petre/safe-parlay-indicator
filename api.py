@@ -136,7 +136,7 @@ def scored(b: Board, p: Params, wait: float = 0.0) -> tuple[pd.DataFrame, pd.Dat
 
 
 LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "line", "ask", "bid", "spread", "fee",
-              "cost", "edge_adj", "edge_raw", "p_adj", "p_raw", "streak", "streak_label", "hits", "games",
+              "cost", "edge_adj", "edge_raw", "p_adj", "p_raw", "streak", "streak_label", "safer", "hits", "games",
               "hit_rate", "comfort", "min_margin", "avg_margin", "near_misses", "std", "dnps_last15", "injury",
               "injury_note", "projection", "proj_margin", "flag_text", "flag_minutes", "flag_b2b", "flag_blowout",
               "flag_projection", "flag_injury", "team_mismatch", "match_method", "dnp_rule", "market_url",
@@ -173,7 +173,7 @@ def _row(b: Board, p: Params, slug: str) -> pd.Series:
 def get_config():
     return {"stats": list(config.STATS), "fee_tiers": config.FEE_TIERS, "defaults": Params().model_dump(),
             "injury_statuses": ["Probable", "Questionable", "Day-To-Day", "Doubtful", "Out"],
-            "streak_cap": config.STREAK_CAP, "simulations": {s: SIMULATIONS[s] for s in sorted(SIMULATE)}}
+            "streak_cap": config.STREAK_CAP, "safer_streak": config.SAFER_STREAK, "simulations": {s: SIMULATIONS[s] for s in sorted(SIMULATE)}}
 
 
 @app.get("/api/default-date")

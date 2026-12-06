@@ -57,7 +57,7 @@ def comfort_score(avg_margin: float, std: float) -> float:
 
 
 def prop_metrics(xs: list[int], t: int, ask: float, stat: str, *, k: float, m: float, theta: float,
-                 near_miss: dict[str, int], cap: int) -> dict:
+                 near_miss: dict[str, int], cap: int, safer: int) -> dict:
     """All metrics for one prop. xs = the stat in games played, newest first; t = value needed."""
     n = len(xs)
     s = streak(xs, t)
@@ -70,6 +70,7 @@ def prop_metrics(xs: list[int], t: int, ask: float, stat: str, *, k: float, m: f
     return {
         "streak": s,
         "streak_label": streak_label(s, n, cap),
+        "safer": s >= safer,
         "hits": h,
         "games": n,
         "hit_rate": h / n if n else None,

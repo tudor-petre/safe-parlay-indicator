@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { Config, Game, Leg, Params } from './api'
 import { etDateTime, etTime, price, shortDate } from './format'
 import { team } from './teams'
-import { Card, EdgeBadge, HitSquares, Injury, Pills, TeamBadge } from './ui'
+import { Card, EdgeBadge, HitSquares, Injury, Pills, Streak, TeamBadge } from './ui'
 
 // ---------- Featured ----------
 
@@ -43,7 +43,7 @@ export function Featured({ leg, stake, onOpen, blocked, blockedIsError = true }:
             <PriceBox label="+ fee = cost" value={price(leg.cost, 3)} />
           </div>
           <div className="mt-4 flex items-center justify-between text-sm text-mute">
-            <span>Streak <b className="text-ink">H{leg.streak_label}</b></span>
+            <span>Streak <Streak l={leg} /></span>
             <span>{leg.hits}/{leg.games} games</span>
           </div>
           <div className="mt-2 flex justify-center"><HitSquares hits={leg.last10} size={22} /></div>
@@ -305,7 +305,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
           {legs.map((l, i) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
               className={`press-row border-t border-line-soft hover:bg-row-hover ${l.injury === 'Out' ? 'text-mute grayscale' : ''} ${l.best ? 'bg-row-best' : ''}`}>
-              <td className="px-1.5 py-3 text-center font-semibold">{i + 1}</td>
+              <td className={`px-1.5 py-3 text-center font-semibold ${l.safer ? 'row-safer' : ''}`}>{i + 1}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">
                   <TeamBadge abbr={l.team} size={30} />
@@ -319,7 +319,7 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
               <td className="px-1.5 text-right text-mute">{price(l.ask)}</td>
               <td className="px-1.5 text-center" title={costTip(l)}><EdgeBadge edge={l.edge_adj} /></td>
               <td className="px-1.5 text-right" title={costTip(l)}>{l.edge_raw == null ? '—' : `${l.edge_raw >= 0 ? '+' : '−'}${Math.abs(l.edge_raw * 100).toFixed(1)}`}</td>
-              <td className="px-1.5 text-center font-semibold">H{l.streak_label}</td>
+              <td className="px-1.5 text-center font-semibold"><Streak l={l} /></td>
               <td className="px-1.5 text-center"><HitSquares hits={l.last10} size={13} /></td>
               <td className="px-1.5 text-right">{l.hits}/{l.games}</td>
               <td className="px-1.5 text-right">{l.comfort == null ? '—' : l.comfort.toFixed(0)}</td>
