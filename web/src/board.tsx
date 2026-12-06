@@ -271,12 +271,13 @@ function costTip(l: Leg): string {
   return `ask ${price(l.ask)} + fee ${price(l.fee, 3)} = cost ${price(l.cost, 3)}`
 }
 
-export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void }) {
+export function BoardTable({ legs, rankBy, onOpen, ticked, tickKey, onTick }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void; ticked: Set<string>; tickKey: (l: Leg) => string; onTick: (l: Leg) => void }) {
   return (
     <div className="overflow-x-auto px-1.5 pb-3">
       <table className="w-full text-[14px] whitespace-nowrap">
         <thead>
           <tr className="text-left text-[13px] text-mute">
+            <th className="w-8 px-1.5 py-3 font-normal"><span className="sr-only">Pick for combo</span></th>
             <th className="w-10 px-1.5 py-3 text-center font-normal">#</th>
             <th className="px-1.5 font-normal">Player</th>
             <th className="px-1.5 font-normal">Leg</th>
@@ -294,7 +295,11 @@ export function BoardTable({ legs, rankBy, onOpen }: { legs: Leg[]; rankBy: stri
           {legs.map((l, i) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
               className={`press-row border-t border-line-soft hover:bg-row-hover ${l.injury === 'Out' ? 'text-mute grayscale' : ''} ${l.best ? 'bg-row-best' : ''}`}>
-              <td className={`px-1.5 py-3 text-center font-semibold ${l.safer ? 'row-safer' : ''}`}>{i + 1}</td>
+              <td className={`px-1.5 py-3 text-center ${l.safer ? 'row-safer' : ''}`} onClick={(e) => e.stopPropagation()}>
+                <input type="checkbox" checked={ticked.has(tickKey(l))} onChange={() => onTick(l)}
+                  aria-label={`Pick ${l.player} ${l.stat} ${l.line}+ for the combo checker`} className="h-4 w-4 cursor-pointer accent-accent-fill" />
+              </td>
+              <td className="px-1.5 text-center font-semibold">{i + 1}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">
                   <TeamBadge abbr={l.team} size={30} />

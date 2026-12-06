@@ -9,7 +9,6 @@ const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; slug: string; p: Params; onBack: () => void }) {
   const [d, setD] = useState<LegDetail | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const [note, setNote] = useState<string | null>(null)
   const [range, setRange] = useState<'season' | 'last10'>('season')
   const [tab, setTab] = useState<'box' | 'rules'>('box')
 
@@ -22,17 +21,12 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
 
   const l = d.leg
   const games = range === 'last10' ? d.games.slice(0, 10) : d.games
-  const logPick = () => api.logPick(boardId, slug, p).then((r) => setNote(r.message)).catch((e) => setNote(`Couldn't log: ${e}`))
 
   return (
     <div className="space-y-4">
       {/* Header card, like a match header */}
       <Card className="relative px-6 pb-5 pt-6">
         <div className="absolute left-5 top-5"><Button onClick={onBack}>← Board</Button></div>
-        <div className="absolute right-5 top-5 flex flex-col items-end gap-2">
-          <Button kind="primary" onClick={logPick} title="Save this leg as it is now (price incl. fee, p, edges, flags, injury)">☆ LOG PICK</Button>
-          {note && <span className="text-xs text-mute">{note}</span>}
-        </div>
         <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-6">
           <div className="flex items-center justify-end gap-4 text-right">
             <div>

@@ -86,11 +86,36 @@ export type LegDetail = {
 
 export type CalRow = { bucket: string; picks: number; predicted: number | null; actual: number | null }
 export type Pick = Record<string, string | number | null>
+
+// --- combos: only legs the user ticked or typed in ---
+export type ManualRef = { player: string; stat: Stat; line: number; date: string; statz_slug?: string | null }
+export type LegRef = { board_id?: string; slug?: string; manual?: ManualRef }
+/** What the checker and the combo panel show for one leg (a board Leg or a resolved manual leg). */
+export type PanelLeg = {
+  player: string; team: string; opponent: string; stat: string; line: number; tip_off: string; game_date?: string
+  p_adj: number | null; p_raw: number | null; ask: number | null; edge_adj: number | null; injury: string; flag_text: string
+}
+export type Picked = { key: string; ref: LegRef; leg: PanelLeg }
+export type Check = { p_all: number | null; fair_multiplier: number | null; ev_per_dollar: number | null; same_game: string[]; missing_p: number }
+export type ComboLeg = {
+  leg_no: number; source: 'board' | 'manual'; player: string; team: string; opponent: string; stat: string; line: number
+  game_date: string; ask: number | null; cost: number | null; p_raw: number | null; p_adj: number | null; edge_adj: number | null
+  streak: number | null; injury: string; flags: string; status: string; actual: number | null; minutes: number | null
+  note: string; settlement_px: number | null; lfmp: number | null
+}
+export type Combo = {
+  combo_id: string; placed_at: string; cost: number; multiplier: number; status: string; payout: number | null
+  pnl: number | null; note: string; legs: ComboLeg[]; p_all: number | null; fair_multiplier: number | null; same_game: string[]
+}
+export type ComboSummary = { won: number; lost: number; lfmp: number; review: number; pending: number; cost: number; payout: number; pnl: number; roi: number | null }
+export type Source = 'all' | 'combo' | 'single'
 export type Results = {
-  path: string
-  summary: { hits: number; misses: number; voids: number; pending: number; hit_rate: number | null; staked: number; pnl: number; pnl_per_dollar: number | null } | null
-  calibration: { p_adj: CalRow[]; p_raw: CalRow[] } | null
-  picks: Pick[]
+  paths: { combos: string; legs: string; single: string }
+  summary: ComboSummary | null
+  combos: Combo[]
+  calibration: { p_adj: CalRow[]; p_raw: CalRow[] }
+  source: Source
+  single: { summary: { hits: number; misses: number; voids: number; pending: number; hit_rate: number | null; staked: number; pnl: number; pnl_per_dollar: number | null }; picks: Pick[] } | null
 }
 
 export type Params = {
@@ -151,6 +176,7 @@ function query(p: Params): string {
 }
 
 const post = { method: 'POST' }
+const json = (method: string, body: unknown) => ({ method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
 export const api = {
   config: () => call<Config>('/api/config'),
   defaultDate: () => call<{ date: string; error: string | null }>('/api/default-date'),
@@ -158,8 +184,15 @@ export const api = {
     call<BoardSummary>('/api/boards', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ date }) }),
   legs: (id: string, p: Params) => call<LegsResponse>(`/api/boards/${id}/legs?${query(p)}`),
   leg: (id: string, slug: string, p: Params) => call<LegDetail>(`/api/boards/${id}/legs/${slug}?${query(p)}`),
-  logPick: (id: string, slug: string, p: Params) =>
-    call<{ logged: boolean; message: string }>(`/api/boards/${id}/legs/${slug}/pick?${query(p)}`, post),
   settle: () => call<{ settled: number; errors: Record<string, string> }>('/api/settle', post),
-  results: () => call<Results>('/api/results'),
+  results: (source: Source = 'all') => call<Results>(`/api/results?source=${source}`),
+  manualLeg: (m: ManualRef) => call<PanelLeg>('/api/manual-leg', json('POST', m)),
+  check: (legs: PanelLeg[], multiplier: number | null) => call<Check>('/api/check', json('POST', { legs, multiplier })),
+  logCombo: (legs: LegRef[], cost: number, multiplier: number, note: string, p: Params) =>
+    call<{ combo_id: string; message: string }>(`/api/combos?${query(p)}`, json('POST', { legs, cost, multiplier, note })),
+  editCombo: (id: string, patch: { cost?: number; multiplier?: number; note?: string }) => call<{ ok: boolean }>(`/api/combos/${id}`, json('PATCH', patch)),
+  deleteCombo: (id: string) => call<{ ok: boolean }>(`/api/combos/${id}`, { method: 'DELETE' }),
+  removeComboLeg: (id: string, legNo: number) => call<{ ok: boolean }>(`/api/combos/${id}/legs/${legNo}`, { method: 'DELETE' }),
+  addComboLeg: (id: string, ref: LegRef, p: Params) => call<{ ok: boolean }>(`/api/combos/${id}/legs?${query(p)}`, json('POST', ref)),
+  setLfmp: (id: string, legNo: number, lfmp: number | null) => call<{ ok: boolean }>(`/api/combos/${id}/legs/${legNo}/lfmp`, json('PUT', { lfmp })),
 }
