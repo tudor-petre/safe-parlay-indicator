@@ -174,12 +174,12 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
         <span>
           Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)} · stake ${p.stake}{active ? ` · ${active} optional on` : ''}</span>
         </span>
-        <svg width="14" height="14" viewBox="0 0 14 14" className={`transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
+        <svg width="14" height="14" viewBox="0 0 14 14" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
           <path d="m2 5 5 5 5-5" />
         </svg>
       </button>
       {open && (
-        <div className="grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
+        <div className="reveal grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
           <Slider label="Min streak (games)" value={p.min_streak} min={1} max={cfg.streak_cap} step={1} fmt={(v) => String(v)} onChange={(v) => set({ min_streak: v })} />
           <Slider label="Max price (ask)" value={p.max_price} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ max_price: v })} />
           <div className="flex items-center gap-3">
@@ -222,7 +222,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
           <div className="md:col-span-2">
             <button onClick={() => setAdv(!adv)} className="press text-xs font-semibold text-tab hover:text-accent">{adv ? '▾' : '▸'} Advanced</button>
             {adv && (
-              <div className="mt-3 grid gap-x-8 gap-y-4 md:grid-cols-2">
+              <div className="reveal mt-3 grid gap-x-8 gap-y-4 md:grid-cols-2">
                 <Slider label="Prior weight k (games)" value={p.k} min={0} max={50} step={1} fmt={(v) => String(v)} onChange={(v) => set({ k: v })} />
                 <Slider label="Prior mean m (capped at his hit rate)" value={p.m} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ m: v })} />
                 <label className="flex items-center gap-3">
@@ -263,7 +263,7 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   return (
     <button onClick={() => onChange(!on)} className="press flex items-center gap-3 text-left">
       <span className={`relative h-5 w-9 rounded-pill transition-colors ${on ? 'bg-accent-fill' : 'bg-line'}`}>
-        <span className={`absolute top-0.5 h-4 w-4 rounded-pill bg-seg-on transition-all ${on ? 'left-4.5' : 'left-0.5'}`} />
+        <span className={`knob absolute left-0.5 top-0.5 h-4 w-4 rounded-pill bg-seg-on ${on ? 'translate-x-4' : ''}`} />
       </span>
       <span>{label}</span>
     </button>
