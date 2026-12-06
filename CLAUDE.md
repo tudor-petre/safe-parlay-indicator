@@ -10,7 +10,9 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
 
 ## Hard rules
 
-- **No combo/parlay builder.** Output is a ranked list of single legs. The user builds parlays himself.
+- **No combo/parlay builder.** The board is a ranked list of single legs; the user builds combos himself.
+  Allowed: a pre-bet checker that evaluates only the legs he ticked, and a log of combos he already placed.
+  Never suggest, rank or auto-select combos.
 - **Read-only.** Never place, cancel or sign orders, and never call trading or portfolio endpoints.
 - **API key: prefer none.** Use the Polymarket US public REST market-data API
   (`https://gateway.polymarket.us`, no key). Only if a needed endpoint turns out to require auth,
@@ -72,13 +74,14 @@ src/spi/
   analytics.py            # streaks, comfort metrics, probability estimates, edge
   filters.py              # optional filters (minutes, back-to-back, blowout, projection)
   board.py                # build_board(date): fetch + match + analytics -> table (the only I/O glue)
-  picks.py                # pick log (data/picks.csv) + settlement from Statz box scores
+  picks.py                # leg settlement from Statz box scores + old single-pick log (data/picks.csv)
+  combos.py               # combo checker math, combo log (data/combos.csv + combo_legs.csv), combo settlement
   models.py               # pydantic models
   config.py               # tunable constants (prior strength, thresholds, defaults)
 api.py                    # FastAPI: board / legs / leg detail / picks / results JSON + serves web/dist
 web/src/                  # React UI: App.tsx (layout, data flow), board.tsx, detail.tsx, results.tsx, ui.tsx
 tests/                    # pytest, with saved JSON fixtures in tests/fixtures/
-data/picks.csv            # pick log (prompt 7), gitignored
+data/*.csv                # picks.csv (old single picks), combos.csv, combo_legs.csv; gitignored
 ```
 
 ## Conventions

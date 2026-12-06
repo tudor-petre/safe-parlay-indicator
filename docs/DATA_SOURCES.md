@@ -108,6 +108,12 @@ Example market (`event.markets[i]`), Dorian Pike 10+ points (player renamed, as 
   (never fall back to the mid). Seen: 0/184 missing asks, 3/184 missing bids.
 - Careful: `marketSides[].price` and `outcomePrices` are **not** ask prices (the YES side `price`
   is the bid, its `quote` is the ask). Use `bestAskQuote` / `bestAsk` only.
+- **No size at the best ask in the listing** (checked again 2026-12-06): the event payload has only
+  `bestAskQuote` / `bestBidQuote` values, and `/bbo` `askShares` is the whole side. So a dust best ask
+  can't be flagged without a `/book` call per market; the app doesn't make those (no stake, no fills).
+- **Settled market price:** `/v1/markets/{slug}/bbo` → `marketData.settlementPx.value` after settlement
+  (seen `"1.0000"` on a hit, 2026-12-04 Maxey AST 4+). Not yet seen on a void (LFMP) market, so it is
+  only shown as a suggestion for a void leg's LFMP, never applied automatically.
 - **Fees:** taker fee = `Θ × contracts × p × (1 − p)`. `feeCoefficient` on the market is 0.11
   (app tier 1, < $10k 30-day volume; API traders 0.0695). At p = 0.90 that is ~1.0¢ per contract,
   i.e. buying at 0.90 really costs ~0.91. Fees and rebates are rounded per order to the nearest
@@ -142,6 +148,10 @@ Stat wording per type: "points", "total rebounds", "assists", "three-point field
 - **Stat corrections:** FAQ: "NBA player prop Contracts settle on the first official game book the
   NBA releases after the game concludes. Stat corrections the NBA makes after that game book is
   released do not affect settlement." (games on or after 2026-11-16.)
+- **Combos** (docs.polymarket.us/faqs/combos-faqs, read 2026-12-06): payout = the full potential payout
+  × the value of every leg: a leg that resolves your way = $1.00, against you = $0.00, a leg that cannot
+  resolve (e.g. a player who doesn't play) = its last fair market price. A void leg is not removed and
+  the combo is not refunded: one miss → $0; all others hit → payout × LFMP.
 - `dnp_rule` to store per prop: parse the sentence "…must participate … otherwise, the market will
   settle to the last fair market price" → `"LFMP"`; anything else → keep the raw sentence and flag.
 

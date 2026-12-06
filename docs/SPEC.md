@@ -64,28 +64,17 @@ Game logs are current-season only, so `n` = games played this season (max 30).
   No games played (`n = 0`) → no `p_adj` and no `edge_adj`.
   Keep `k` and `m` in `config.py` and expose them in an "Advanced" expander in the UI.
 
-**Stake fill:** a stake in dollars per leg (`config.STAKE`, default $20, editable in the UI). For each
-leg that passes the filters, walk its YES ask book from the cheapest level, buying
-`min(qty, (stake − spent) / price)` contracts at each price until the stake is spent:
-`fill_price = spent / contracts`. A dust best ask (e.g. 0.01 contract at 0.82) barely moves the fill.
-If the whole book is worth less than the stake, the leg is **thin**: priced at what it can fill, and
-flagged "thin: $X of $stake". A book with no asks leaves the leg unpriced (no edge, ranked last); a book
-that couldn't be fetched keeps best-ask numbers for reference, is flagged "price unverified" and ranks below
-every priced leg. Featured shows the top leg that is not Out, has a verified price and a positive edge;
-if none, "No positive-edge leg on this slate".
-
-Order books are read in the background, one refresh at a time, best legs first (by edge at the quoted
-ask), and the board shows each leg as soon as its book is read ("Pricing 6 / 10 legs"). Every /book
-request has a 5 s timeout and at most 3 retries; a 429 pauses all requests for its Retry-After (capped
-at 10 s). A pricing run is capped at 60 s, and a refresh nobody is watching any more (a newer refresh,
-a closed tab) stops pricing after 4 s. Any book not read in time is "price unverified"; one bad leg
-never holds up the board. Featured is picked once every leg is priced.
+**Price:** the best ask for YES from the event listing (`bestAskQuote`), no order-book walk and no
+stake. The listing gives no size at the best ask, so a dust ask (e.g. 0.01 contract at 0.82) can't be
+flagged and shows as the ask. Featured shows the top leg that is not Out and has a positive edge; if none,
+"No positive-edge leg on this slate". The order book is read only for the leg opened in the detail panel
+(order depth).
 **Fee:** Polymarket US taker fee `theta * p * (1 - p)` per contract, charged per fill at each level's
-price, on top of the stake; shown per contract (total fee / contracts) (docs.polymarket.us/fees).
+per contract (docs.polymarket.us/fees).
 `theta` comes from the user's fee tier in `config.py` (default: entry tier 1, `theta = 0.11`; tiers 2–4 =
 0.10 / 0.09 / 0.0695, API traders 0.0695). Exchange rounding is per order to the nearest cent, so the
 fee is shown unrounded. Contract amounts aren't rounded to the 0.01 step.
-**Cost:** `cost = fill_price + fee` (per contract).
+**Cost:** `cost = ask + fee` (per contract).
 
 **Edge:** `edge = p - cost` for each estimate (`edge_raw`, `edge_adj`). Show in percentage points.
 Default sort: `edge_adj` descending, after fills. The raw best ask stays its own column, and the
@@ -138,11 +127,11 @@ as `name?` and never hides a leg.
 - Right column: underline tabs **Board / Results / Skipped**. Board has a pill toggle
   All / PTS / REB / AST / 3PM, a collapsible **Filters** panel (always-on and optional filters,
   "Advanced": k, m, near-miss tolerances, fee tier) and a ranked table: rank, player + team badge
-  (team vs opp, tip-off), leg, best ask, fill for the stake (* = thin), fee, edge (adj) as a coloured
+  (team vs opp, tip-off), a tick box (for the combo checker / log), leg, best ask, edge (adj) as a coloured
   badge, edge (raw), streak (H21),
   last 10 games as hit/miss squares, hits/games, comfort, injury, flags. Out rows greyed at the bottom.
 - Row click → **leg detail**: header (player, matchup, line, edge, tip-off, injury and note, DNP rule,
-  market link, Log pick), price (best ask, bid, fill for the stake, fee, cost, thin or book warnings),
+  market link), price (best ask, bid, fee, cost),
   order depth from `/book`, a chart of
   the stat minus the line per game, every leg number (p, edges, margins, near misses, DNPs, projection,
   std, team check), a box score of his games this season with the prop's column highlighted and hit
@@ -150,23 +139,39 @@ as `name?` and never hides a leg.
 - Data loads on page open; a loading state while fetching; per-player errors don't break the page;
   a failed source shows its error in every card instead of "nothing passes the filters"
 
-## Pick log (v1.1)
-- **Log pick** (detail panel of the selected row; a table can't hold buttons) appends to
-  `data/picks.csv` (gitignored): timestamp, prop and game id, the price actually paid
-  (`cost = ask + fee`, plus ask and fee), p_raw, p_adj, both edges, comfort, streak, hits/games,
-  flags, injury status, all as of that moment. The same market can't be logged twice.
-- **Settlement** runs automatically on page load and on Refresh for every pending pick whose game has
-  tipped off, from Statz:
+## Combos (v1.2): checker and log of combos already placed
+The user places Polymarket US combos himself. The app evaluates and records only the legs he ticks:
+it never suggests, ranks or auto-selects combos.
+- **Pre-bet checker:** tick legs on the board (plus optional manual legs), enter the quoted multiplier.
+  Shows P(all hit) = ∏ p_adj, fair multiplier = 1 / ∏ p_adj, EV per $1 = ∏ p_adj × multiplier − 1, and a
+  note when two legs share a game (correlated: the product is approximate). Any leg without p_adj → the
+  three numbers are "—". **Log as placed** carries the legs into the combo form.
+- **Combo log:** `data/combos.csv` (one row per combo: combo_id, placed_at, cost $, multiplier at
+  placement, status, payout, P&L, note) + `data/combo_legs.csv` (one row per leg: combo_id, the leg's
+  price, fee, p_raw, p_adj, edges, streak, injury, flags as of logging, then its settlement). Only the
+  placement multiplier is stored; later price moves are ignored. Combos can be edited (cost, multiplier,
+  note, remove a leg, add a manual leg) or deleted.
+- **Manual legs** (placed, not on the board): player, stat, line, game date. The player is resolved in
+  Statz; if his game hasn't started, p_raw/p_adj come from his game log (no price, so no edge), else p is blank.
+- **Settlement** (Polymarket US Combos FAQ): payout = cost × multiplier × ∏ leg values, a hit = 1, a
+  miss = 0, a void leg (player didn't play) = its LFMP. Each leg settles like a single pick (below).
+  Any miss → **lost** (payout 0). All hit → **won**. A void leg and no miss → **needs review**: the
+  market's `settlementPx` (from `/bbo`) is shown as a suggestion and the user confirms or types the
+  LFMP; never applied automatically. Otherwise **pending**.
+- **Results tab:** combo summary (record, cost, payout, P&L, ROI = P&L / cost); per combo its legs
+  (hit/miss/void), the multiplier got vs the fair one, same-game note; leg calibration by p_adj and p_raw
+  over every combo leg and every old single pick, with a source column and a filter (all / combo /
+  single); the old single-pick log as read-only history.
+
+## Pick log (v1.1, history only)
+Single picks were logged to `data/picks.csv` before combos; the file is kept and shown read-only.
+- **Settlement** of a leg (single picks and combo legs), from Statz, for legs whose game has tipped off:
   - game not final → pending;
   - player's log has the game → hit if stat ≥ line, else miss, on that box score (an early exit is a
-    normal hit/miss); P&L per contract: hit `1 − cost`, miss `−cost`;
+    normal hit/miss);
   - no log row and the team's game grid has the game with no minutes for him → **void (LFMP)**: he
-    never took the court, the market settles at the last fair market price, P&L recorded as 0 (≈ refund
-    at the pre-news price); voids are excluded from hit rate, P&L per $1 and calibration;
+    never took the court; voids are excluded from hit rate and calibration;
   - anything else (box score not in Statz yet, a Statz call failed) → stays pending; never guessed.
-- **Results tab:** record (hit–miss, voids, pending), hit rate, staked, P&L and P&L per $1 staked
-  (one contract per pick), and calibration buckets by both p_raw and p_adj (<80, 80–85, 85–90,
-  90–95, 95–100 %): predicted vs actual hit rate and count per bucket.
 
 ## Out of scope
-- Building or pricing combos. Placing trades. Storing any keys. Sports other than NBA.
+- A combo builder, combo suggestions or auto-selection (the checker evaluates only ticked legs). Placing trades. Storing any keys. Sports other than NBA.
