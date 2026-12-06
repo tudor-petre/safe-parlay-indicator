@@ -228,3 +228,19 @@ def test_pick_player_needs_one_match():
     with pytest.raises(cb.ManualLegError, match="no player"):
         cb.pick_player([], "Nobody", None)
     assert cb.find_game(GAMES, "BOS") is None
+
+
+def test_board_leg_game_date_is_the_new_york_date_of_its_tip():
+    # 00:30 UTC on Dec 5 is 19:30 on Dec 4 in New York
+    assert cb.game_date({"tip_off": "2026-12-05T00:30:00+00:00"}) == "2026-12-04"
+    assert cb.same_game([{"tip_off": "2026-12-05T00:30:00+00:00", "team": "PHI", "opponent": "ATL"},
+                         {"game_date": "2026-12-04", "team": "ATL", "opponent": "PHI"}]) == ["2026-12-04:ATL-PHI"]
+
+
+def test_view_lists_combos_newest_first_with_fair_multiplier(scratch):
+    a = cb.add_combo([(BOARD_LEG, "board"), ({**BOARD_LEG, "line": 10, "p_adj": 0.8}, "board")], 10.0, 2.0,
+                     datetime(2026, 12, 4, tzinfo=timezone.utc), now=NOW)
+    b = cb.add_combo([(BOARD_LEG, "board"), (MANUAL_LEG, "manual")], 5.0, 2.5, datetime(2026, 12, 5, tzinfo=timezone.utc), now=NOW)
+    v = cb.view(*cb.load())
+    assert [x["combo_id"] for x in v] == [b, a]
+    assert v[1]["fair_multiplier"] == pytest.approx(1 / (0.923 * 0.8)) and v[1]["same_game"] == ["2026-12-04:ATL-PHI"]

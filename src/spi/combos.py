@@ -44,9 +44,18 @@ LEG_NUM = [c for c in picks.NUMERIC if c in LEG_COLS] + ["leg_no", "settlement_p
 # --- checker and fair multiplier (pure) ---
 
 
+def game_date(leg: Mapping) -> str:
+    """The slate date (New York) of a leg: its game_date, else its tip-off in New York time (board legs)."""
+    if leg.get("game_date"):
+        return str(leg["game_date"])
+    tip = leg["tip_off"]
+    tip = datetime.fromisoformat(tip) if isinstance(tip, str) else tip
+    return tip.astimezone(ET).date().isoformat()
+
+
 def game_key(leg: Mapping) -> str:
     """Same game = same date and same two teams (Statz abbreviations), for board and manual legs alike."""
-    return f"{leg['game_date']}:{'-'.join(sorted((leg['team'], leg['opponent'])))}"
+    return f"{game_date(leg)}:{'-'.join(sorted((leg['team'], leg['opponent'])))}"
 
 
 def same_game(legs: Iterable[Mapping]) -> list[str]:
@@ -132,6 +141,16 @@ def leg_calibration(legs: pd.DataFrame, single: pd.DataFrame, col: str, source: 
     """picks.calibration over combo legs + single picks; `source` = all / combo / single."""
     df = all_legs(legs, single)
     return picks.calibration(df if source == "all" else df[df.source == source], col)
+
+
+def view(combos: pd.DataFrame, legs: pd.DataFrame) -> list[dict]:
+    """Each combo (newest placed first) with its legs, fair multiplier, P(all hit) and same-game games."""
+    out = []
+    for _, c in combos.sort_values("placed_at", ascending=False).iterrows():
+        mine = legs[legs.combo_id == c.combo_id].sort_values("leg_no").to_dict("records")
+        out.append({**c.to_dict(), "legs": mine, "p_all": p_all(mine), "fair_multiplier": fair_multiplier(mine),
+                    "same_game": same_game(mine)})
+    return out
 
 
 # --- manual legs (placed, not on the board) ---
@@ -255,7 +274,7 @@ def leg_row(leg: Mapping, combo_id: str, leg_no: int, source: str) -> dict:
     """A combo leg frozen as it was at logging time. `leg` is a board row (after add_flags) or a manual leg."""
     row = {c: leg.get(c) for c in LEG_INFO}
     tip = leg["tip_off"]
-    return {**row, "combo_id": combo_id, "leg_no": leg_no, "source": source,
+    return {**row, "combo_id": combo_id, "leg_no": leg_no, "source": source, "game_date": game_date(leg),
             "tip_off": tip if isinstance(tip, str) else tip.isoformat(),
             "flags": leg.get("flag_text", leg.get("flags", "")) or "",
             "status": PENDING, "actual": None, "minutes": None, "settled_at": None, "note": "",

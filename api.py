@@ -1,4 +1,5 @@
-"""Safe Parlay Indicator — JSON API + the built web UI (web/dist). Read-only: never trades, never builds combos.
+"""Safe Parlay Indicator — JSON API + the built web UI (web/dist). Read-only: never trades. Combos: only checks
+and logs the legs the user ticked (never suggests or builds one).
 
     uv run python api.py        # builds the frontend if needed, then serves http://localhost:8000
 
@@ -25,8 +26,9 @@ from pydantic import BaseModel
 from spi import config
 from spi.board import SIMULATIONS, Board, build_board, filter_and_rank, skipped_summary
 from spi.filters import add_flags, apply_filters, best_leg_per_game
+import spi.combos as combos_mod  # COMBOS_DIR read at call time (SPI_COMBOS_DIR / tests)
 import spi.picks as picks_mod  # PICKS_PATH read at call time (SPI_PICKS_PATH / tests)
-from spi.picks import append_pick, calibration, load_picks, new_pick, settle_pending, summary
+from spi.picks import load_picks, settle_pending, summary
 from spi.sources.polymarket import ET, default_slate_date
 
 ROOT = Path(__file__).resolve().parent
@@ -44,6 +46,15 @@ _boards: "OrderedDict[str, Board]" = OrderedDict()
 def _records(df: pd.DataFrame) -> list[dict]:
     """DataFrame -> JSON-safe dicts (NaN -> null, timestamps -> ISO)."""
     return json.loads(df.to_json(orient="records", date_format="iso")) if len(df) else []
+
+
+def _clean(o):
+    """Plain dicts/lists -> JSON-safe: NaN -> null (CSV blanks load as NaN)."""
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_clean(v) for v in o]
+    return None if isinstance(o, float) and o != o else o
 
 
 def _board(board_id: str) -> Board:
@@ -245,29 +256,146 @@ def leg_detail(board_id: str, slug: str, p: P):
             "depth": {"asks": book["asks"][:8], "bids": book["bids"][:8]}, "depth_error": None}
 
 
-@app.post("/api/boards/{board_id}/legs/{slug}/pick")
-def log_pick(board_id: str, slug: str, p: P):
-    r = _row(_board(board_id), p, slug)
-    logged = append_pick(new_pick(r, datetime.now(timezone.utc)), picks_mod.PICKS_PATH)
-    return {"logged": logged, "message": f"Logged {r.player} {r.stat} {r.line}+ at {r.cost:.3f}" if logged
-            else "Already in the pick log"}
+# --- combos: the pre-bet checker and the log of combos already placed (only legs the user ticked) ---
+
+
+class ManualRef(BaseModel):
+    player: str
+    stat: str
+    line: int
+    date: date
+    statz_slug: str | None = None  # when the name matches several Statz players
+
+
+class LegRef(BaseModel):
+    """A ticked board leg (board_id + slug) or a manual leg."""
+    board_id: str | None = None
+    slug: str | None = None
+    manual: ManualRef | None = None
+
+
+def _manual(m: ManualRef) -> dict:
+    try:
+        return combos_mod.resolve_manual_leg(m.player, m.stat, m.line, m.date, m.statz_slug)
+    except combos_mod.ManualLegError as e:
+        raise HTTPException(422, str(e))
+
+
+def _frozen(ref: LegRef, p: Params) -> tuple[dict, str]:
+    """The leg as it is right now, read server-side (never from the browser), and its source."""
+    if ref.manual:
+        return _manual(ref.manual), "manual"
+    if not (ref.board_id and ref.slug):
+        raise HTTPException(422, "a leg is a board leg (board_id + slug) or a manual leg")
+    r = _row(_board(ref.board_id), p, ref.slug)
+    return {**r.to_dict(), "tip_off": r.tip_off.isoformat()}, "board"
+
+
+@app.post("/api/manual-leg")
+def manual_leg(m: ManualRef):
+    """Resolve a manual leg in Statz (player, his game, p if the game hasn't started) for the checker or the form."""
+    return _records(pd.DataFrame([_manual(m)]))[0]
+
+
+class CheckReq(BaseModel):
+    legs: list[dict]  # p_adj, team, opponent, and game_date or tip_off: the legs the user ticked
+    multiplier: float | None = None
+
+
+@app.post("/api/check")
+def check(req: CheckReq):
+    """Pre-bet checker: P(all hit), fair multiplier, EV per $1 and same-game games for exactly these legs."""
+    if len(req.legs) < 2:
+        raise HTTPException(422, "tick at least 2 legs")
+    return combos_mod.check(req.legs, req.multiplier)
+
+
+class NewCombo(BaseModel):
+    legs: list[LegRef]
+    cost: float
+    multiplier: float
+    placed_at: datetime | None = None
+    note: str = ""
+
+
+@app.post("/api/combos")
+def log_combo(req: NewCombo, p: P):
+    legs = [_frozen(ref, p) for ref in req.legs]
+    try:
+        cid = combos_mod.add_combo(legs, req.cost, req.multiplier, req.placed_at or datetime.now(timezone.utc), note=req.note)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    return {"combo_id": cid, "message": f"Logged a {len(legs)}-leg combo: ${req.cost:.2f} at {req.multiplier:g}x"}
+
+
+class ComboEdit(BaseModel):
+    cost: float | None = None
+    multiplier: float | None = None
+    note: str | None = None
+
+
+def _edit(fn, *args, **kw):
+    try:
+        fn(*args, **kw)
+    except KeyError as e:
+        raise HTTPException(404, str(e).strip("'\""))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    return {"ok": True}
+
+
+@app.patch("/api/combos/{combo_id}")
+def edit_combo(combo_id: str, req: ComboEdit):
+    return _edit(combos_mod.edit_combo, combo_id, cost=req.cost, multiplier=req.multiplier, note=req.note)
+
+
+@app.delete("/api/combos/{combo_id}")
+def delete_combo(combo_id: str):
+    return _edit(combos_mod.delete_combo, combo_id)
+
+
+@app.delete("/api/combos/{combo_id}/legs/{leg_no}")
+def remove_leg(combo_id: str, leg_no: int):
+    return _edit(combos_mod.remove_leg, combo_id, leg_no)
+
+
+@app.post("/api/combos/{combo_id}/legs")
+def add_leg(combo_id: str, ref: LegRef, p: P):
+    leg, source = _frozen(ref, p)
+    return _edit(combos_mod.add_leg, combo_id, leg, source)
+
+
+class Lfmp(BaseModel):
+    lfmp: float | None  # the void leg's last fair market price, 0..1; null clears it
+
+
+@app.put("/api/combos/{combo_id}/legs/{leg_no}/lfmp")
+def set_lfmp(combo_id: str, leg_no: int, req: Lfmp):
+    return _edit(combos_mod.set_lfmp, combo_id, leg_no, req.lfmp)
 
 
 @app.post("/api/settle")
 def settle():
-    settled, errors = settle_pending(picks_mod.PICKS_PATH)
-    return {"settled": settled, "errors": errors}
+    """Settle combo legs and any old single pick still pending, from Statz."""
+    n_combo, err_combo = combos_mod.settle_pending()
+    n_single, err_single = settle_pending(picks_mod.PICKS_PATH)
+    return {"settled": n_combo + n_single, "errors": {**err_single, **err_combo}}
 
 
 @app.get("/api/results")
-def results():
-    picks = load_picks(picks_mod.PICKS_PATH)
-    if picks.empty:
-        return {"path": str(picks_mod.PICKS_PATH), "summary": None, "calibration": None, "picks": []}
-    view = picks.sort_values("logged_at", ascending=False)
-    return {"path": str(picks_mod.PICKS_PATH), "summary": summary(picks),
-            "calibration": {c: _records(calibration(picks, c).astype({"bucket": str})) for c in ("p_adj", "p_raw")},
-            "picks": _records(view)}
+def results(source: str = "all"):
+    if source not in ("all", "combo", "single"):
+        raise HTTPException(422, "source must be all, combo or single")
+    combos, legs = combos_mod.load()
+    single = load_picks(picks_mod.PICKS_PATH)
+    cal = {c: _records(combos_mod.leg_calibration(legs, single, c, source).astype({"bucket": str})) for c in ("p_adj", "p_raw")}
+    return {
+        "paths": {"combos": str(combos_mod.combos_path()), "legs": str(combos_mod.legs_path()), "single": str(picks_mod.PICKS_PATH)},
+        "summary": combos_mod.summary(combos) if len(combos) else None,
+        "combos": _clean(combos_mod.view(combos, legs)),
+        "calibration": cal, "source": source,
+        "single": {"summary": summary(single), "picks": _records(single.sort_values("logged_at", ascending=False))} if len(single) else None,
+    }
 
 
 # --- the built web UI ---
