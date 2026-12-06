@@ -233,3 +233,15 @@ def fetch_book(slug: str) -> dict[str, list[tuple[float, float]]]:
             return parse_book(_get(c, f"/v1/markets/{slug}/book", retries=config.BOOK_RETRIES))
         finally:
             log.info("book %s: %.2fs", slug, time.monotonic() - t)
+
+
+def parse_settlement_px(payload: dict) -> float | None:
+    """/v1/markets/{slug}/bbo -> marketData.settlementPx (the price a settled market paid), None if absent."""
+    return _quote(payload["marketData"].get("settlementPx"))
+
+
+def fetch_settlement_px(slug: str) -> float | None:
+    """A settled market's price (1.0 hit, 0.0 miss, LFMP for a void, per docs/DATA_SOURCES.md). Raises on failure.
+    Only ever shown as a suggestion for a void combo leg: settlementPx has not been seen on a real void yet."""
+    with httpx.Client(base_url=GATEWAY, timeout=config.BOOK_TIMEOUT) as c:
+        return parse_settlement_px(_get(c, f"/v1/markets/{slug}/bbo", retries=config.BOOK_RETRIES))
