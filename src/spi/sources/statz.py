@@ -16,7 +16,7 @@ from typing import Any, TypeVar
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-from spi.config import GAME_LOG_LIMIT, STATZ_CONCURRENCY, STATZ_URL
+from spi.config import GAME_LOG_LIMIT, LEADERS_MIN_GAMES, STATZ_CONCURRENCY, STATZ_URL, TEAMMATE_TOP_N
 from spi.models import Game, GameLog, GameRow, Injury, Projection, StatzPlayer, TeamGrid, TeamLine
 
 T = TypeVar("T")
@@ -96,6 +96,16 @@ def parse_projections(sc: dict) -> list[Projection]:
     ]
 
 
+def parse_team_ranks(sc: dict) -> dict[str, int]:
+    """get_team_stat_leaders -> {team abbr: league rank} (ties share a rank)."""
+    return {r["abbr"]: r["rank"] for r in _rows(sc)}
+
+
+def parse_leaders(sc: dict) -> list[str]:
+    """get_player_stat_leaders -> player slugs, best first."""
+    return [r["slug"] for r in _rows(sc)]
+
+
 def parse_search(sc: dict) -> list[StatzPlayer]:
     return [StatzPlayer(name=p["name"], slug=p["slug"], team=p["team"]) for p in sc.get("players", [])]
 
@@ -163,6 +173,17 @@ class Statz:
         async def fetch(team: str) -> list[Projection]:
             sc = await self._call("get_player_projections", {"date": day.isoformat(), "team": team, "limit": 25})
             return parse_projections(sc)
+        return await self._batch(teams, fetch)
+
+    async def points_allowed_ranks(self) -> dict[str, int]:
+        """League rank of every team in fewest points allowed per game. Raises; the caller records it."""
+        return parse_team_ranks(await self._call("get_team_stat_leaders", {"stat": "points_allowed", "limit": 30}))
+
+    async def scoring_leaders(self, teams: Iterable[str], top: int = TEAMMATE_TOP_N) -> dict[str, list[str] | str]:
+        """Per team: its top `top` scorers (points per game), our stand-in for usage."""
+        async def fetch(team: str) -> list[str]:
+            return parse_leaders(await self._call("get_player_stat_leaders", {
+                "stat": "points", "team": team, "limit": top, "min_games": LEADERS_MIN_GAMES}))
         return await self._batch(teams, fetch)
 
     async def search(self, names: Iterable[str]) -> dict[str, list[StatzPlayer] | str]:

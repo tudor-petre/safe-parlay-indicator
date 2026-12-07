@@ -1,4 +1,5 @@
 import asyncio
+import pytest
 import json
 from datetime import date
 from pathlib import Path
@@ -89,3 +90,13 @@ def test_final_games_have_no_start_time():
     assert len(gs) == 11 and {g.status for g in gs} == {"final"} and all(g.start_time is None for g in gs)
     mem = next(g for g in gs if g.away.abbr == "MEM")
     assert (mem.home.abbr, mem.home.win_probability) == ("DET", 58.4)
+
+
+def test_new_flag_calls_fail_per_team_or_raise_once():
+    s = sz.Statz()
+    s._session = FakeSession()  # answers anything but game logs with a Statz error
+    out = asyncio.run(s.scoring_leaders(["ATL", "PHI"]))
+    assert list(out) == ["ATL", "PHI"] and all(isinstance(v, str) for v in out.values())
+    assert s._session.calls[0] == ("get_player_stat_leaders", {"stat": "points", "team": "ATL", "limit": 2, "min_games": 5})
+    with pytest.raises(sz.StatzError):
+        asyncio.run(s.points_allowed_ranks())  # board.py records it and the matchup flag shows "?"

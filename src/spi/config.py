@@ -32,6 +32,19 @@ MINUTES_MAX_STD = 6.0  # ... or std of minutes over the window > this
 BLOWOUT_WIN_PROB = 80.0  # percent; either side's Statz win probability
 PROJECTION_MARGIN = 1.0  # hide if Statz projection < line + this
 INJURY_STATUSES = ("Questionable", "Day-To-Day", "Doubtful", "Out")  # hidden by the injury filter
+MATCHUP_TOP_N = 5  # tough matchup: opponent in the top N for fewest points allowed (PTS legs only: Statz ranks nothing else allowed)
+TEAMMATE_TOP_N = 2  # injury: a teammate in the team's top N for points per game (Statz has no usage rate) is Out
+LEADERS_MIN_GAMES = 5  # games a teammate needs to count among those leaders
+CUSHION_PCT = 0.10  # thin cushion: window average below line x (1 + this)
+BENCH_MINUTES = 24.0  # bench (low minutes): window average minutes below this
+
+# Watchlist: (player name as Polymarket lists him, stat or "all", reason shown in the flag popover). Display only.
+WATCHLIST = [
+    ("Josh Giddey", "all", "On your watchlist: all his props."),
+    ("Bam Adebayo", "all", "On your watchlist: all his props."),
+    ("Domantas Sabonis", "all", "On your watchlist: all his props."),
+    ("Kevin Durant", "REB", "On your watchlist: his rebounds props."),
+]
 
 # Order book for the leg opened in the detail panel (Polymarket gateway: ~11 calls per burst, then 429 with Retry-After ~10 s)
 BOOK_TIMEOUT = 5.0         # seconds per /book request (a healthy one answers in < 0.1 s)

@@ -109,7 +109,7 @@ export default function App() {
           <ComboPanel picked={picked} onRemove={(k) => setPicked((old) => old.filter((x) => x.key !== k))}
             onAdd={(x) => setPicked((old) => old.some((y) => y.key === x.key) ? old : [...old, x])} onClear={() => setPicked([])}
             p={p} date={date} stats={cfg.stats} />
-          <Featured leg={legs?.featured ?? null} onOpen={setOpen}
+          <Featured leg={legs?.featured ?? null} p={p} onOpen={setOpen}
             blocked={blocked ?? (loading ? <PricingProgress label="Loading the slate…" />
               : !legs && scoring ? <PricingProgress label="Scoring legs…" />
               : legs?.passing === 0 ? 'No legs pass your current filters' : null)} blockedIsError={!!blocked && !emptySlate} />
@@ -148,7 +148,7 @@ export default function App() {
                     </h3>
                     <span className="text-xs text-mute">{scoring ? 'updating…' : 'edge = p − (best ask + fee) · tick legs to check a combo · click a row for detail'}</span>
                   </div>
-                  {legs.legs.length ? <BoardTable legs={legs.legs} rankBy={p.rank_by} onOpen={setOpen}
+                  {legs.legs.length ? <BoardTable legs={legs.legs} p={p} rankBy={p.rank_by} onOpen={setOpen}
                     ticked={new Set(picked.map((x) => x.key))} tickKey={(l) => `${board?.id}:${l.market_slug}`} onTick={tick} />
                     : <p className={`p-10 text-center ${blocked ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}
                 </>

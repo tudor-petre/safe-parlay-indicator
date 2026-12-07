@@ -10,7 +10,9 @@ from statistics import mean, pstdev
 
 import pandas as pd
 
-from spi.models import Game
+from spi import config
+from spi.matching import normalize
+from spi.models import Game, Injury
 
 
 def minutes_unstable(minutes: list[int], *, ratio: float, max_std: float) -> bool | None:
@@ -54,6 +56,47 @@ def injury_flagged(status: str, statuses: Iterable[str]) -> bool:
     return status in set(statuses)
 
 
+def tough_matchup(stat: str, opponent: str, ranks: dict[str, int] | None, *, top_n: int) -> bool | None:
+    """PTS leg against a top-`top_n` defence in fewest points allowed. Statz ranks no other stat allowed,
+    so REB/AST/3PM legs are False (not applicable), never unknown."""
+    if stat != "PTS":
+        return False
+    if ranks is None or opponent not in ranks:
+        return None
+    return ranks[opponent] <= top_n
+
+
+def watch_reason(player: str, stat: str, watchlist) -> str | None:
+    """The watchlist reason if (player, stat or "all") is listed, else None."""
+    for name, what, reason in watchlist:
+        if normalize(name) == normalize(player) and what in ("all", stat):
+            return reason
+    return None
+
+
+def thin_cushion(avg: float | None, line: int, *, pct: float) -> bool | None:
+    """Window average below line x (1 + pct): little room over the line (or already under it)."""
+    return None if avg is None or pd.isna(avg) else avg < line * (1 + pct)
+
+
+def bench(avg_minutes: float | None, *, threshold: float) -> bool | None:
+    """Window average minutes below `threshold` (Statz has no starter field)."""
+    return None if avg_minutes is None or pd.isna(avg_minutes) else avg_minutes < threshold
+
+
+def teammates_out(slug: str, team: str, leaders: dict[str, list[str]], injuries: dict[str, list[Injury]]) -> list[str] | None:
+    """Names of the team's top scorers (other than him) listed Out. None if either list is missing for the team."""
+    if team not in leaders or team not in injuries:
+        return None
+    out = {i.slug: i.name for i in injuries[team] if i.status == "Out"}
+    return [out[s] for s in leaders[team] if s != slug and s in out]
+
+
+def injury_or_teammate(own: bool, mates: list[str] | None) -> bool | None:
+    """Own status flagged, or a top teammate Out. Unknown only when his own status is clear and the teammate check can't run."""
+    return True if own or mates else (None if mates is None else False)
+
+
 def best_leg_per_game(df: pd.DataFrame, rank_by: str) -> pd.Series:
     """True for the single highest-`rank_by` row of each game (ties: first row). Display only."""
     if not len(df):
@@ -67,22 +110,35 @@ def flag_state(v) -> bool | None:
     return None if v is None or (isinstance(v, float) and pd.isna(v)) else bool(v)
 
 
-FLAG_LABELS = {"minutes": "minutes", "b2b": "B2B", "blowout": "blowout", "projection": "proj<line", "injury": "injury"}
+FLAG_LABELS = {"injury": "injury", "watch": "watchlist", "matchup": "tough matchup", "cushion": "thin cushion",
+               "bench": "bench", "minutes": "minutes", "b2b": "B2B", "blowout": "blowout", "projection": "proj<line"}
 
 
 def add_flags(df: pd.DataFrame, *, games: list[Game] | None, played_yesterday: set[str] | None,
               minutes_ratio: float, minutes_max_std: float, blowout_threshold: float,
-              projection_margin: float, injury_statuses: Iterable[str]) -> pd.DataFrame:
-    """Adds flag_<name> columns (True / False / None) and a readable `flag_text` column ("?" = unknown)."""
+              projection_margin: float, injury_statuses: Iterable[str], def_ranks: dict[str, int] | None,
+              leaders: dict[str, list[str]], injuries: dict[str, list[Injury]], cushion_pct: float,
+              bench_minutes: float, matchup_top_n: int = config.MATCHUP_TOP_N, watchlist=config.WATCHLIST) -> pd.DataFrame:
+    """Adds flag_<name> columns (True / False / None) and a readable `flag_text` column ("?" = unknown),
+    plus watch_reason, opp_def_rank and teammates_out for the explanations. Display only: p and edge untouched."""
     if not len(df):
         return df
     statuses = list(injury_statuses)
+    mates = [teammates_out(s, t, leaders, injuries) for s, t in zip(df.statz_slug, df.team)]
+    reasons = [watch_reason(n, s, watchlist) for n, s in zip(df.player, df.stat)]
     out = df.assign(
+        watch_reason=reasons,
+        opp_def_rank=[(def_ranks or {}).get(o) for o in df.opponent],
+        teammates_out=mates,
+        flag_watch=[r is not None for r in reasons],
+        flag_matchup=[tough_matchup(s, o, def_ranks, top_n=matchup_top_n) for s, o in zip(df.stat, df.opponent)],
+        flag_cushion=[thin_cushion(a, ln, pct=cushion_pct) for a, ln in zip(df.avg_stat, df.line)],
+        flag_bench=[bench(a, threshold=bench_minutes) for a in df.avg_minutes],
         flag_minutes=[minutes_unstable(m, ratio=minutes_ratio, max_std=minutes_max_std) for m in df.recent_minutes],
         flag_b2b=[back_to_back(t, played_yesterday) for t in df.team],
         flag_blowout=[blowout_risk(t, games, threshold=blowout_threshold) for t in df.team],
         flag_projection=[projection_short(p, ln, margin=projection_margin) for p, ln in zip(df.projection, df.line)],
-        flag_injury=[injury_flagged(s, statuses) for s in df.injury],
+        flag_injury=[injury_or_teammate(injury_flagged(s, statuses), m) for s, m in zip(df.injury, mates)],
     )
 
     def text(r) -> str:

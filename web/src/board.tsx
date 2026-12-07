@@ -3,11 +3,13 @@ import { useState } from 'react'
 import type { Config, Game, Leg, Params } from './api'
 import { etDateTime, etTime, price, shortDate } from './format'
 import { team } from './teams'
-import { Card, EdgeBadge, HitSquares, Injury, Pills, Streak, TeamBadge } from './ui'
+import { flagExplanations } from './flags'
+import { Card, EdgeBadge, FlagButton, FlagList, HitSquares, Injury, Pills, Streak, TeamBadge } from './ui'
 
 // ---------- Featured ----------
 
-export function Featured({ leg, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; onOpen: (l: Leg) => void; blocked?: ReactNode; blockedIsError?: boolean }) {
+export function Featured({ leg, p, onOpen, blocked, blockedIsError = true }: { leg: Leg | null; p: Params; onOpen: (l: Leg) => void; blocked?: ReactNode; blockedIsError?: boolean }) {
+  const flags = leg ? flagExplanations(leg, p) : []
   return (
     <Card title="Featured">
       {!leg ? (
@@ -47,10 +49,8 @@ export function Featured({ leg, onOpen, blocked, blockedIsError = true }: { leg:
             <span>{leg.hits}/{leg.games} games</span>
           </div>
           <div className="mt-2 flex justify-center"><HitSquares hits={leg.last10} size={22} /></div>
-          <div className="mt-2 flex items-center justify-between text-sm">
-            <Injury status={leg.injury} note={leg.injury_note} />
-            {leg.flag_text && <span className="text-xs text-warn">{leg.flag_text}</span>}
-          </div>
+          <div className="mt-2 text-sm"><Injury status={leg.injury} note={leg.injury_note} /></div>
+          {flags.length > 0 && <div className="mt-3 border-t border-line-soft pt-3 text-[13px]"><FlagList items={flags} /></div>}
         </div>
       )}
     </Card>
@@ -156,11 +156,15 @@ export function ArrowButton({ dir, onClick, title }: { dir: 'left' | 'right'; on
 // ---------- Filters ----------
 
 const HIDES: { id: string; label: string }[] = [
+  { id: 'injury', label: 'Injury (him or a top-2 scorer out)' },
+  { id: 'watch', label: 'Watchlist' },
+  { id: 'matchup', label: 'Tough matchup (PTS)' },
+  { id: 'cushion', label: 'Thin cushion' },
+  { id: 'bench', label: 'Bench (low minutes)' },
   { id: 'minutes', label: 'Unstable minutes' },
   { id: 'b2b', label: 'Back-to-back' },
   { id: 'blowout', label: 'Blowout risk' },
   { id: 'projection', label: 'Projection below line' },
-  { id: 'injury', label: 'Injury-listed' },
 ]
 
 export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<Params>) => void; cfg: Config }) {
@@ -201,6 +205,8 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
           <Slider label="Minutes: last-5 avg below × window avg" value={p.mins_ratio} min={0.5} max={1} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ mins_ratio: v })} />
           <Slider label="…or minutes std above" value={p.mins_std} min={0} max={20} step={0.5} fmt={(v) => v.toFixed(1)} onChange={(v) => set({ mins_std: v })} />
           <Slider label="Blowout: either side's win chance ≥" value={p.blowout} min={50} max={99} step={1} fmt={(v) => `${v}%`} onChange={(v) => set({ blowout: v })} />
+          <Slider label="Thin cushion: window avg within % of line" value={p.cushion} min={0} max={0.5} step={0.01} fmt={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set({ cushion: v })} />
+          <Slider label="Bench: window avg minutes below" value={p.bench_min} min={10} max={36} step={1} fmt={(v) => String(v)} onChange={(v) => set({ bench_min: v })} />
           <Slider label="Projection below line +" value={p.proj_margin} min={0} max={10} step={0.5} fmt={(v) => v.toFixed(1)} onChange={(v) => set({ proj_margin: v })} />
           <div className="md:col-span-2">
             <div className="mb-2 text-mute">Injury statuses the injury filter hides</div>
@@ -271,7 +277,7 @@ function costTip(l: Leg): string {
   return `ask ${price(l.ask)} + fee ${price(l.fee, 3)} = cost ${price(l.cost, 3)}`
 }
 
-export function BoardTable({ legs, rankBy, onOpen, ticked, tickKey, onTick }: { legs: Leg[]; rankBy: string; onOpen: (l: Leg) => void; ticked: Set<string>; tickKey: (l: Leg) => string; onTick: (l: Leg) => void }) {
+export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }: { legs: Leg[]; p: Params; rankBy: string; onOpen: (l: Leg) => void; ticked: Set<string>; tickKey: (l: Leg) => string; onTick: (l: Leg) => void }) {
   return (
     <div className="overflow-x-auto px-1.5 pb-3">
       <table className="w-full text-[14px] whitespace-nowrap">
@@ -281,14 +287,12 @@ export function BoardTable({ legs, rankBy, onOpen, ticked, tickKey, onTick }: { 
             <th className="w-10 px-1.5 py-3 text-center font-normal">#</th>
             <th className="px-1.5 font-normal">Player</th>
             <th className="px-1.5 font-normal">Leg</th>
+            <th className="px-1.5 text-center font-normal">Flags</th>
             <th className="px-1.5 text-right font-normal" title="Raw best ask">Ask</th>
             <th className={`px-1.5 text-center font-normal ${rankBy === 'edge_adj' ? 'text-accent' : ''}`}>Edge (adj)</th>
-            <th className={`px-1.5 text-right font-normal ${rankBy === 'edge_raw' ? 'text-accent' : ''}`}>Edge (raw)</th>
             <th className="px-1.5 text-center font-normal">STR</th>
             <th className="px-1.5 text-center font-normal">Last 10</th>
-            <th className="px-1.5 text-right font-normal">H/G</th>
             <th className="px-1.5 text-right font-normal">Comfort</th>
-            <th className="px-1.5 font-normal">Injury</th>
           </tr>
         </thead>
         <tbody>
@@ -310,14 +314,12 @@ export function BoardTable({ legs, rankBy, onOpen, ticked, tickKey, onTick }: { 
                 </div>
               </td>
               <td className="px-1.5 font-semibold whitespace-nowrap">{l.stat} {l.line}+</td>
+              <td className="px-1.5"><div className="flex justify-center"><FlagButton leg={l} p={p} /></div></td>
               <td className="px-1.5 text-right text-mute">{price(l.ask)}</td>
               <td className="px-1.5 text-center" title={costTip(l)}><EdgeBadge edge={l.edge_adj} /></td>
-              <td className="px-1.5 text-right" title={costTip(l)}>{l.edge_raw == null ? '—' : `${l.edge_raw >= 0 ? '+' : '−'}${Math.abs(l.edge_raw * 100).toFixed(1)}`}</td>
               <td className="px-1.5 text-center font-semibold"><Streak l={l} /></td>
               <td className="px-1.5 text-center"><HitSquares hits={l.last10} size={13} /></td>
-              <td className="px-1.5 text-right">{l.hits}/{l.games}</td>
               <td className="px-1.5 text-right">{l.comfort == null ? '—' : l.comfort.toFixed(0)}</td>
-              <td className="px-1.5"><Injury status={l.injury} note={l.injury_note} /></td>
             </tr>
           ))}
         </tbody>

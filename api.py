@@ -77,11 +77,13 @@ class Params(BaseModel):
     max_price: float = config.MAX_PRICE
     stat: str = "All"  # the pill: All / PTS / REB / AST / 3PM
     rank_by: str = "edge_adj"
-    hide: list[str] = []  # minutes, b2b, blowout, projection, injury
+    hide: list[str] = []  # flag names: injury, watch, matchup, cushion, bench, minutes, b2b, blowout, projection
     mins_ratio: float = config.MINUTES_RATIO
     mins_std: float = config.MINUTES_MAX_STD
     blowout: float = config.BLOWOUT_WIN_PROB
     proj_margin: float = config.PROJECTION_MARGIN
+    cushion: float = config.CUSHION_PCT
+    bench_min: float = config.BENCH_MINUTES
     inj: list[str] = list(config.INJURY_STATUSES)
     game: str | None = None  # "AWY-HOM" to show one game
     best: bool = False  # highlight best leg per game
@@ -95,6 +97,7 @@ def params(
     rank_by: str = "edge_adj", hide: Annotated[list[str], Query()] = [],
     mins_ratio: float = config.MINUTES_RATIO, mins_std: float = config.MINUTES_MAX_STD,
     blowout: float = config.BLOWOUT_WIN_PROB, proj_margin: float = config.PROJECTION_MARGIN,
+    cushion: float = config.CUSHION_PCT, bench_min: float = config.BENCH_MINUTES,
     inj: Annotated[list[str] | None, Query()] = None, game: str | None = None, best: bool = False,
 ) -> Params:
     if tier not in config.FEE_TIERS:
@@ -106,10 +109,18 @@ def params(
     return Params(k=k, m=m, tier=tier, nm_pts=nm_pts, nm_reb=nm_reb, nm_ast=nm_ast, nm_3pm=nm_3pm,
                   min_streak=min_streak, max_price=max_price, stat=stat, rank_by=rank_by, hide=hide,
                   mins_ratio=mins_ratio, mins_std=mins_std, blowout=blowout, proj_margin=proj_margin,
+                  cushion=cushion, bench_min=bench_min,
                   inj=list(config.INJURY_STATUSES) if inj is None else inj, game=game, best=best)
 
 
 P = Annotated[Params, Depends(params)]
+
+
+def _flagged(b: Board, p: Params, df: pd.DataFrame) -> pd.DataFrame:
+    return add_flags(df, games=b.games, played_yesterday=b.played_yesterday, minutes_ratio=p.mins_ratio,
+                     minutes_max_std=p.mins_std, blowout_threshold=p.blowout, projection_margin=p.proj_margin,
+                     injury_statuses=p.inj, def_ranks=b.def_ranks, leaders=b.leaders, injuries=b.injuries,
+                     cushion_pct=p.cushion, bench_minutes=p.bench_min)
 
 
 def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -118,9 +129,7 @@ def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
                  near_miss={"PTS": p.nm_pts, "REB": p.nm_reb, "AST": p.nm_ast, "3PM": p.nm_3pm})
     if not len(df):
         return df, df
-    df = add_flags(df, games=b.games, played_yesterday=b.played_yesterday, minutes_ratio=p.mins_ratio,
-                   minutes_max_std=p.mins_std, blowout_threshold=p.blowout, projection_margin=p.proj_margin,
-                   injury_statuses=p.inj)
+    df = _flagged(b, p, df)
     ranked = apply_filters(filter_and_rank(df, min_streak=p.min_streak, max_price=p.max_price,
                                            stats=config.STATS, rank_by=p.rank_by), p.hide).reset_index(drop=True)
     if not len(ranked):
@@ -143,7 +152,8 @@ LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "li
               "cost", "edge_adj", "edge_raw", "p_adj", "p_raw", "streak", "streak_label", "safer", "hits", "games",
               "hit_rate", "comfort", "min_margin", "avg_margin", "near_misses", "std", "dnps_last15", "injury",
               "injury_note", "projection", "proj_margin", "flag_text", "flag_minutes", "flag_b2b", "flag_blowout",
-              "flag_projection", "flag_injury", "team_mismatch", "match_method", "dnp_rule", "market_url",
+              "flag_projection", "flag_injury", "flag_watch", "flag_matchup", "flag_cushion", "flag_bench",
+              "watch_reason", "opp_def_rank", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
               "market_slug", "game_id", "last10"]
 
 
@@ -157,9 +167,7 @@ def _row(b: Board, p: Params, slug: str) -> pd.Series:
     hit = ranked[ranked.market_slug == slug] if len(ranked) else ranked
     if not len(hit):  # leg filtered out by the current settings: score it without the filters
         df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier])
-        df = add_flags(df, games=b.games, played_yesterday=b.played_yesterday, minutes_ratio=p.mins_ratio,
-                       minutes_max_std=p.mins_std, blowout_threshold=p.blowout, projection_margin=p.proj_margin,
-                       injury_statuses=p.inj) if len(df) else df
+        df = _flagged(b, p, df) if len(df) else df
         hit = df[df.market_slug == slug] if len(df) else df
         if not len(hit):
             raise HTTPException(404, f"no leg {slug} in this refresh")
@@ -174,7 +182,7 @@ def _row(b: Board, p: Params, slug: str) -> pd.Series:
 def get_config():
     return {"stats": list(config.STATS), "fee_tiers": config.FEE_TIERS, "defaults": Params().model_dump(),
             "injury_statuses": ["Probable", "Questionable", "Day-To-Day", "Doubtful", "Out"],
-            "streak_cap": config.STREAK_CAP, "safer_streak": config.SAFER_STREAK, "simulations": {s: SIMULATIONS[s] for s in sorted(SIMULATE)}}
+            "streak_cap": config.STREAK_CAP, "matchup_top_n": config.MATCHUP_TOP_N, "teammate_top_n": config.TEAMMATE_TOP_N, "safer_streak": config.SAFER_STREAK, "simulations": {s: SIMULATIONS[s] for s in sorted(SIMULATE)}}
 
 
 @app.get("/api/default-date")
@@ -400,8 +408,17 @@ def results(source: str = "all"):
 
 # --- the built web UI ---
 
+class _Web(StaticFiles):
+    """index.html is revalidated on every load, so a reload always gets the latest build (assets are content-hashed)."""
+    async def get_response(self, path, scope):
+        r = await super().get_response(path, scope)
+        if r.media_type == "text/html":
+            r.headers["Cache-Control"] = "no-cache"
+        return r
+
+
 if (WEB / "dist" / "index.html").exists():
-    app.mount("/", StaticFiles(directory=WEB / "dist", html=True), name="web")
+    app.mount("/", _Web(directory=WEB / "dist", html=True), name="web")
 
 
 def _build_frontend() -> None:

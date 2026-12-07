@@ -1,0 +1,47 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "Player Stat Leaders - Points per game",
+  "subtitle": "NBA \u00b7 2026-27 regular season \u00b7 Atlanta Hawks players (synthetic)",
+  "panels": [
+   {
+    "key": "points",
+    "title": "Points per game",
+    "subtitle": "",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 4,
+      "name": "Dorian Pike",
+      "detail": "ATL \u00b7 20 games",
+      "value": 28.5,
+      "url": "https://statz.ai/nba/players/dorian-pike?utm_source=claude",
+      "slug": "dorian-pike",
+      "team": "ATL",
+      "games_played": 20
+     },
+     {
+      "rank": 46,
+      "name": "Cyrus Lund",
+      "detail": "ATL \u00b7 20 games",
+      "value": 19.0,
+      "url": "https://statz.ai/nba/players/cyrus-lund?utm_source=claude",
+      "slug": "cyrus-lund",
+      "team": "ATL",
+      "games_played": 20
+     }
+    ]
+   }
+  ],
+  "link": {
+   "label": "x",
+   "url": "https://statz.ai/nba/teams/x"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "(synthetic)"
+  }
+ ]
+}

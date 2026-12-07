@@ -1,0 +1,90 @@
+{
+ "isError": false,
+ "structuredContent": {
+  "title": "Team Stat Leaders - Points allowed per game (fewest first)",
+  "subtitle": "NBA \u00b7 2026-27 regular season (trimmed; ATL/SAS tie at 5 is synthetic)",
+  "panels": [
+   {
+    "key": "points_allowed",
+    "title": "Points allowed per game (fewest first)",
+    "subtitle": "",
+    "unit": "count",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "BOS",
+      "detail": "BOS \u00b7 22 games",
+      "value": 103.0,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "BOS",
+      "slug": "bos"
+     },
+     {
+      "rank": 2,
+      "name": "DET",
+      "detail": "DET \u00b7 22 games",
+      "value": 106.1,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "DET",
+      "slug": "det"
+     },
+     {
+      "rank": 2,
+      "name": "NYK",
+      "detail": "NYK \u00b7 22 games",
+      "value": 106.1,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "NYK",
+      "slug": "nyk"
+     },
+     {
+      "rank": 4,
+      "name": "MIN",
+      "detail": "MIN \u00b7 22 games",
+      "value": 106.4,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "MIN",
+      "slug": "min"
+     },
+     {
+      "rank": 5,
+      "name": "ATL",
+      "detail": "ATL \u00b7 22 games",
+      "value": 107.4,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "ATL",
+      "slug": "atl"
+     },
+     {
+      "rank": 5,
+      "name": "SAS",
+      "detail": "SAS \u00b7 22 games",
+      "value": 107.4,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "SAS",
+      "slug": "sas"
+     },
+     {
+      "rank": 7,
+      "name": "PHI",
+      "detail": "PHI \u00b7 22 games",
+      "value": 108.0,
+      "url": "https://statz.ai/nba/teams/x",
+      "abbr": "PHI",
+      "slug": "phi"
+     }
+    ]
+   }
+  ],
+  "link": {
+   "label": "x",
+   "url": "https://statz.ai/nba/teams/x"
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "(trimmed)"
+  }
+ ]
+}

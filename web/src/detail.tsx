@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { api, type BoxRow, type LegDetail, type Params } from './api'
 import { etDateTime, price, qty, shortDate, signed } from './format'
 import { team } from './teams'
-import { Button, Card, EdgeBadge, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
+import { flagExplanations, matchupNote } from './flags'
+import { Button, Card, EdgeBadge, FlagList, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
 
 const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 
@@ -20,6 +21,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
   if (!d) return <Card className="p-10 text-center text-mute">Loading leg…</Card>
 
   const l = d.leg
+  const flags = flagExplanations(l, p)
   const games = range === 'last10' ? d.games.slice(0, 10) : d.games
 
   return (
@@ -53,12 +55,17 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
           <span>Injury: <Injury status={l.injury} note={l.injury_note} />{l.injury_note ? <span className="ml-1 text-mute">— {l.injury_note.slice(0, 80)}</span> : null}</span>
           <span>If he doesn't play: <b className="text-ink">{l.dnp_rule === 'LFMP' ? 'last fair market price (LFMP)' : 'see rules'}</b></span>
           <a href={l.market_url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">Open on Polymarket US ↗</a>
-          {l.flag_text && <span className="rounded-tag bg-warn-bg px-2.5 py-0.5 text-xs font-semibold text-warn">{l.flag_text}</span>}
         </div>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-[380px_minmax(0,1fr)]">
         <div className="space-y-4">
+          <Card title="Flags">
+            <div className="px-5 pb-5 text-[13px]">
+              {flags.length ? <FlagList items={flags} /> : <p className="text-mute">No flags on this leg.</p>}
+              {matchupNote(l) && <p className="mt-3 text-xs text-mute">{matchupNote(l)}</p>}
+            </div>
+          </Card>
           <Card className="p-5">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-bold">Price (YES)</span>

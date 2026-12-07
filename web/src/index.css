@@ -149,11 +149,15 @@ input[type="range"] { accent-color: var(--color-accent); }
   /* Disclosure panels (filters, advanced) fade down from their header once when opened. */
   .reveal { transition: opacity var(--settle), transform var(--settle);
     @starting-style { opacity: 0; transform: translateY(-4px); } }
+
+  /* Flag popover: grows from its trigger (scale 0.97 + fade), same settle timing. */
+  .pop { transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+    @starting-style { opacity: 0; transform: scale(0.97); } }
 }
 
 /* Reduced motion: keep the colour/brightness feedback, drop the movement. */
 @media (prefers-reduced-motion: reduce) {
-  .btn-push-face, .press, .knob, .reveal { transform: none !important; transition-property: filter, background-color, color !important; }
+  .btn-push-face, .press, .knob, .reveal, .pop { transform: none !important; transition-property: filter, background-color, color !important; }
 }
 
 /* Small loading spinner (genuinely round). Reduced motion: a static ring, the text still says what's happening. */

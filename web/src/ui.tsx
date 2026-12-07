@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
-import type { Leg } from './api'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import type { Leg, Params } from './api'
+import { FLAG_COLOR, flagExplanations, flagLevel, type Explanation } from './flags'
 import { team } from './teams'
 
 export function Card({ title, children, className = '', right }: { title?: ReactNode; children: ReactNode; className?: string; right?: ReactNode }) {
@@ -167,4 +169,85 @@ export function Streak({ l }: { l: Leg }) {
   return l.safer
     ? <span title="Safer: long hit streak at this exact line (config.SAFER_STREAK). Display only, the ranking is unchanged." className="rounded-chip bg-safer-bg px-1.5 py-0.5 font-bold text-safer">H{l.streak_label}</span>
     : <b className="text-ink">H{l.streak_label}</b>
+}
+
+export function FlagIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className={className}>
+      <path d="M3 1.5v13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M3.8 2.2h8.7l-2 3.3 2 3.3H3.8z" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function FlagList({ items }: { items: Explanation[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((x) => (
+        <li key={x.label} className="flex gap-2">
+          <FlagIcon className={`mt-0.5 shrink-0 ${FLAG_COLOR[x.tone]}`} />
+          <span><b className="text-ink">{x.label}{x.label.endsWith('?') ? '' : '.'}</b> <span className="text-ink-soft">{x.text}</span></span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** One flag icon per leg, coloured by its most serious flag; click opens the explanations. */
+export function FlagButton({ leg, p }: { leg: Leg; p: Params }) {
+  const level = flagLevel(leg)
+  const btn = useRef<HTMLButtonElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
+  const [rect, setRect] = useState<DOMRect | null>(null)
+
+  // The board can re-rank under an open popover: keep it on its row (setRect only on a move).
+  useLayoutEffect(() => {
+    if (!rect || !btn.current) return
+    const r = btn.current.getBoundingClientRect()
+    if (r.top !== rect.top || r.left !== rect.left) setRect(r)
+  })
+
+  useEffect(() => {
+    if (!rect) return
+    const close = () => setRect(null)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); btn.current?.focus() } }
+    const onDown = (e: PointerEvent) => {
+      if (!pop.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) close()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('scroll', close, true)
+      window.removeEventListener('resize', close)
+    }
+  }, [rect])
+
+  if (!level) return null
+  const items = flagExplanations(leg, p)
+  const W = 300
+  const up = rect != null && window.innerHeight - rect.bottom < 280  // not enough room below: open upward
+  const left = rect ? Math.max(8, Math.min(rect.left - 12, window.innerWidth - W - 8)) : 0
+  return (
+    <>
+      <button ref={btn} aria-label={`Flags: ${items.map((x) => x.label).join(', ')}`} aria-expanded={rect != null}
+        onClick={(e) => { e.stopPropagation(); setRect(rect ? null : e.currentTarget.getBoundingClientRect()) }}
+        onKeyDown={(e) => e.stopPropagation()}
+        className={`press flex h-7 w-7 items-center justify-center rounded-control hover:bg-raised ${FLAG_COLOR[level]}`}>
+        <FlagIcon />
+      </button>
+      {rect && createPortal(
+        <div ref={pop} role="dialog" aria-label="Flags on this leg" onClick={(e) => e.stopPropagation()}
+          className="pop fixed z-50 rounded-panel border border-line bg-card p-3 text-[13px] leading-snug shadow-card"
+          style={{ ...(up ? { bottom: window.innerHeight - rect.top + 6 } : { top: rect.bottom + 6 }), left, width: W,
+            transformOrigin: `${rect.left + rect.width / 2 - left}px ${up ? 'bottom' : 'top'}` }}>
+          <FlagList items={items} />
+        </div>,
+        document.body,
+      )}
+    </>
+  )
 }
