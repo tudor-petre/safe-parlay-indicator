@@ -40,10 +40,10 @@ BENCH_MINUTES = 24.0  # bench (low minutes): window average minutes below this
 
 # Watchlist: (player name as Polymarket lists him, stat or "all", reason shown in the flag popover). Display only.
 WATCHLIST = [
-    ("Josh Giddey", "all", "On your watchlist: all his props."),
-    ("Bam Adebayo", "all", "On your watchlist: all his props."),
-    ("Domantas Sabonis", "all", "On your watchlist: all his props."),
-    ("Kevin Durant", "REB", "On your watchlist: his rebounds props."),
+    ("Josh Giddey", "all", "busted parlays"),
+    ("Bam Adebayo", "all", "busted parlays"),
+    ("Domantas Sabonis", "all", "busted parlays"),
+    ("Kevin Durant", "REB", "busted rebound legs"),
 ]
 
 # Order book for the leg opened in the detail panel (Polymarket gateway: ~11 calls per burst, then 429 with Retry-After ~10 s)

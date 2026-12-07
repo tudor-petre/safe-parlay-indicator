@@ -163,7 +163,7 @@ def test_new_flags_in_add_flags():
     assert a.teammates_out == ["Dorian Pike"] and a.opp_def_rank == 5
     # row 1: Durant REB line 4 vs BOS: matchup n/a, avg 5 >= 4.4, watchlisted for REB, Questionable
     assert (d.flag_matchup, d.flag_cushion, d.flag_bench, d.flag_watch, d.flag_injury) == (False, False, False, True, True)
-    assert "rebounds" in d.watch_reason
+    assert d.watch_reason == "busted rebound legs"
     assert a.flag_text.startswith("injury, tough matchup, thin cushion, bench")
 
 

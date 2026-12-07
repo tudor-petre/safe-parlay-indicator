@@ -26,7 +26,8 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
   Saved fixtures are for tests only.
 - **Price = best ask for YES** (what it would actually cost to buy), not the mid or last trade.
   Show the spread too.
-- **Injury status is always shown** for every row and is not a toggle.
+- **Injury status is always shown** and is not a toggle: through the injury flag (red, with the
+  greyed Out row) on the board, its popover, and the leg detail, not a board column.
 
 ## Data sources (verify in prompt 1 before relying on these)
 
