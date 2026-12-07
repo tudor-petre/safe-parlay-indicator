@@ -408,8 +408,17 @@ def results(source: str = "all"):
 
 # --- the built web UI ---
 
+class _Web(StaticFiles):
+    """index.html is revalidated on every load, so a reload always gets the latest build (assets are content-hashed)."""
+    async def get_response(self, path, scope):
+        r = await super().get_response(path, scope)
+        if r.media_type == "text/html":
+            r.headers["Cache-Control"] = "no-cache"
+        return r
+
+
 if (WEB / "dist" / "index.html").exists():
-    app.mount("/", StaticFiles(directory=WEB / "dist", html=True), name="web")
+    app.mount("/", _Web(directory=WEB / "dist", html=True), name="web")
 
 
 def _build_frontend() -> None:
