@@ -15,7 +15,7 @@ import spi.picks as pk
 from spi.board import Board
 from spi.models import Injury, Match, StatzPlayer
 from spi.sources.polymarket import parse_book, parse_event
-from spi.sources.statz import parse_game_log, parse_games, parse_team_grid
+from spi.sources.statz import parse_game_log, parse_games, parse_team_grid, parse_team_ranks
 
 FX = Path(__file__).parent / "fixtures"
 EVENT = json.loads((FX / "polymarket/event_nba-phi-atl-2026-12-04_trimmed.json").read_text())["event"]
@@ -41,7 +41,8 @@ def fake_board(day, simulate=frozenset()):
               prop_count=3, skipped=skipped, matches=matches,
               logs={"marcus-hale": parse_game_log(sc("game_log_marcus_hale")), "dorian-pike": parse_game_log(sc("game_log_dorian_pike"))},
               grids={"PHI": parse_team_grid(sc("team_game_by_game_phi_minutes"), "PHI")},
-              injuries={"ATL": [Injury(name="Dorian Pike", slug="dorian-pike", team="ATL", status="Out", return_date=None, note="ankle")]},
+              injuries={"ATL": [Injury(name="Dorian Pike", slug="dorian-pike", team="ATL", status="Out", return_date=None, note="ankle")], "PHI": []},
+              def_ranks=parse_team_ranks(sc("team_leaders_points_allowed")), leaders={"PHI": ["marcus-hale"], "ATL": ["dorian-pike", "cyrus-lund"]},
               games=parse_games(sc("games_2026-12-04")), played_yesterday=set())
     return b
 
@@ -84,7 +85,19 @@ def test_legs_default_filters_rank_and_out_last(client):
     assert out["featured"]["market_slug"] == "emb6"  # Out players are never featured
     leg = out["legs"][0]
     assert leg["streak_label"] == "16" and leg["fee"] == pytest.approx(0.11 * 0.9 * 0.1)
-    assert leg["last10"] == [True] * 10 and leg["flag_text"] == "proj<line?"  # no Statz projection: unknown
+    assert leg["last10"] == [True] * 10 and leg["flag_text"] == "tough matchup, proj<line?"  # ATL 5th in points allowed; no projection: unknown
+    assert (leg["flag_matchup"], leg["opp_def_rank"], leg["flag_watch"], leg["teammates_out"]) == (True, 5, False, [])
+
+
+def test_new_flag_sources_failing_show_question_marks(client, monkeypatch):
+    def partial(day, simulate=frozenset()):
+        b = fake_board(day)
+        b.def_ranks, b.leaders = None, {}  # points-allowed and scoring-leaders calls failed
+        return b
+    monkeypatch.setattr(api, "build_board", partial)
+    leg = client.get(f"/api/boards/{new(client)['id']}/legs").json()["legs"][0]
+    assert leg["flag_text"] == "injury?, tough matchup?, proj<line?"
+    assert leg["flag_matchup"] is None and leg["flag_injury"] is None and leg["p_adj"] is not None
 
 
 def test_legs_pill_and_game_filters(client):

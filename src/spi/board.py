@@ -35,6 +35,8 @@ class Board:
     projections: dict[str, list[Projection]] = field(default_factory=dict)
     games: list[Game] | None = None  # the slate's games (win probabilities); None if the call failed
     played_yesterday: set[str] | None = None  # teams with a game the day before; None if unknown
+    def_ranks: dict[str, int] | None = None  # team -> rank in fewest points allowed; None if the call failed
+    leaders: dict[str, list[str]] = field(default_factory=dict)  # team -> top scorers' slugs (usage stand-in)
     books: dict[str, dict | str] = field(default_factory=dict)  # order books of legs opened in the detail panel, this refresh only
 
     def score(self, *, k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN,
@@ -80,6 +82,8 @@ def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, 
             "stat": p.stat, "line": p.line, "ask": p.yes_best_ask, "bid": p.yes_best_bid, "spread": p.spread,
             **prop_metrics(xs, p.line, p.yes_best_ask, p.stat, k=k, m=m, theta=theta,
                            near_miss=near_miss, cap=config.STREAK_CAP, safer=config.SAFER_STREAK),
+            "avg_stat": sum(xs) / len(xs) if xs else None,
+            "avg_minutes": sum(g.minutes for g in played) / len(played) if played else None,
             "recent": xs, "recent_minutes": [g.minutes for g in played], "recent_dates": [g.date for g in played],
             "dnps_last15": grid.dnp_count(slug) if grid else None,
             "injury": injury.status if injury else "Healthy",
@@ -119,12 +123,18 @@ async def _fetch_stats(day: date, props, b: Board) -> None:
         injuries = await s.injuries(teams)
         projections = await s.projections(day, teams)
         schedule = await s.schedules([day, day - timedelta(days=1)])
+        leaders = await s.scoring_leaders(teams)
+        try:
+            b.def_ranks = await s.points_allowed_ranks()
+        except Exception as e:  # only the matchup flag needs it: it shows "?"
+            b.errors["points allowed ranks"] = _err_text(e)
     today, yesterday = schedule[day.isoformat()], schedule[(day - timedelta(days=1)).isoformat()]
     b.games = None if isinstance(today, str) else today
     b.played_yesterday = None if isinstance(yesterday, str) else teams_that_played(yesterday)
-    b.errors = {**_errs("schedule", schedule), **_errs("team roster", grids), **_errs("search", searched), **_errs("game log", logs),
+    b.errors |= {**_errs("scoring leaders", leaders), **_errs("schedule", schedule), **_errs("team roster", grids), **_errs("search", searched), **_errs("game log", logs),
                 **_errs("injuries", injuries), **_errs("projections", projections)}
     b.logs, b.grids, b.injuries, b.projections = _ok(logs), _ok(grids), _ok(injuries), _ok(projections)
+    b.leaders = _ok(leaders)
     b.matches = confirm_teams(matched, {slug: log.team for slug, log in b.logs.items()})
 
 
