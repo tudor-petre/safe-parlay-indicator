@@ -63,6 +63,20 @@ export type Leg = {
   projection: number | null
   proj_margin: number | null
   flag_text: string
+  flag_injury: boolean | null
+  flag_watch: boolean
+  flag_matchup: boolean | null
+  flag_cushion: boolean | null
+  flag_bench: boolean | null
+  flag_minutes: boolean | null
+  flag_b2b: boolean | null
+  flag_blowout: boolean | null
+  flag_projection: boolean | null
+  watch_reason: string | null
+  opp_def_rank: number | null
+  teammates_out: string[] | null
+  avg_stat: number | null
+  avg_minutes: number | null
   team_mismatch: boolean
   match_method: string
   dnp_rule: string
@@ -135,6 +149,8 @@ export type Params = {
   mins_std: number
   blowout: number
   proj_margin: number
+  cushion: number
+  bench_min: number
   inj: string[]
   game: string | null
   best: boolean
