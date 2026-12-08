@@ -5,6 +5,7 @@ that fetch, so changing k, m, the fee tier or near-miss tolerances never refetch
 """
 
 import asyncio
+import logging
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -18,6 +19,9 @@ from spi.filters import teams_that_played
 from spi.models import Game, GameLog, Injury, Match, Projection, Skipped, TeamGrid, Unmatched
 from spi.sources.polymarket import fetch_book, fetch_nba_props
 from spi.sources.statz import Statz
+
+log = logging.getLogger("spi.board")
+UNKNOWN = "Unknown"  # injury status when the team's injury report failed to load
 
 @dataclass
 class Board:
@@ -86,7 +90,8 @@ def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, 
             "avg_minutes": sum(g.minutes for g in played) / len(played) if played else None,
             "recent": xs, "recent_minutes": [g.minutes for g in played], "recent_dates": [g.date for g in played],
             "dnps_last15": grid.dnp_count(slug) if grid else None,
-            "injury": injury.status if injury else "Healthy",
+            "injury": injury.status if injury else (  # no entry: Healthy only if his team's report was read
+                "Healthy" if {p.team, mt.player.team} & injuries.keys() else UNKNOWN),
             "injury_note": injury.note if injury else "",
             "projection": projected,
             "proj_margin": projected - p.line if projected is not None else None,
@@ -136,6 +141,33 @@ async def _fetch_stats(day: date, props, b: Board) -> None:
     b.logs, b.grids, b.injuries, b.projections = _ok(logs), _ok(grids), _ok(injuries), _ok(projections)
     b.leaders = _ok(leaders)
     b.matches = confirm_teams(matched, {slug: log.team for slug, log in b.logs.items()})
+
+
+def error_effects(errors: dict[str, str], matches: list[Match], day: date) -> dict[str, str]:
+    """Pure: for each Statz error key ("<what> <key>"), what it leaves out or unknown ("?") on the board."""
+    by_team = Counter(mt.prop.team for mt in matches)
+    by_slug = Counter(mt.player.slug for mt in matches)
+    out = {}
+    for k in errors:
+        what = next((w for w in _EFFECTS if k == w or k.startswith(w + " ")), None)
+        key = k[len(what) + 1:] if what else ""
+        legs = f"{by_team[key]} {key} legs"
+        out[k] = {
+            "points allowed ranks": "matchup flag ? on every leg",
+            "game log": f"{by_slug[key]} props of {key} left off the board",
+            "team roster": f"{key} names matched by search only; DNPs (last 15) ? on {legs}",
+            "search": f"{key}'s props unmatched, not on the board",
+            "injuries": f"injury report not read for {key}: injury Unknown, injury flag ? on {legs}",
+            "projections": f"projection flag ? on {legs}",
+            "scoring leaders": f"teammates-out flag ? on {legs}",
+            "schedule": ("blowout flag ? on every leg; game list missing" if key == day.isoformat()
+                         else "back-to-back flag ? on every leg"),
+        }.get(what, "effect not mapped")
+    return out
+
+
+_EFFECTS = ("points allowed ranks", "game log", "team roster", "search", "injuries", "projections",
+            "scoring leaders", "schedule")
 
 
 def filter_and_rank(df: pd.DataFrame, *, min_streak: int, max_price: float, stats, rank_by: str) -> pd.DataFrame:
@@ -204,6 +236,9 @@ def build_board(day: date, simulate: frozenset[str] = frozenset()) -> Board:
             if isinstance(e, (KeyboardInterrupt, SystemExit)):
                 raise
             b.sources["Statz"] = _err_text(e)
+            log.warning("Statz down for %s: %s", day, b.sources["Statz"])
+        for k, effect in error_effects(b.errors, b.matches, day).items():
+            log.warning("Statz call failed [%s] %s -> %s", k, b.errors[k], effect)
     if "out_player" in simulate:
         _simulate_out(b)
     return b

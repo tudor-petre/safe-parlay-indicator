@@ -115,6 +115,7 @@ const INJ: Record<string, string> = {
   'Day-To-Day': 'text-warn',
   Doubtful: 'text-caution',
   Out: 'text-bad',
+  Unknown: 'text-mute italic',
 }
 
 export function Injury({ status, note }: { status: string; note?: string }) {
@@ -125,7 +126,7 @@ export function Injury({ status, note }: { status: string; note?: string }) {
   )
 }
 
-export function Chip({ children, tone = 'mute' }: { children: ReactNode; tone?: 'mute' | 'warn' | 'bad' | 'good' | 'accent' }) {
+export function Chip({ children, tone = 'mute', title }: { children: ReactNode; tone?: 'mute' | 'warn' | 'bad' | 'good' | 'accent'; title?: string }) {
   const tones = {
     mute: 'bg-subtle text-mute',
     warn: 'bg-warn-bg text-warn',
@@ -133,7 +134,7 @@ export function Chip({ children, tone = 'mute' }: { children: ReactNode; tone?: 
     good: 'bg-good-bg text-good',
     accent: 'bg-accent-bg text-accent',
   }
-  return <span className={`inline-flex items-center gap-1 rounded-tag px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>
+  return <span title={title} className={`inline-flex items-center gap-1 rounded-tag px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}${title ? ' cursor-help' : ''}`}>{children}</span>
 }
 
 /** primary: pushable 3D button (face on a darker edge) for main actions; ghost: flat secondary button.

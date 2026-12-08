@@ -52,7 +52,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-mute">
           <span>🗓 {etDateTime(l.tip_off)} ET</span>
-          <span>Injury: <Injury status={l.injury} note={l.injury_note} />{l.injury_note ? <span className="ml-1 text-mute">— {l.injury_note.slice(0, 80)}</span> : null}</span>
+          <span>Injury: <Injury status={l.injury} note={l.injury_note} />{l.injury_note ? <span className="ml-1 text-mute">— {l.injury_note.slice(0, 80)}</span> : null}{l.injury === 'Unknown' ? <span className="ml-1 text-mute">— {l.team}'s injury report didn't load this refresh</span> : null}</span>
           <span>If he doesn't play: <b className="text-ink">{l.dnp_rule === 'LFMP' ? 'last fair market price (LFMP)' : 'see rules'}</b></span>
           <a href={l.market_url} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">Open on Polymarket US ↗</a>
         </div>

@@ -147,7 +147,8 @@ def test_teammates_out():
     assert fl.teammates_out("cyrus-lund", "ATL", leaders, {}) is None  # injuries call failed
 
 
-@pytest.mark.parametrize("own, mates, flag", [(True, None, True), (False, ["X"], True), (False, [], False), (False, None, None)])
+@pytest.mark.parametrize("own, mates, flag", [(True, None, True), (False, ["X"], True), (False, [], False), (False, None, None),
+                                             (None, [], None), (None, ["X"], True), (None, None, None)])
 def test_injury_or_teammate(own, mates, flag):
     assert fl.injury_or_teammate(own, mates) is flag
 

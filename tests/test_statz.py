@@ -100,3 +100,13 @@ def test_new_flag_calls_fail_per_team_or_raise_once():
     assert s._session.calls[0] == ("get_player_stat_leaders", {"stat": "points", "team": "ATL", "limit": 2, "min_games": 5})
     with pytest.raises(sz.StatzError):
         asyncio.run(s.points_allowed_ranks())  # board.py records it and the matchup flag shows "?"
+
+
+def test_transport_errors_keep_the_tool_and_arguments():
+    class Hangs:
+        async def call_tool(self, tool, args):
+            raise TimeoutError("read timed out")
+    s = sz.Statz()
+    s._session = Hangs()
+    out = asyncio.run(s.injuries(["PHI"]))
+    assert out["PHI"] == "StatzError: get_injuries({'team': 'PHI'}): TimeoutError: read timed out"

@@ -276,7 +276,7 @@ export function SkippedTab({ board }: { board: BoardSummary | null }) {
       {errs.length > 0 && (
         <section>
           <h3 className="mb-2 font-bold text-warn">Statz errors ({errs.length})</h3>
-          <ul className="space-y-1">{errs.map(([what, e]) => <li key={what} className="border-t border-line-soft py-1.5"><b>{what}</b>: <span className="text-mute">{e}</span></li>)}</ul>
+          <ul className="space-y-1">{errs.map(([what, e]) => <li key={what} className="border-t border-line-soft py-1.5"><b>{what}</b>: <span className="text-mute">{e}</span><div className="text-warn">→ {board.statz_effects[what]}</div></li>)}</ul>
         </section>
       )}
     </div>
