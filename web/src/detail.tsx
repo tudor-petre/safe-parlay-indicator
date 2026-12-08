@@ -78,7 +78,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
             </div>
             <div className="mt-2 flex items-center justify-between rounded-panel bg-raised px-3 py-2">
               <span className="text-sm text-mute">Cost per contract (best ask + fee)</span>
-              <span className="font-bold">{price(l.cost, 3)}</span>
+              <span className="font-bold">{price(l.cost, 4)}</span>
             </div>
             <VenueCompare l={l} />
           </Card>
@@ -265,38 +265,36 @@ function BoxScore({ games, stat, teamAbbr }: { games: BoxRow[]; stat: keyof type
 }
 
 const CHEAPER: Record<string, string> = { kalshi: 'Cheaper on Kalshi', polymarket: 'Cheaper on Polymarket', same: 'Same price' }
-const usd = (x: number | null, digits: number) => (x == null ? '?' : `$${x.toFixed(digits)}`)  // Polymarket cents, Kalshi centicents
-
-/** Polymarket vs Kalshi for the same bet: the same whole number of contracts bought with the stake on each venue,
- *  each venue's fee rounded its own way (Polymarket: order fee to the cent; Kalshi: fee + cost up to $0.0001).
- *  "Same price" when the gap is within that rounding. Display only: edge stays on Polymarket. */
+/** Polymarket vs Kalshi for the same bet: the unrounded all-in price of one contract on each venue (ask + fee).
+ *  The Polymarket number is the cost per contract above, the one edge uses. "Same price" under $0.001 apart.
+ *  Display only: edge stays on Polymarket. */
 function VenueCompare({ l }: { l: Leg }) {
-  const allIn = (ask: number | null, fee: number | null) => ask == null || fee == null ? '?' : `${price(ask)} + ${price(fee, 3)} = ${price(ask + fee, 3)}`
   const matched = l.kalshi_status === 'matched'
+  const row = (venue: string, ask: number | null, unit: number | null, digits: number) => (
+    <>
+      <span className="text-mute">{venue}</span>
+      <span className="text-right">{ask == null || unit == null ? '?' : <>{price(ask)} + fee {(unit - ask).toFixed(digits)} = <b>${unit.toFixed(digits)}</b></>}</span>
+    </>
+  )
   return (
     <div className="mt-3 border-t border-line-soft pt-3 text-sm">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-semibold">vs Kalshi</span>
-        {l.cheaper_on && <span className="inline-flex items-center gap-2 text-xs text-mute">{CHEAPER[l.cheaper_on]} <CheaperBadge on={l.cheaper_on} /></span>}
+        <span className="font-semibold">vs Kalshi <span className="font-normal text-mute">· one contract, fees included</span></span>
+        {l.cheaper_on && <span className="inline-flex items-center gap-2 text-xs text-mute">{CHEAPER[l.cheaper_on]} <CheaperBadge on={l.cheaper_on} poly={l.poly_unit} kalshi={l.kalshi_unit} /></span>}
       </div>
       {!matched ? (
         <p className="text-mute">{l.kalshi_status === '?' ? "Kalshi: ? (didn't load)" : 'Kalshi: no matching market'}</p>
       ) : (
         <>
-          {l.stake_contracts == null ? <p className="text-mute">A ${l.stake} stake doesn't buy one contract.</p> : (
-            <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 tabular-nums">
-              <span className="col-span-2 text-xs text-mute">${l.stake} stake → {l.stake_contracts} contracts on each venue, fees included</span>
-              <span className="text-mute">Polymarket</span><span className="text-right font-semibold">{usd(l.stake_polymarket, 2)}</span>
-              <span className="text-mute">Kalshi</span><span className="text-right font-semibold">{usd(l.stake_kalshi, 4)}</span>
-            </div>
-          )}
-          <div className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-mute tabular-nums">
-            <span>Per contract</span><span className="text-right">Polymarket {allIn(l.ask, l.fee)} · Kalshi {allIn(l.kalshi_ask, l.kalshi_fee)}</span>
+          <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 tabular-nums">
+            {row('Polymarket', l.ask, l.poly_unit, 4)}
+            {row('Kalshi', l.kalshi_ask, l.kalshi_unit, 4)}
           </div>
           <p className="mt-2 text-xs text-mute">
-            "Same price" within rounding (Polymarket rounds the order's fee to the cent, Kalshi rounds up to $0.0001).
-            Kalshi bid {price(l.kalshi_bid)} · {l.kalshi_ticker}. Settles a little differently: an inactive player settles at
-            {l.kalshi_dnp_rule === 'fair price' ? ' a fair price' : ' an unverified price'}, and stat corrections before expiry count. Edge uses Polymarket only.
+            Unrounded fees per contract (each venue rounds an order's fee: Polymarket to the cent, Kalshi up to $0.0001).
+            "Same price" when under $0.001 apart. Kalshi bid {price(l.kalshi_bid)} · {l.kalshi_ticker}. Settles a little differently: an inactive
+            player settles at{l.kalshi_dnp_rule === 'fair price' ? ' a fair price' : ' an unverified price'}, and stat corrections before
+            expiry count. Edge uses Polymarket only.
           </p>
         </>
       )}

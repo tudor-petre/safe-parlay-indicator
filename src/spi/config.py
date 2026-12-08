@@ -25,7 +25,6 @@ FEE_TIER = "Tier 1 (< $10k 30-day volume)"  # the user's tier
 # --- UI defaults (SPEC.md "Filters") ---
 MIN_STREAK = 15
 MAX_PRICE = 0.95  # applies to the ask alone
-STAKE = 10.0  # $ per leg for the Polymarket vs Kalshi order comparison (display only)
 
 # --- optional filters (SPEC.md "Filters"); toggles default off ---
 MINUTES_RATIO = 0.85  # unstable if last-5 avg minutes < this x window avg

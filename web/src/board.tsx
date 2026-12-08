@@ -186,7 +186,6 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
         <div className="reveal grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
           <Slider label="Min streak (games)" value={p.min_streak} min={1} max={cfg.streak_cap} step={1} fmt={(v) => String(v)} onChange={(v) => set({ min_streak: v })} />
           <Slider label="Max price (ask)" value={p.max_price} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ max_price: v })} />
-          <Slider label="Stake for the Kalshi comparison" value={p.stake} min={1} max={200} step={1} fmt={(v) => `$${v}`} onChange={(v) => set({ stake: v })} />
           <div className="flex items-center gap-3">
             <span className="text-mute">Rank by</span>
             <Pills options={[{ id: 'edge_adj', label: 'Edge (adj)' }, { id: 'edge_raw', label: 'Edge (raw)' }]} value={p.rank_by} onChange={(v) => set({ rank_by: v })} />
@@ -305,7 +304,7 @@ export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }:
             <th className="px-1.5 text-center font-normal">Last 10</th>
             <th className="px-1.5 text-center font-normal" aria-sort={sort === 'off' ? 'none' : sort === 'asc' ? 'ascending' : 'descending'}>
               <button onClick={() => setSort(nextSort[sort])} className={`press inline-flex items-center gap-1 ${sort !== 'off' ? 'text-accent' : 'hover:text-ink'}`}
-                title={`Cheaper venue for your $${p.stake} stake, fees included. Click to sort: Kalshi first, Polymarket first, then back to edge order.`}>
+                title="Cheaper venue for one contract, fees included (hover a badge for both prices). Click to sort: Kalshi first, Polymarket first, then back to edge order.">
                 Cheaper <span aria-hidden>{sort === 'asc' ? '▲' : sort === 'desc' ? '▼' : '↕'}</span>
               </button>
             </th>
@@ -335,7 +334,7 @@ export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }:
               <td className="px-1.5 text-center" title={costTip(l)}><EdgeBadge edge={l.edge_adj} /></td>
               <td className="px-1.5 text-center font-semibold"><Streak l={l} /></td>
               <td className="px-1.5 text-center"><HitSquares hits={l.last10} size={13} /></td>
-              <td className="px-1.5 text-center"><CheaperBadge on={l.cheaper_on} /></td>
+              <td className="px-1.5 text-center"><CheaperBadge on={l.cheaper_on} poly={l.poly_unit} kalshi={l.kalshi_unit} /></td>
             </tr>
           ))}
         </tbody>

@@ -55,9 +55,10 @@ def fair_multiplier(legs: Iterable[Mapping]) -> float | None:
 
 
 def implied_price(legs: list[Mapping], col: str) -> dict:
-    """Implied combo price on one venue = product of each leg's all-in price (`col`: ask + fee), and its
-    multiplier 1 / price. Only when every leg has a price there; else None and how many legs are missing.
-    Not a quote: real combo prices (Polymarket multiplier, Kalshi RFQ) differ."""
+    """Implied combo price per $1 payout on one venue = product of each leg's all-in price for one contract
+    (`col`: poly_unit / kalshi_unit, ask + fee with the venue's rounding), and its multiplier 1 / price. Only when
+    every leg has a price there; else None and how many legs are missing. Not a quote: real combo prices
+    (Polymarket multiplier, Kalshi RFQ) differ."""
     xs = [_p(l.get(col)) for l in legs]
     missing = sum(x is None for x in xs)
     price = math.prod(xs) if xs and not missing else None
@@ -79,7 +80,7 @@ def check(legs: list[Mapping], multiplier: float | None) -> dict:
     return {"p_all": p, "fair_multiplier": fair_multiplier(legs),
             "ev_per_dollar": p * multiplier - 1 if p is not None and multiplier else None,
             "same_game": same_game(legs), "missing_p": sum(_p(l.get("p_adj")) is None for l in legs),
-            "venues": {"polymarket": implied_price(legs, "cost"), "kalshi": implied_price(legs, "kalshi_cost")},
+            "venues": {"polymarket": implied_price(legs, "poly_unit"), "kalshi": implied_price(legs, "kalshi_unit")},
             "kalshi_combo": kalshi_combo(legs)}
 
 
