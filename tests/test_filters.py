@@ -173,3 +173,9 @@ def test_new_flags_unknown_show_question_mark_and_never_hide():
     df = flags(df, def_ranks=None, leaders={}, injuries={}, played_yesterday=set())
     assert df.flag_text[0] == "injury?, tough matchup?, thin cushion?, bench?, proj<line"
     assert len(fl.apply_filters(df, ["matchup", "cushion", "bench"])) == 2
+
+
+@pytest.mark.parametrize("name", ["Immanuel Quickley", "Yaxel Lendeborg", "IMMANUEL QUICKLEY"])
+def test_new_watchlist_names_fire_on_every_stat(name):
+    from spi import config
+    assert all(fl.watch_reason(name, s, config.WATCHLIST) == "busted parlays" for s in config.STATS)
