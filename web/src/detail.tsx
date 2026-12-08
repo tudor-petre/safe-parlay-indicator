@@ -3,7 +3,7 @@ import { api, type BoxRow, type Leg, type LegDetail, type Params } from './api'
 import { etDateTime, price, qty, shortDate, signed } from './format'
 import { team } from './teams'
 import { flagExplanations, matchupNote } from './flags'
-import { Button, Card, Chip, EdgeBadge, FlagList, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
+import { Button, Card, CheaperBadge, EdgeBadge, FlagList, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
 
 const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 
@@ -277,7 +277,7 @@ function VenueCompare({ l }: { l: Leg }) {
     <div className="mt-3 border-t border-line-soft pt-3 text-sm">
       <div className="mb-2 flex items-center justify-between">
         <span className="font-semibold">vs Kalshi</span>
-        {l.cheaper_on && <Chip tone={l.cheaper_on === 'kalshi' ? 'accent' : 'mute'}>{CHEAPER[l.cheaper_on]}</Chip>}
+        {l.cheaper_on && <span className="inline-flex items-center gap-2 text-xs text-mute">{CHEAPER[l.cheaper_on]} <CheaperBadge on={l.cheaper_on} /></span>}
       </div>
       {!matched ? (
         <p className="text-mute">{l.kalshi_status === '?' ? "Kalshi: ? (didn't load)" : 'Kalshi: no matching market'}</p>

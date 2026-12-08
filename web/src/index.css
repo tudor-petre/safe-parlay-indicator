@@ -60,6 +60,13 @@
   --color-chart-under-bg: #161a40;
   --color-mark: #ffb300;            /* the line, on charts */
 
+  /* venue comparison ("Cheaper" column). Kalshi is an emerald on a deep teal, bluer than hit/good green
+     (#3fd065 / #46d46c) and shown as an outlined pill, never a filled square, so it can't read as "hit". */
+  --color-poly: #6aa8ff;
+  --color-poly-bg: #10223f;
+  --color-kalshi: #19c39a;
+  --color-kalshi-bg: #06261f;
+
   /* safer legs (streak >= config.SAFER_STREAK): a cyan edge, distinct from best (green) and accent (indigo) */
   --color-safer: #22d3ee;
   --color-safer-bg: #0a2a30;

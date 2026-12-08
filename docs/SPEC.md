@@ -129,7 +129,9 @@ as `name?` and never hides a leg.
   "Advanced": k, m, near-miss tolerances, fee tier) and a ranked table: rank, player + team badge
   (team vs opp, tip-off), a tick box (for the combo checker and tracker), leg, best ask, edge (adj) as a coloured
   badge, edge (raw), streak (H21),
-  last 10 games as hit/miss squares, hits/games, comfort, injury, flags. Out rows greyed at the bottom.
+  last 10 games as hit/miss squares, hits/games, injury, flags, and **Cheaper** (POLY / KALSHI / SAME / ?, for the
+  stake; a click on its header sorts the view by it, `#` keeps the edge rank). Comfort is in the leg detail.
+  Out rows greyed at the bottom.
 - Row click → **leg detail**: header (player, matchup, line, edge, tip-off, injury and note, DNP rule,
   market link), price (best ask, bid, fee, cost),
   order depth from `/book`, a chart of

@@ -204,7 +204,8 @@ for using Statz within its terms.
 | Last 10 | Last 10 games played: green H = at or above the line, red M = below (oldest left) |
 | Hits/Games | Games at or above the line / games played this season (max 30) |
 | p adj % | Hit rate shrunk toward a skeptical prior: (h + k·m′)/(n + k), m′ = min(0.80, h/n), k = 10 |
-| Comfort | 0–100: average margin over the streak in standard deviations, 100·min(avg/std, 2)/2. Display only |
+| Cheaper | Which venue is cheaper for your stake, fees included: **POLY** (blue), **KALSHI** (emerald outline), **SAME** (grey, within fee rounding), **?** (no Kalshi market, or Kalshi didn't load). Click the header to sort (Kalshi first, Polymarket first, back to edge order); `#` keeps the edge rank |
+| Comfort | Now in the leg detail only: 0–100, average margin over the streak in standard deviations, 100·min(avg/std, 2)/2. Display only |
 | Injury | Statz injury report (Healthy = not listed). Out players are greyed and moved to the bottom |
 | Flags | minutes (unstable minutes), B2B (team played the day before), blowout (a side ≥ 80% to win), proj<line (Statz projection < line + 1), injury, team? (Polymarket and Statz disagree on his team). `name?` = no data to tell |
 
