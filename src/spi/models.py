@@ -152,3 +152,23 @@ class LiveStat(BaseModel):
     ast: int
     fg3m: int
     minutes: float | None = None
+
+
+# --- Kalshi (price comparison, display only) ---
+
+
+class KalshiProp(BaseModel):
+    """One Kalshi YES market: player records at least `line` of `stat`. Never feeds p or edge."""
+    ticker: str  # e.g. KXNBAPTS-26DEC08BOSATL-ATLJDOE7-20
+    event_ticker: str  # e.g. KXNBAPTS-26DEC08BOSATL (also the key for combo support)
+    player_name: str
+    team: str  # NBA-standard abbreviation
+    opponent: str
+    game_date: date  # from the event ticker
+    stat: Stat
+    line: int
+    yes_ask: float
+    yes_bid: float | None
+    ask_size: float | None
+    fee_multiplier: float
+    dnp_rule: str  # "fair price" (inactive / never takes the court) or "UNKNOWN"

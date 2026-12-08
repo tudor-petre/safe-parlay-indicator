@@ -156,6 +156,11 @@ the old folder; the app no longer reads it.
 |---|---|---|
 | Polymarket US public market-data API | Props, best bid/ask, order books | Public, no key. Rate-limited to about 11 requests per burst, then a 10 s wait |
 | Statz NBA MCP server (`https://statz.ai/nba/mcp`) | Game logs, injuries, games, win chances, projections | Free, no key |
+| Kalshi public market-data API | The same props' prices, for comparison only (never in edge) | Public, no key |
+
+**Kalshi terms:** Kalshi's Developer Agreement limits its API to helping a Kalshi member with their own
+Kalshi trading, and bars sharing its data and "benchmarking or competitive purposes". Only use the Kalshi
+comparison if you're a Kalshi member deciding your own trades there; you accept the risk to your account.
 
 **Statz terms:** Statz's terms don't mention the MCP endpoint and forbid "automated bots or
 scripts". Written confirmation from Statz is pending. If you run this tool, you are responsible
@@ -210,6 +215,7 @@ Click a row to open it.
 | Item | Meaning |
 |---|---|
 | Price (YES) | Best ask, bid, spread, fee, cost (best ask + fee), and a note if the ask has moved since the refresh |
+| vs Kalshi | The same bet's all-in price on Kalshi and a "Cheaper on …" tag. Edge still uses Polymarket only |
 | Order depth | Live YES order book: contracts offered at each ask, and bids |
 | Stat vs the line | Chart of (stat − line) per game played: green above the line, purple below |
 | p raw | Hit rate over the active streak, so 100% for every streak leg |

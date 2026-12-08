@@ -77,12 +77,32 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, date, stats }: {
                 {check.same_game.length > 0 && (
                   <p className="mt-1 text-xs text-warn">Same game: {check.same_game.map((g) => g.split(':')[1].replace('-', ' / ')).join(', ')}. Those legs are correlated, so the fair multiplier is approximate.</p>
                 )}
+                <Venues c={check} n={picked.length} />
               </>
             )}
           </div>
         )}
       </div>
     </Card>
+  )
+}
+
+/** Implied combo price per venue (product of each leg's ask + fee) and Kalshi combo support. Display only. */
+function Venues({ c, n }: { c: Check; n: number }) {
+  const show = (v: Check['venues']['kalshi'], venue: string) => v.price != null
+    ? `${price(v.price, 3)} (${v.multiplier?.toFixed(2)}x)`
+    : v.missing === n ? '?' : `${v.missing} leg${v.missing > 1 ? 's' : ''} not on ${venue}`
+  return (
+    <div className="mt-3 rounded-panel bg-raised px-3 py-2 text-xs">
+      <div className="mb-1 font-semibold text-ink-soft">Implied combo price (product of ask + fee)</div>
+      <div className="grid grid-cols-2 gap-x-3 tabular-nums">
+        <span className="text-mute">Polymarket</span><span className="text-right">{show(c.venues.polymarket, 'Polymarket')}</span>
+        <span className="text-mute">Kalshi</span><span className="text-right">{show(c.venues.kalshi, 'Kalshi')}</span>
+        <span className="text-mute">Kalshi combo</span>
+        <span className={`text-right ${c.kalshi_combo === 'supported' ? 'text-good' : c.kalshi_combo === 'not offered' ? 'text-warn' : 'text-mute'}`}>{c.kalshi_combo}</span>
+      </div>
+      <p className="mt-1 text-mute">Not a quote: each venue prices combos itself (Polymarket's multiplier, Kalshi's RFQ).</p>
+    </div>
   )
 }
 

@@ -44,6 +44,22 @@ def taker_fee(ask: float, theta: float) -> float:
     return theta * ask * (1 - ask)
 
 
+def kalshi_fee(ask: float, multiplier: float = 1.0) -> float:
+    """Kalshi taker fee per contract, 0.07 * multiplier * p * (1 - p), unrounded (Kalshi rounds per fill).
+    Display only: Kalshi never feeds edge."""
+    return 0.07 * multiplier * ask * (1 - ask)
+
+
+def cheaper(poly_cost: float | None, kalshi_cost: float | None, tol: float = 0.0005) -> str | None:
+    """Which venue's all-in price (ask + fee) is lower: "kalshi", "polymarket" or "same" (within `tol`).
+    None when either price is missing."""
+    if poly_cost is None or kalshi_cost is None or poly_cost != poly_cost or kalshi_cost != kalshi_cost:
+        return None
+    if abs(poly_cost - kalshi_cost) <= tol:
+        return "same"
+    return "kalshi" if kalshi_cost < poly_cost else "polymarket"
+
+
 def comfort_score(avg_margin: float, std: float) -> float:
     """0-100: how far the streak's games cleared the line on average, in window standard deviations.
 

@@ -139,6 +139,17 @@ as `name?` and never hides a leg.
 - Data loads on page open; a loading state while fetching; per-player errors don't break the page;
   a failed source shows its error in every card instead of "nothing passes the filters"
 
+## Kalshi price comparison (display only)
+- Each refresh also reads Kalshi's open PTS/REB/AST/3PM markets for the slate (public API, no key) and
+  matches each Polymarket prop **exactly**: same game, team, normalized player name, stat and line. A name
+  that two Kalshi players share on a team is ambiguous: no match. Never fuzzy. The Skipped tab shows the
+  counts (matched / line not on Kalshi / player not on Kalshi / no Kalshi game / ambiguous / Kalshi markets
+  unmatched).
+- Per leg: Kalshi all-in = yes ask + 0.07 × fee multiplier × p × (1 − p); Polymarket all-in = ask + fee.
+  Leg detail: both all-in prices and a "Cheaper on Kalshi / Polymarket / Same price" tag (within $0.0005),
+  plus Kalshi's bid, ticker and how its settlement differs.
+- Never feeds p, edge, filters or ranking. If Kalshi fails: red Kalshi source, "?" per leg.
+
 ## Combos (v1.3): checker and live tracker
 The user places Polymarket US combos himself. The app evaluates and follows only the legs he ticks:
 it never suggests, ranks or auto-selects combos. Ticks are keyed by market and survive Refresh and date
@@ -146,7 +157,9 @@ changes; nothing is persisted (a page reload clears them).
 - **Pre-bet checker:** tick legs on the board (plus optional manual legs), enter the quoted multiplier.
   Shows P(all hit) = ∏ p_adj, fair multiplier = 1 / ∏ p_adj, EV per $1 = ∏ p_adj × multiplier − 1, and a
   note when two legs share a game (correlated: the product is approximate). Any leg without p_adj → the
-  three numbers are "—".
+  three numbers are "—". Display only: the **implied combo price** per venue (∏ ask + fee, Polymarket and
+  Kalshi, only when every leg has a price there, else "n legs not on …" / "?") and **Kalshi combo**:
+  supported / not offered / ? (every leg's Kalshi event in `KXMVESPORTSMULTIGAMEEXTENDED-R`). Not quotes.
 - **Manual legs** (placed, not on the board): player, stat, line, game date. The player is resolved in
   Statz; if his game hasn't started, p_raw/p_adj come from his game log (no price, so no edge), else p is blank.
 - **Tracker tab** (display only): the ticked legs grouped by game. Per game: teams, period (Not started /

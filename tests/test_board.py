@@ -43,7 +43,7 @@ def test_statz_failure_is_a_red_source_with_no_rows(monkeypatch):
     monkeypatch.setattr(bd, "fetch_nba_props", fake_props)
     monkeypatch.setattr(bd, "_fetch_stats", down)
     b = bd.build_board(DAY)
-    assert b.sources == {"Polymarket": None, "Statz": "ConnectTimeout: timed out"}  # unwrapped from the group
+    assert b.sources == {"Polymarket": None, "Statz": "ConnectTimeout: timed out", "Kalshi": None}  # unwrapped from the group
     assert b.prop_count == 8 and b.score().empty  # props known, but no rows without stats: never fake
 
 

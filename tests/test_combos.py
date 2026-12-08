@@ -33,8 +33,9 @@ def test_checker_ev_per_dollar():
     assert out["p_all"] == pytest.approx(0.72) and out["ev_per_dollar"] == pytest.approx(0.08)
     assert out["fair_multiplier"] == pytest.approx(1.388889) and out["same_game"] == [] and out["missing_p"] == 0
     assert cb.check([leg(0.90), leg(0.80, "SAS", "DAL")], 1.2)["ev_per_dollar"] == pytest.approx(-0.136)  # 0.864 - 1
-    assert cb.check([leg(0.90), leg(None)], 1.5) == {"p_all": None, "fair_multiplier": None, "ev_per_dollar": None,
-                                                         "same_game": ["2026-12-04:ATL-PHI"], "missing_p": 1}
+    out = cb.check([leg(0.90), leg(None)], 1.5)
+    assert {k: out[k] for k in ("p_all", "fair_multiplier", "ev_per_dollar", "same_game", "missing_p")} == {
+        "p_all": None, "fair_multiplier": None, "ev_per_dollar": None, "same_game": ["2026-12-04:ATL-PHI"], "missing_p": 1}
 
 
 def test_same_game_is_date_and_both_teams_either_side():

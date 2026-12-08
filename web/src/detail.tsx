@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { api, type BoxRow, type LegDetail, type Params } from './api'
+import { api, type BoxRow, type Leg, type LegDetail, type Params } from './api'
 import { etDateTime, price, qty, shortDate, signed } from './format'
 import { team } from './teams'
 import { flagExplanations, matchupNote } from './flags'
-import { Button, Card, EdgeBadge, FlagList, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
+import { Button, Card, Chip, EdgeBadge, FlagList, HitSquares, Injury, Pills, Streak, Tabs, TeamBadge } from './ui'
 
 const STAT_KEY = { PTS: 'pts', REB: 'reb', AST: 'ast', '3PM': 'fg3m' } as const
 
@@ -80,6 +80,7 @@ export function LegDetailView({ boardId, slug, p, onBack }: { boardId: string; s
               <span className="text-sm text-mute">Cost per contract (best ask + fee)</span>
               <span className="font-bold">{price(l.cost, 3)}</span>
             </div>
+            <VenueCompare l={l} />
           </Card>
           <Depth d={d} ask={l.ask} />
           <Card className="p-5">
@@ -259,6 +260,32 @@ function BoxScore({ games, stat, teamAbbr }: { games: BoxRow[]; stat: keyof type
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+const CHEAPER: Record<string, string> = { kalshi: 'Cheaper on Kalshi', polymarket: 'Cheaper on Polymarket', same: 'Same price' }
+
+/** Polymarket vs Kalshi all-in (ask + fee) for the same bet. Display only: edge stays on Polymarket. */
+function VenueCompare({ l }: { l: Leg }) {
+  const allIn = (ask: number | null, fee: number | null) => ask == null || fee == null ? '?' : `${price(ask)} + ${price(fee, 3)} = ${price(ask + fee, 3)}`
+  return (
+    <div className="mt-3 border-t border-line-soft pt-3 text-sm">
+      <div className="mb-2 flex items-center justify-between">
+        <span className="font-semibold">vs Kalshi</span>
+        {l.cheaper_on && <Chip tone={l.cheaper_on === 'kalshi' ? 'accent' : 'mute'}>{CHEAPER[l.cheaper_on]}</Chip>}
+      </div>
+      <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 tabular-nums">
+        <span className="text-mute">Polymarket</span><span className="text-right">{allIn(l.ask, l.fee)}</span>
+        <span className="text-mute">Kalshi</span>
+        <span className="text-right">{l.kalshi_status === 'matched' ? allIn(l.kalshi_ask, l.kalshi_fee) : l.kalshi_status === '?' ? "? (Kalshi didn't load)" : 'no matching market'}</span>
+      </div>
+      {l.kalshi_status === 'matched' && (
+        <p className="mt-2 text-xs text-mute">
+          Kalshi bid {price(l.kalshi_bid)} · {l.kalshi_ticker}. Settles a little differently: an inactive player settles at
+          {l.kalshi_dnp_rule === 'fair price' ? ' a fair price' : ' an unverified price'}, and stat corrections before expiry count. Edge above uses Polymarket only.
+        </p>
+      )}
     </div>
   )
 }

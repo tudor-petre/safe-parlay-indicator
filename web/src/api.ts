@@ -29,6 +29,8 @@ export type BoardSummary = {
   skipped_count: number
   unmatched: { player: string; team: string; reason: string; props: number }[]
   simulations: Record<string, string>
+  kalshi_counts: Record<string, number>  // how Polymarket legs matched Kalshi markets (empty if Kalshi failed)
+  kalshi_skipped: number
 }
 
 export type Leg = {
@@ -44,6 +46,10 @@ export type Leg = {
   spread: number | null
   fee: number
   cost: number
+  // Kalshi, same bet (display only, never in edge). kalshi_status: matched / no market / ? (Kalshi failed)
+  kalshi_status: 'matched' | 'no market' | '?'; kalshi_ticker: string | null; kalshi_ask: number | null; kalshi_bid: number | null
+  kalshi_fee: number | null; kalshi_cost: number | null; kalshi_dnp_rule: string | null
+  cheaper_on: 'kalshi' | 'polymarket' | 'same' | null; kalshi_combo_ok: boolean | null
   edge_adj: number | null
   edge_raw: number | null
   p_adj: number | null
@@ -111,7 +117,11 @@ export type PanelLeg = {
   game_id?: string; market_slug?: string | null  // what the tracker follows (manual legs: no market)
 }
 export type Picked = { key: string; ref: LegRef; leg: PanelLeg }
-export type Check = { p_all: number | null; fair_multiplier: number | null; ev_per_dollar: number | null; same_game: string[]; missing_p: number }
+export type VenuePrice = { price: number | null; multiplier: number | null; missing: number }
+export type Check = {
+  p_all: number | null; fair_multiplier: number | null; ev_per_dollar: number | null; same_game: string[]; missing_p: number
+  venues: { polymarket: VenuePrice; kalshi: VenuePrice }; kalshi_combo: 'supported' | 'not offered' | '?'
+}
 // --- live tracker (display only: a leg's status comes from its Polymarket result alone) ---
 export type TrackLeg = { game_id: string; market_slug: string | null; player: string; team: string; opponent: string; stat: string; line: number; tip_off: string }
 export type TrackedLeg = {
