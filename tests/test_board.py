@@ -239,3 +239,17 @@ def test_slate_wide_unpublished_leaves_flag_text_but_keeps_none_and_p():
     assert slate[["p_adj", "edge_adj"]].equals(per_leg[["p_adj", "edge_adj"]])
     b.projections = {"PHI": []}
     assert b.unpublished == ["projection"]
+
+
+def test_min_hit_rate_hides_legs_below_it_and_changes_nothing_else():
+    df = hale_board({6: 0.5, 20: 0.3, 30: 0.1}).score()
+    rates = dict(zip(df.line, df.hit_rate))
+    assert rates[6] == 1.0 and 0 < rates[30] < rates[20] < 1  # H/G from the same window as p
+    kw = dict(min_streak=0, max_price=0.95, stats=["PTS"], rank_by="edge_adj")
+    base = bd.filter_and_rank(df, **kw)
+    assert bd.filter_and_rank(df, **kw, min_hit_rate=0.0).equals(base)
+    cut = rates[20]  # exactly at the minimum is kept
+    kept = bd.filter_and_rank(df, **kw, min_hit_rate=cut)
+    assert sorted(kept.line) == [6, 20]
+    assert kept.equals(base[base.line.isin([6, 20])].reset_index(drop=True))  # same p, edge and order
+    assert list(bd.filter_and_rank(df, **kw, min_hit_rate=1.0).line) == [6]

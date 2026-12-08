@@ -176,7 +176,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
     <div className="mx-4 mt-4 rounded-panel border border-line">
       <button onClick={() => setOpen(!open)} className="press-row flex w-full items-center justify-between px-4 py-3 text-sm font-semibold">
         <span>
-          Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)}{active ? ` · ${active} optional on` : ''}</span>
+          Filters <span className="ml-2 font-normal text-mute">streak ≥ {p.min_streak} · ask ≤ {p.max_price.toFixed(2)} · hit rate ≥ {Math.round(p.min_hit_rate * 100)}%{active ? ` · ${active} optional on` : ''}</span>
         </span>
         <svg width="14" height="14" viewBox="0 0 14 14" className={`transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
           <path d="m2 5 5 5 5-5" />
@@ -186,6 +186,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
         <div className="reveal grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
           <Slider label="Min streak (games)" value={p.min_streak} min={1} max={cfg.streak_cap} step={1} fmt={(v) => String(v)} onChange={(v) => set({ min_streak: v })} />
           <Slider label="Max price (ask)" value={p.max_price} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ max_price: v })} />
+          <Slider label="Min hit rate (hits / games)" value={p.min_hit_rate} min={0.5} max={1} step={0.05} fmt={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set({ min_hit_rate: Math.round(v * 100) / 100 })} />
           <div className="flex items-center gap-3">
             <span className="text-mute">Rank by</span>
             <Pills options={[{ id: 'edge_adj', label: 'Edge (adj)' }, { id: 'edge_raw', label: 'Edge (raw)' }]} value={p.rank_by} onChange={(v) => set({ rank_by: v })} />
