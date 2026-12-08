@@ -14,7 +14,6 @@ export const price = (x: number | null | undefined, d = 2) => (x == null ? '—'
 export const pct = (x: number | null | undefined, d = 1) => (x == null ? '—' : `${(x * 100).toFixed(d)}%`)
 export const pp = (x: number | null | undefined) => (x == null ? '—' : `${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)}`)
 export const signed = (x: number | null | undefined, d = 1) => (x == null ? '—' : `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(d)}`)
-export const money = (x: number) => `${x < 0 ? '−' : '+'}$${Math.abs(x).toFixed(2)}`
 
 export const addDays = (ymd: string, n: number) => {
   const d = new Date(`${ymd}T12:00:00Z`)

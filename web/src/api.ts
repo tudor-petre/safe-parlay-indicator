@@ -101,9 +101,6 @@ export type LegDetail = {
   depth_error: string | null
 }
 
-export type CalRow = { bucket: string; picks: number; predicted: number | null; actual: number | null }
-export type Pick = Record<string, string | number | null>
-
 // --- combos: only legs the user ticked or typed in ---
 export type ManualRef = { player: string; stat: Stat; line: number; date: string; statz_slug?: string | null }
 export type LegRef = { board_id?: string; slug?: string; manual?: ManualRef }
@@ -111,29 +108,21 @@ export type LegRef = { board_id?: string; slug?: string; manual?: ManualRef }
 export type PanelLeg = {
   player: string; team: string; opponent: string; stat: string; line: number; tip_off: string; game_date?: string
   p_adj: number | null; p_raw: number | null; ask: number | null; edge_adj: number | null; injury: string; flag_text: string
+  game_id?: string; market_slug?: string | null  // what the tracker follows (manual legs: no market)
 }
 export type Picked = { key: string; ref: LegRef; leg: PanelLeg }
 export type Check = { p_all: number | null; fair_multiplier: number | null; ev_per_dollar: number | null; same_game: string[]; missing_p: number }
-export type ComboLeg = {
-  leg_no: number; source: 'board' | 'manual'; player: string; team: string; opponent: string; stat: string; line: number
-  game_date: string; ask: number | null; cost: number | null; p_raw: number | null; p_adj: number | null; edge_adj: number | null
-  streak: number | null; injury: string; flags: string; status: string; actual: number | null; minutes: number | null
-  note: string; settlement_px: number | null; lfmp: number | null
+// --- live tracker (display only: a leg's status comes from its Polymarket result alone) ---
+export type TrackLeg = { game_id: string; market_slug: string | null; player: string; team: string; opponent: string; stat: string; line: number; tip_off: string }
+export type TrackedLeg = {
+  player: string; team: string; stat: string; line: number; market_slug: string | null
+  status: 'pending' | 'hit' | 'miss' | 'void' | 'no market'; value: number | null; progress: number | null; void_price: number | null
 }
-export type Combo = {
-  combo_id: string; placed_at: string; cost: number; multiplier: number; status: string; payout: number | null
-  pnl: number | null; note: string; legs: ComboLeg[]; p_all: number | null; fair_multiplier: number | null; same_game: string[]
+export type TrackedGame = {
+  game_id: string; away: string; home: string; period: string; live_status: string | null; score: [number, number] | null
+  final: boolean; stale: { error: string; age_s: number | null } | null; legs: TrackedLeg[]
 }
-export type ComboSummary = { won: number; lost: number; lfmp: number; review: number; pending: number; cost: number; payout: number; pnl: number; roi: number | null }
-export type Source = 'all' | 'combo' | 'single'
-export type Results = {
-  paths: { combos: string; legs: string; single: string }
-  summary: ComboSummary | null
-  combos: Combo[]
-  calibration: { p_adj: CalRow[]; p_raw: CalRow[] }
-  source: Source
-  single: { summary: { hits: number; misses: number; voids: number; pending: number; hit_rate: number | null; staked: number; pnl: number; pnl_per_dollar: number | null }; picks: Pick[] } | null
-}
+export type Tracker = { status: string; games: TrackedGame[]; hit: number; legs: number; done: boolean }
 
 export type Params = {
   k: number
@@ -194,7 +183,6 @@ function query(p: Params): string {
   return q.toString()
 }
 
-const post = { method: 'POST' }
 const json = (method: string, body: unknown) => ({ method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
 export const api = {
   config: () => call<Config>('/api/config'),
@@ -203,15 +191,7 @@ export const api = {
     call<BoardSummary>('/api/boards', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ date }) }),
   legs: (id: string, p: Params) => call<LegsResponse>(`/api/boards/${id}/legs?${query(p)}`),
   leg: (id: string, slug: string, p: Params) => call<LegDetail>(`/api/boards/${id}/legs/${slug}?${query(p)}`),
-  settle: () => call<{ settled: number; errors: Record<string, string> }>('/api/settle', post),
-  results: (source: Source = 'all') => call<Results>(`/api/results?source=${source}`),
   manualLeg: (m: ManualRef) => call<PanelLeg>('/api/manual-leg', json('POST', m)),
   check: (legs: PanelLeg[], multiplier: number | null) => call<Check>('/api/check', json('POST', { legs, multiplier })),
-  logCombo: (legs: LegRef[], cost: number, multiplier: number, note: string, p: Params) =>
-    call<{ combo_id: string; message: string }>(`/api/combos?${query(p)}`, json('POST', { legs, cost, multiplier, note })),
-  editCombo: (id: string, patch: { cost?: number; multiplier?: number; note?: string }) => call<{ ok: boolean }>(`/api/combos/${id}`, json('PATCH', patch)),
-  deleteCombo: (id: string) => call<{ ok: boolean }>(`/api/combos/${id}`, { method: 'DELETE' }),
-  removeComboLeg: (id: string, legNo: number) => call<{ ok: boolean }>(`/api/combos/${id}/legs/${legNo}`, { method: 'DELETE' }),
-  addComboLeg: (id: string, ref: LegRef, p: Params) => call<{ ok: boolean }>(`/api/combos/${id}/legs?${query(p)}`, json('POST', ref)),
-  setLfmp: (id: string, legNo: number, lfmp: number | null) => call<{ ok: boolean }>(`/api/combos/${id}/legs/${legNo}/lfmp`, json('PUT', { lfmp })),
+  tracker: (legs: TrackLeg[]) => call<Tracker>('/api/tracker', json('POST', { legs })),
 }

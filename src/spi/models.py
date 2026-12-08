@@ -123,3 +123,32 @@ class Match(BaseModel):
 class Unmatched(BaseModel):
     prop: Prop
     reason: str
+
+
+# --- live tracker (display only; leg status comes from MarketState alone) ---
+
+
+class MarketState(BaseModel):
+    """A Polymarket market's result: open until resolved; void = settled at a price other than 0 or 1 (LFMP)."""
+    status: Literal["open", "hit", "miss", "void"]
+    price: float | None = None  # the settlement price when void
+
+
+class LiveGame(BaseModel):
+    """One game from a live provider (none yet: see sources/live.py)."""
+    game_id: str  # the provider's id
+    away: str  # NBA-standard abbreviations
+    home: str
+    status: str  # provider's text, e.g. "Q3 5:12", "Final"
+    final: bool
+    away_score: int | None = None
+    home_score: int | None = None
+
+
+class LiveStat(BaseModel):
+    """A player's in-game counting stats from a live provider. Display only, never settlement."""
+    pts: int
+    reb: int
+    ast: int
+    fg3m: int
+    minutes: float | None = None

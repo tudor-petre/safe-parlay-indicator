@@ -4,14 +4,12 @@ import json
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
 import api
 import spi.board as bd
 import spi.combos as cb
-import spi.picks as pk
 from spi.board import Board
 from spi.models import Injury, Match, StatzPlayer
 from spi.sources.polymarket import parse_book, parse_event
@@ -58,8 +56,6 @@ def fake_book(slug):
 def client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "build_board", fake_board)
     monkeypatch.setattr(bd, "fetch_book", fake_book)
-    monkeypatch.setattr(pk, "PICKS_PATH", tmp_path / "picks.csv")
-    monkeypatch.setattr(cb, "COMBOS_DIR", tmp_path)
     api._boards.clear()
     return TestClient(api.app)
 
@@ -148,7 +144,7 @@ def test_leg_detail_depth_failure_is_an_error_not_data(client, monkeypatch):
     assert d["depth"] is None and d["depth_error"] == "ConnectionError: refused"
 
 
-def test_check_then_log_edit_and_delete_a_combo(client):
+def test_check_ticked_legs(client):
     s = new(client)
     legs = client.get(f"/api/boards/{s['id']}/legs?min_streak=0").json()["legs"]
     ticked = [l for l in legs if l["market_slug"] in ("emb6", "emb15")]
@@ -158,31 +154,11 @@ def test_check_then_log_edit_and_delete_a_combo(client):
     assert chk["same_game"] == ["2026-12-04:ATL-PHI"]
     assert client.post("/api/check", json={"legs": ticked[:1]}).status_code == 422
 
-    refs = [{"board_id": s["id"], "slug": "emb6"}, {"board_id": s["id"], "slug": "emb15"}]
-    r = client.post("/api/combos?min_streak=0", json={"legs": refs, "cost": 10, "multiplier": 1.7})
-    assert r.status_code == 200, r.text
-    cid = r.json()["combo_id"]
-    res = client.get("/api/results").json()
-    c = res["combos"][0]
-    assert c["combo_id"] == cid and c["status"] == "pending" and [l["line"] for l in c["legs"]] == [6, 15]
-    assert c["legs"][0]["cost"] == pytest.approx(0.9099) and c["legs"][0]["game_date"] == "2026-12-04"
-    assert c["fair_multiplier"] == pytest.approx(1 / (24 / 26 * 0.6875)) and c["same_game"] == ["2026-12-04:ATL-PHI"]
-    assert res["summary"]["pending"] == 1 and res["single"] is None
 
-    assert client.patch(f"/api/combos/{cid}", json={"multiplier": 1.8}).json() == {"ok": True}
-    assert client.get("/api/results").json()["combos"][0]["multiplier"] == 1.8
-    assert client.patch(f"/api/combos/{cid}", json={"cost": -1}).status_code == 422
-    assert client.delete(f"/api/combos/{cid}/legs/1").status_code == 422  # would leave one leg
-    assert client.put(f"/api/combos/{cid}/legs/1/lfmp", json={"lfmp": 0.5}).status_code == 422  # not void
-    assert client.delete("/api/combos/nope").status_code == 404
-    assert client.delete(f"/api/combos/{cid}").json() == {"ok": True}
-    assert client.get("/api/results").json()["combos"] == []
-
-
-def test_combo_with_an_expired_board_leg_is_refused(client):
-    r = client.post("/api/combos", json={"legs": [{"board_id": "gone", "slug": "emb6"}, {"board_id": "gone", "slug": "x"}],
-                                         "cost": 5, "multiplier": 2})
-    assert r.status_code == 404 and "expired" in r.json()["detail"]
+def test_logging_and_results_endpoints_are_gone(client):
+    assert client.get("/api/results").status_code in (404, 405)
+    assert client.post("/api/settle").status_code in (404, 405)
+    assert client.post("/api/combos", json={}).status_code in (404, 405)
 
 
 def test_manual_leg_and_its_errors(client, monkeypatch):
@@ -196,17 +172,6 @@ def test_manual_leg_and_its_errors(client, monkeypatch):
     assert ok["p_adj"] == 0.9 and ok["ask"] is None
     bad = client.post("/api/manual-leg", json={"player": "Nobody", "stat": "REB", "line": 8, "date": "2026-12-04"})
     assert bad.status_code == 422 and "no player" in bad.json()["detail"]
-
-
-def test_results_merge_single_picks_into_calibration_with_a_source_filter(client, tmp_path):
-    pk.save_picks(pd.DataFrame([{"logged_at": "2026-12-04T18:00:00+00:00", "player": "Old Pick", "status": "hit",
-                                 "p_adj": 0.93, "p_raw": 1.0, "cost": 0.9, "pnl": 0.1}]), tmp_path / "picks.csv")
-    res = client.get("/api/results").json()
-    assert res["single"]["picks"][0]["player"] == "Old Pick" and res["summary"] is None
-    count = lambda r: {b["bucket"]: b["picks"] for b in r["calibration"]["p_adj"]}["90–95"]
-    assert count(res) == 1 and count(client.get("/api/results?source=single").json()) == 1
-    assert count(client.get("/api/results?source=combo").json()) == 0
-    assert client.get("/api/results?source=nope").status_code == 422
 
 
 def test_failed_source_gives_no_rows(client, monkeypatch):

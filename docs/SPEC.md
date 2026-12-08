@@ -124,10 +124,10 @@ as `name?` and never hides a leg.
 - Left column: **Featured** card (best non-Out leg on the slate by the ranking edge, current filters)
   and a **Games** card (tip-off or status, teams, Statz projected score and win %, day arrows);
   clicking a game filters the board to it.
-- Right column: underline tabs **Board / Results / Skipped**. Board has a pill toggle
+- Right column: underline tabs **Board / Tracker / Skipped**. Board has a pill toggle
   All / PTS / REB / AST / 3PM, a collapsible **Filters** panel (always-on and optional filters,
   "Advanced": k, m, near-miss tolerances, fee tier) and a ranked table: rank, player + team badge
-  (team vs opp, tip-off), a tick box (for the combo checker / log), leg, best ask, edge (adj) as a coloured
+  (team vs opp, tip-off), a tick box (for the combo checker and tracker), leg, best ask, edge (adj) as a coloured
   badge, edge (raw), streak (H21),
   last 10 games as hit/miss squares, hits/games, comfort, injury, flags. Out rows greyed at the bottom.
 - Row click → **leg detail**: header (player, matchup, line, edge, tip-off, injury and note, DNP rule,
@@ -139,39 +139,31 @@ as `name?` and never hides a leg.
 - Data loads on page open; a loading state while fetching; per-player errors don't break the page;
   a failed source shows its error in every card instead of "nothing passes the filters"
 
-## Combos (v1.2): checker and log of combos already placed
-The user places Polymarket US combos himself. The app evaluates and records only the legs he ticks:
-it never suggests, ranks or auto-selects combos.
+## Combos (v1.3): checker and live tracker
+The user places Polymarket US combos himself. The app evaluates and follows only the legs he ticks:
+it never suggests, ranks or auto-selects combos. Ticks are keyed by market and survive Refresh and date
+changes; nothing is persisted (a page reload clears them).
 - **Pre-bet checker:** tick legs on the board (plus optional manual legs), enter the quoted multiplier.
   Shows P(all hit) = ∏ p_adj, fair multiplier = 1 / ∏ p_adj, EV per $1 = ∏ p_adj × multiplier − 1, and a
   note when two legs share a game (correlated: the product is approximate). Any leg without p_adj → the
-  three numbers are "—". **Log as placed** carries the legs into the combo form.
-- **Combo log:** `data/combos.csv` (one row per combo: combo_id, placed_at, cost $, multiplier at
-  placement, status, payout, P&L, note) + `data/combo_legs.csv` (one row per leg: combo_id, the leg's
-  price, fee, p_raw, p_adj, edges, streak, injury, flags as of logging, then its settlement). Only the
-  placement multiplier is stored; later price moves are ignored. Combos can be edited (cost, multiplier,
-  note, remove a leg, add a manual leg) or deleted.
+  three numbers are "—".
 - **Manual legs** (placed, not on the board): player, stat, line, game date. The player is resolved in
   Statz; if his game hasn't started, p_raw/p_adj come from his game log (no price, so no edge), else p is blank.
-- **Settlement** (Polymarket US Combos FAQ): payout = cost × multiplier × ∏ leg values, a hit = 1, a
-  miss = 0, a void leg (player didn't play) = its LFMP. Each leg settles like a single pick (below).
-  Any miss → **lost** (payout 0). All hit → **won**. A void leg and no miss → **needs review**: the
-  market's `settlementPx` (from `/bbo`) is shown as a suggestion and the user confirms or types the
-  LFMP; never applied automatically. Otherwise **pending**.
-- **Results tab:** combo summary (record, cost, payout, P&L, ROI = P&L / cost); per combo its legs
-  (hit/miss/void), the multiplier got vs the fair one, same-game note; leg calibration by p_adj and p_raw
-  over every combo leg and every old single pick, with a source column and a filter (all / combo /
-  single); the old single-pick log as read-only history.
-
-## Pick log (v1.1, history only)
-Single picks were logged to `data/picks.csv` before combos; the file is kept and shown read-only.
-- **Settlement** of a leg (single picks and combo legs), from Statz, for legs whose game has tipped off:
-  - game not final → pending;
-  - player's log has the game → hit if stat ≥ line, else miss, on that box score (an early exit is a
-    normal hit/miss);
-  - no log row and the team's game grid has the game with no minutes for him → **void (LFMP)**: he
-    never took the court; voids are excluded from hit rate and calibration;
-  - anything else (box score not in Statz yet, a Statz call failed) → stays pending; never guessed.
+- **Tracker tab** (display only): the ticked legs grouped by game. Per game: teams, period (Not started /
+  in-game / Final, from Polymarket's event `period`), and score when a live provider supplies one. Per leg:
+  a progress bar (current stat / line) and a value badge from a live provider, if any, else empty.
+  - **Status comes only from the leg's Polymarket market result:** resolved YES → hit (green), NO → miss
+    (red), any other resolved price → void at that LFMP (muted). Grey until then, even if live stats show
+    the line already crossed. Manual legs have no market → "no market", never resolved.
+  - **Combo status:** lost (any miss) / won (all hit) / settles at LFMP (all resolved, a void) / can't
+    resolve (a manual leg) / live / not started.
+  - **Refresh:** the browser asks every 20 s until every game is final and every leg resolved. The server
+    keeps one in-memory cache for all tabs: Polymarket every 60 s while a game is on or awaiting results,
+    every 5 min before tip-off, never again once final and resolved; a live provider every 20 s while live.
+    A failed fetch keeps the last good state with a "stale" note.
+  - **Live provider:** none connected (`sources/live.py`, see DATA_SOURCES "Live data").
+- **Removed 2026-12-08:** the combo log, single-pick log, settlement from Statz and the Results tab. The
+  old `data/picks.csv`, `combos.csv`, `combo_legs.csv` are left as they were; nothing reads them.
 
 ## Out of scope
 - A combo builder, combo suggestions or auto-selection (the checker evaluates only ticked legs). Placing trades. Storing any keys. Sports other than NBA.

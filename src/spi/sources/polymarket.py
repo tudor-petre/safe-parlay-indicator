@@ -1,5 +1,6 @@
 """Polymarket US public market-data API (no key) -> NBA player props. See docs/DATA_SOURCES.md."""
 
+import json
 import logging
 import math
 import threading
@@ -11,7 +12,7 @@ import httpx
 
 from spi import config
 from spi.config import STATS
-from spi.models import Prop, Skipped
+from spi.models import MarketState, Prop, Skipped
 
 GATEWAY = "https://gateway.polymarket.us"
 ET = ZoneInfo("America/New_York")
@@ -235,13 +236,22 @@ def fetch_book(slug: str) -> dict[str, list[tuple[float, float]]]:
             log.info("book %s: %.2fs", slug, time.monotonic() - t)
 
 
-def parse_settlement_px(payload: dict) -> float | None:
-    """/v1/markets/{slug}/bbo -> marketData.settlementPx (the price a settled market paid), None if absent."""
-    return _quote(payload["marketData"].get("settlementPx"))
+def parse_event_state(event: dict) -> tuple[str, dict[str, MarketState]]:
+    """/v1/events/slug/{slug} -> (period, {market slug: result}). Period is "NS" before tip-off, "FT" at the end
+    (in-game values unverified). outcomePrices only means the result once the market is RESOLVED; while open
+    it holds quotes. Resolved YES/NO = ["1","0"] hit, ["0","1"] miss, anything else = void at the YES price."""
+    out = {}
+    for m in event.get("markets", []):
+        if m.get("status") != "MARKET_STATUS_RESOLVED":
+            out[m.get("slug", "?")] = MarketState(status="open")
+            continue
+        yes = float(json.loads(m["outcomePrices"])[0])
+        out[m["slug"]] = MarketState(status="hit") if yes == 1 else MarketState(status="miss") if yes == 0 \
+            else MarketState(status="void", price=yes)
+    return event.get("period") or "", out
 
 
-def fetch_settlement_px(slug: str) -> float | None:
-    """A settled market's price (1.0 hit, 0.0 miss, LFMP for a void, per docs/DATA_SOURCES.md). Raises on failure.
-    Only ever shown as a suggestion for a void combo leg: settlementPx has not been seen on a real void yet."""
+def fetch_event_state(slug: str) -> tuple[str, dict[str, MarketState]]:
+    """One game's period and market results (one call). Raises on failure."""
     with httpx.Client(base_url=GATEWAY, timeout=config.BOOK_TIMEOUT) as c:
-        return parse_settlement_px(_get(c, f"/v1/markets/{slug}/bbo", retries=config.BOOK_RETRIES))
+        return parse_event_state(_get(c, f"/v1/events/slug/{slug}", retries=config.BOOK_RETRIES)["event"])

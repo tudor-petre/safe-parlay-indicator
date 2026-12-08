@@ -10,7 +10,7 @@ It runs on your own computer and shows up in your web browser. It never places b
 a login, password or key, and never builds parlays for you. You pick the legs yourself.
 
 > **Research tool, not betting advice.** Streaks are not guarantees, and the edge estimate is
-> unvalidated until enough logged picks have settled (see the Results tab). Polymarket US is
+> unvalidated: nothing yet shows that a positive edge pays. Polymarket US is
 > available only in some locations and to users above a minimum age; check that you're allowed to
 > use it before trading anything you see here.
 
@@ -130,9 +130,9 @@ web browser and go to:
 
 ### Getting a newer version
 
-Download the ZIP again (Step 4). Your saved picks live in the `data` folder inside the old project
-folder (`data/picks.csv`), so **copy that `data` folder into the new project folder** before you
-delete the old one.
+Download the ZIP again (Step 4). The app no longer saves anything. If your old project folder has a
+`data` folder (picks and combos logged by earlier versions), copy it somewhere safe before you delete
+the old folder; the app no longer reads it.
 
 ---
 
@@ -142,10 +142,8 @@ delete the old one.
 |---|---|
 | **Prop / leg** | A single bet on one player, e.g. "Player X scores 20 or more points" |
 | **YES price / ask** | What one YES contract costs on Polymarket US, in dollars. A contract pays $1 if the prop hits. Price 0.90 = 90¢ to win $1 |
-| **Stake** | How much you'd spend on one leg (default $20). Bigger stakes can cost a little more per contract |
-| **Fill** | The average price you'd actually pay for your whole stake |
 | **Fee** | Polymarket US's trading fee per contract |
-| **Edge** | Estimated chance of winning minus the real cost (fill + fee). Positive = looks underpriced |
+| **Edge** | Estimated chance of winning minus the cost (best ask + fee). Positive = looks underpriced |
 | **pp** | Percentage points. Edge of +3 pp means, e.g., 93% estimated chance vs a 90¢ cost |
 | **Streak** | How many games in a row he's reached the line |
 | **LFMP** | "Last fair market price": if a player doesn't play at all, Polymarket settles the bet at roughly the price before the news, close to a refund |
@@ -168,8 +166,9 @@ for using Statz within its terms.
 - On page open, on **Refresh** and when you change the date. A refresh takes about 3 s; a slate of
   12+ games adds about 10 s for Polymarket's rate limit. Filters and Advanced settings re-score
   the same fetch.
-- Pricing at your stake needs one order-book call per leg that passes the filters, so the first
-  pricing after a refresh takes 10–20 s for about 10 legs (cached after).
+- The order book is read only for a leg you open in the detail page.
+- The **Tracker** tab asks the app every 20 s while games are on; the app calls Polymarket at most
+  once a minute per game, whatever the number of open tabs.
 - The default date is the next slate with games not yet started. Props appear about a day ahead;
   an empty slate offers the previous date.
 
@@ -178,11 +177,13 @@ for using Statz within its terms.
 ### Layout
 
 - **Featured** (left): the best leg on the slate by edge with current filters. Never an Out
-  player, and only a leg with a verified price and a positive edge.
+  player, and only a leg with a positive edge.
+- **Combo checker** (left): tick legs on the board (or add a leg you placed that isn't on it) to see
+  P(all hit), the fair multiplier and EV for a multiplier you type. It never picks legs for you.
 - **Games** (left): tip-off, teams, Statz projected score and win chance, day arrows. Click a game
   to show only its legs.
-- **Board / Results / Skipped** tabs (right). Board has the All / PTS / REB / AST / 3PM pill, a
-  collapsible Filters panel (min streak, max price, stake, ranking, optional filters, Advanced)
+- **Board / Tracker / Skipped** tabs (right). Board has the All / PTS / REB / AST / 3PM pill, a
+  collapsible Filters panel (min streak, max price, ranking, optional filters, Advanced)
   and the table below.
 
 ### Board columns
@@ -191,10 +192,9 @@ for using Statz within its terms.
 |---|---|
 | Player, Team vs Opp, Stat, Line | The leg: player records **at least** `Line` (e.g. 4+) of PTS / REB / AST / 3PM |
 | Ask | Raw YES best ask on Polymarket US (the max-price filter uses this) |
-| Fill | Average price to buy your stake (default $20, set in Filters), walking the order book from the best ask. `*` = thin: the whole book is worth less than the stake. Legs whose book couldn't be read are marked price unverified and ranked last |
-| Fee | Taker fee per contract at the fill, θ·p·(1−p) per level, θ from your fee tier (default 0.11) |
-| Edge adj (pp) | p_adj − (fill + fee), in percentage points. Default ranking |
-| Edge raw (pp) | p_raw − (fill + fee) |
+| Fee | Taker fee per contract at the best ask, θ·p·(1−p), θ from your fee tier (default 0.11) |
+| Edge adj (pp) | p_adj − (best ask + fee), in percentage points. Default ranking |
+| Edge raw (pp) | p_raw − (best ask + fee). p_raw is 100% for every streak leg, so this only reflects price |
 | STR (streak) | Consecutive most recent games played at or above the line, shown as H21. "30+" = all 30 games Statz returns |
 | Last 10 | Last 10 games played: green H = at or above the line, red M = below (oldest left) |
 | Hits/Games | Games at or above the line / games played this season (max 30) |
@@ -209,7 +209,7 @@ Click a row to open it.
 
 | Item | Meaning |
 |---|---|
-| Price (YES) | Best ask, bid, fill for the stake, fee, cost (fill + fee), and a warning if thin or the book failed |
+| Price (YES) | Best ask, bid, spread, fee, cost (best ask + fee), and a note if the ask has moved since the refresh |
 | Order depth | Live YES order book: contracts offered at each ask, and bids |
 | Stat vs the line | Chart of (stat − line) per game played: green above the line, purple below |
 | p raw | Hit rate over the active streak, so 100% for every streak leg |
@@ -219,14 +219,16 @@ Click a row to open it.
 | Projection | Statz model projection for the stat, and its distance from the line |
 | If he doesn't play | LFMP = settles at the last fair market price (≈ refund at the pre-news price) |
 | Box score | Every game he played this season; the prop's column highlighted, hits green, misses red |
-| LOG PICK | Saves the leg as it is now to the pick log |
 
-### Results and Skipped tabs
+### Tracker and Skipped tabs
 
-**Results:** logged picks settle automatically on page load and on Refresh, from Statz box scores
-once the game is final: hit / miss on the box score (an early exit counts), or **void (LFMP)** if
-he never took the court (excluded from hit rate, P&L and calibration). It shows the record, P&L per
-$1 staked, and calibration by p_raw and p_adj. The log is `data/picks.csv`.
+**Tracker:** follows the legs ticked in the combo checker through their games: each game with its
+status (Not started / in game / Final), each leg with a progress bar. A leg stays grey until
+Polymarket settles its market (about 1–2 h after the game), then turns green (hit) or red (miss);
+"void · LFMP" if the player didn't play. The colours come only from Polymarket's result, never from
+live stats. No live stats source is connected yet (Statz doesn't update during games and NBA.com isn't
+allowed), so bars stay empty until a leg settles. Ticks survive Refresh and date changes, not a page
+reload. Nothing is saved.
 
 **Skipped:** props with no Statz player match, Polymarket markets that couldn't be used (a started
 game is one line), and any Statz call that failed.
@@ -234,15 +236,14 @@ game is one line), and any Statz call that failed.
 ## Known limitations
 
 - **Edge is only as good as p.** p_adj is a simple shrinkage of the season hit rate. It ignores
-  opponent, role changes and minutes. Judge it on the Results tab's calibration table after 50–100
-  settled picks, not before.
+  opponent, role changes and minutes, and it never looks at the market price. Treat edges as unproven.
 - **Streaks are current-season only** and capped at 30 games (Statz's limit).
 - **DNP count covers only the team's last 15 games.** Statz's team grid shows no further back.
 - **Players with fewer than 5 of their team's last 15 games** are matched through Statz search,
   which misses accents and nicknames; they may show up as unmatched.
 - **Prices are a snapshot** from the refresh; the detail page says if the ask has moved since.
-- **Settlement can lag:** a pick stays pending until Statz has the box score, and a void needs the
-  team grid to show the game, so games more than 15 team games back can't be voided.
+- **The tracker has no live numbers** until a live stats provider is connected; results arrive when
+  Polymarket settles each market.
 - **Local, single-user only.** The pick log is one CSV file and there is no login. Hosting it for
   several people would need per-user accounts, a database for picks, scheduled cached refreshes
   instead of one fetch per visitor, and Statz's permission.
@@ -258,7 +259,7 @@ Requirements: Python 3.12 with [uv](https://docs.astral.sh/uv/), and Node 22 wit
 git clone https://github.com/tudor-petre/safe-parlay-indicator.git
 cd safe-parlay-indicator
 uv run python api.py      # then open http://localhost:8000
-uv run pytest             # 137 tests, no network needed
+uv run pytest             # no network needed
 ```
 
 The first start runs `npm install` and `npm run build` in `web/`; later starts rebuild only when
@@ -273,8 +274,8 @@ The first start runs `npm install` and `npm run build` in `web/`; later starts r
 - Test fixtures in `tests/fixtures/` are saved sample responses used only by the tests. The app
   never reads them; it always fetches live data.
 - Debug only: `SPI_DEBUG=polymarket_down,statz_down,started_game,out_player` forces those states
-  (with a banner). `SPI_PICKS_PATH=/tmp/x.csv` points the pick log somewhere else.
-- `data/picks.csv` is gitignored.
+  (with a banner).
+- `data/*.csv` (logs from earlier versions) is gitignored and no longer read.
 
 Docs: `docs/SPEC.md` (what and how), `docs/DATA_SOURCES.md` (verified facts about both sources),
 `CLAUDE.md` (project rules).
