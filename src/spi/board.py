@@ -119,8 +119,8 @@ def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, 
 def kalshi_cols(kalshi: dict[str, KalshiProp] | None, combo: set[str] | None, slug: str, poly_ask: float,
                 theta: float) -> dict:
     """Pure: the Kalshi comparison for one leg. kalshi_status: "matched", "no market", or "?" (Kalshi failed).
-    poly_unit / kalshi_unit: all-in price of one contract on each venue with its own fee rounding
-    (analytics.unit_prices); cheaper_on: which is lower, "same" within rounding, None without a Kalshi price."""
+    poly_unit / kalshi_unit: unrounded all-in price of one contract on each venue (analytics.unit_prices; poly_unit
+    equals `cost`); cheaper_on: which is lower, "same" under $0.001 apart, None without a Kalshi price."""
     k = (kalshi or {}).get(slug)
     unit = unit_prices(poly_ask, theta, k.yes_ask, k.fee_multiplier) if k else None
     return {"kalshi_status": "?" if kalshi is None else "matched" if k else "no market",

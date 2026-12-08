@@ -148,12 +148,13 @@ as `name?` and never hides a leg.
   that two Kalshi players share on a team is ambiguous: no match. Never fuzzy. The Skipped tab shows the
   counts (matched / line not on Kalshi / player not on Kalshi / no Kalshi game / ambiguous / Kalshi markets
   unmatched).
-- Per leg: the all-in price of **one contract** on each venue (what a $1 payout costs), each venue's rounding:
-  - Polymarket: ask + θ·p·(1−p), with the fee rounded to the cent.
-  - Kalshi: ask + 0.07·M·p·(1−p), with fee + cost rounded up to $0.0001.
+- Per leg: the **unrounded** all-in price of one contract on each venue (what a $1 payout costs):
+  - Polymarket: ask + θ·p·(1−p), the same cost per contract that edge uses (one Polymarket number, shown to
+    4 decimals).
+  - Kalshi: ask + 0.07·M·p·(1−p).
   - The leg detail shows both prices with their fees. The board's Cheaper column and the leg detail say
-    "Cheaper on Kalshi" or "Cheaper on Polymarket", or "Same price" when the two are within the rounding
-    error ($0.0051). The Cheaper badge's tooltip gives both prices.
+    "Cheaper on Kalshi" or "Cheaper on Polymarket", or "Same price" only when the gap is under $0.001. The
+    Cheaper badge's tooltip gives both prices.
   - The leg detail also shows Kalshi's bid, ticker and how its settlement differs.
   - Edge itself still uses the unrounded Polymarket cost.
 - Never feeds p, edge, filters or ranking. If Kalshi fails: red Kalshi source, "?" per leg.

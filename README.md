@@ -204,7 +204,7 @@ for using Statz within its terms.
 | Last 10 | Last 10 games played: green H = at or above the line, red M = below (oldest left) |
 | Hits/Games | Games at or above the line / games played this season (max 30) |
 | p adj % | Hit rate shrunk toward a skeptical prior: (h + k·m′)/(n + k), m′ = min(0.80, h/n), k = 10 |
-| Cheaper | Which venue is cheaper for one contract, fees included (hover for both prices): **POLY** (blue), **KALSHI** (emerald outline), **SAME** (grey, within fee rounding), **?** (no Kalshi market, or Kalshi didn't load). Click the header to sort (Kalshi first, Polymarket first, back to edge order); `#` keeps the edge rank |
+| Cheaper | Which venue is cheaper for one contract, fees included (hover for both prices): **POLY** (blue), **KALSHI** (emerald outline), **SAME** (grey, under $0.001 apart), **?** (no Kalshi market, or Kalshi didn't load). Click the header to sort (Kalshi first, Polymarket first, back to edge order); `#` keeps the edge rank |
 | Comfort | Now in the leg detail only: 0–100, average margin over the streak in standard deviations, 100·min(avg/std, 2)/2. Display only |
 | Injury | Statz injury report (Healthy = not listed). Out players are greyed and moved to the bottom |
 | Flags | minutes (unstable minutes), B2B (team played the day before), blowout (a side ≥ 80% to win), proj<line (Statz projection < line + 1), injury, team? (Polymarket and Statz disagree on his team). `name?` = no data to tell |
@@ -216,7 +216,7 @@ Click a row to open it.
 | Item | Meaning |
 |---|---|
 | Price (YES) | Best ask, bid, spread, fee, cost (best ask + fee), and a note if the ask has moved since the refresh |
-| vs Kalshi | One contract's price on each venue, ask + fee as each venue rounds it, and a "Cheaper on …" or "Same price" tag. Edge still uses Polymarket only |
+| vs Kalshi | One contract's price on each venue, ask + unrounded fee (Polymarket's is the cost per contract above), and a "Cheaper on …" or "Same price" (under $0.001 apart) tag. Edge still uses Polymarket only |
 | Order depth | Live YES order book: contracts offered at each ask, and bids |
 | Stat vs the line | Chart of (stat − line) per game played: green above the line, purple below |
 | p raw | Hit rate over the active streak, so 100% for every streak leg |

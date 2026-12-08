@@ -114,9 +114,9 @@ def test_board_columns_and_failure_never_touch_edge(monkeypatch):
     b.kalshi, b.kalshi_combo = {"m10": k}, {k.event_ticker}
     df = b.score()
     r10, r6 = df[df.line == 10].iloc[0], df[df.line == 6].iloc[0]
-    # one contract: Polymarket 0.90 + fee 0.0099 -> 0.01 (to the cent) = 0.91; Kalshi 0.80 + 0.0112 = 0.8112 (whole centicent)
-    assert r10.kalshi_unit == pytest.approx(0.8112) and r10.poly_unit == pytest.approx(0.91) and r10.cheaper_on == "kalshi"
-    assert r10.cost == pytest.approx(0.9099)  # edge still uses the unrounded per-contract cost
+    # one contract, unrounded: Polymarket 0.90 + 0.11 x 0.9 x 0.1 = 0.9099 (the cost edge uses); Kalshi 0.80 + 0.0112 = 0.8112
+    assert r10.poly_unit == pytest.approx(0.9099) == r10.cost and r10.kalshi_unit == pytest.approx(0.8112)
+    assert r10.cheaper_on == "kalshi"
     assert r10.kalshi_status == "matched" and r10.kalshi_combo_ok and r6.kalshi_status == "no market" and pd.isna(r6.cheaper_on)
     assert df[["market_slug", "p_adj", "edge_adj", "edge_raw"]].equals(plain[["market_slug", "p_adj", "edge_adj", "edge_raw"]])
     b.kalshi = None  # Kalshi failed
@@ -161,28 +161,18 @@ def test_checker_venue_totals_and_kalshi_combo_support():
     assert check([leg(0.9, 0.8), manual], None)["kalshi_combo"] == "?"
 
 
-# --- one contract on each venue (Kalshi fee schedule, July 2026: per order, fee + cost rounded up to $0.0001;
-#     Polymarket US: the order's fee rounded to the nearest cent, banker's rounding) ---
+# --- one contract on each venue, unrounded (fees are rounded per order by each venue; this compares rates) ---
 
 
-def test_order_totals_use_each_venues_rounding():
-    from spi.analytics import kalshi_order, polymarket_order
-    # Polymarket: 12 x 0.82 = 9.84; fee 0.11 x 12 x 0.82 x 0.18 = 0.194832 -> 0.19 (nearest cent) = 10.03
-    assert polymarket_order(12, 0.82, 0.11) == pytest.approx(10.03)
-    assert polymarket_order(1, 0.50, 0.10) == pytest.approx(0.52)  # fee 0.025, a tie: banker's rounding -> 0.02
-    # Kalshi: 12 x 0.81 = 9.72; fee 0.07 x 12 x 0.81 x 0.19 = 0.129276; 9.849276 rounded UP to 9.8493
-    assert kalshi_order(12, 0.81) == pytest.approx(9.8493)
-    assert kalshi_order(1, 0.50) == pytest.approx(0.5175)  # 0.5 + 0.0175 exactly: no rounding
-    assert kalshi_order(3, 0.33) == pytest.approx(1.0365)  # 0.99 + 0.046431 = 1.036431, rounded UP to 1.0365
-
-
-def test_unit_prices_one_contract_each_venue():
-    from spi.analytics import ORDER_ROUNDING, unit_prices
-    # Polymarket 0.82 + 0.016236 -> 0.02 = 0.84; Kalshi 0.81 + 0.010773 = 0.820773 -> 0.8208
-    assert unit_prices(0.82, 0.11, 0.81) == {"polymarket": pytest.approx(0.84), "kalshi": pytest.approx(0.8208), "cheaper": "kalshi"}
-    # Polymarket 0.80 + 0.0176 -> 0.02 = 0.82; Kalshi 0.82 + 0.010332 = 0.830332 -> 0.8304
+def test_unit_prices_unrounded_one_contract():
+    from spi.analytics import SAME_GAP, cheaper, unit_prices
+    # Polymarket 0.82 + 0.11 x 0.82 x 0.18 = 0.836236; Kalshi 0.81 + 0.07 x 0.81 x 0.19 = 0.820773
+    assert unit_prices(0.82, 0.11, 0.81) == {"polymarket": pytest.approx(0.836236), "kalshi": pytest.approx(0.820773), "cheaper": "kalshi"}
+    # Polymarket 0.80 + 0.0176 = 0.8176; Kalshi 0.82 + 0.010332 = 0.830332
     assert unit_prices(0.80, 0.11, 0.82)["cheaper"] == "polymarket"
-    # Polymarket 0.99 + 0.001089 -> 0.00 = 0.99; Kalshi 0.99 + 0.000693 -> 0.9907: 0.0007 apart, within rounding
-    same = unit_prices(0.99, 0.11, 0.99)
-    assert (same["polymarket"], same["kalshi"], same["cheaper"]) == (pytest.approx(0.99), pytest.approx(0.9907), "same")
-    assert ORDER_ROUNDING == pytest.approx(0.0051)
+    # Polymarket 0.99 + 0.001089 = 0.991089; Kalshi 0.99 + 0.000693 = 0.990693: 0.000396 apart -> same
+    assert unit_prices(0.99, 0.11, 0.99)["cheaper"] == "same"
+    assert SAME_GAP == 0.001
+    assert cheaper(0.8350, 0.8341) == "same"         # 0.0009 apart: under $0.001
+    assert cheaper(0.8350, 0.8340) == "kalshi"       # exactly $0.001 apart: not "same"
+    assert cheaper(0.8340, 0.8352) == "polymarket"
