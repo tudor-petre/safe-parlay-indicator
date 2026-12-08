@@ -78,6 +78,7 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, date, stats }: {
                   <p className="mt-1 text-xs text-warn">Same game: {check.same_game.map((g) => g.split(':')[1].replace('-', ' / ')).join(', ')}. Those legs are correlated, so the fair multiplier is approximate.</p>
                 )}
                 <Venues c={check} n={picked.length} />
+                <CopyPrompt picked={picked} />
               </>
             )}
           </div>
@@ -102,6 +103,30 @@ function Venues({ c, n }: { c: Check; n: number }) {
         <span className={`text-right ${c.kalshi_combo === 'supported' ? 'text-good' : c.kalshi_combo === 'not offered' ? 'text-warn' : 'text-mute'}`}>{c.kalshi_combo}</span>
       </div>
       <p className="mt-1 text-mute">Not a quote: each venue prices combos itself (Polymarket's multiplier, Kalshi's RFQ).</p>
+    </div>
+  )
+}
+
+/** Copies a prompt for a browser agent (Claude in Chrome) to put exactly these legs on one venue's combo slip and
+ *  stop before any stake. Kalshi only when every leg matched a Kalshi market. The text is built server-side. */
+function CopyPrompt({ picked }: { picked: Picked[] }) {
+  const kalshiOk = picked.every((x) => (x.leg as { kalshi_status?: string }).kalshi_status === 'matched')
+  const [venue, setVenue] = useState<'polymarket' | 'kalshi'>('polymarket')
+  const [toast, setToast] = useState<string | null>(null)
+  const v = venue === 'kalshi' && !kalshiOk ? 'polymarket' : venue
+  const copy = () => api.browserPrompt(picked.map((x) => x.leg), v)
+    .then((r) => navigator.clipboard.writeText(r.prompt)).then(() => setToast('Copied'))
+    .catch((e) => setToast(String(e).replace(/^Error: /, '')))
+    .finally(() => setTimeout(() => setToast(null), 2500))
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+      <select aria-label="Venue for the browser prompt" value={v} onChange={(e) => setVenue(e.target.value as 'polymarket' | 'kalshi')}
+        className="rounded-control bg-raised px-2 py-1.5">
+        <option value="polymarket">Polymarket</option>
+        <option value="kalshi" disabled={!kalshiOk}>Kalshi{kalshiOk ? '' : ' (not every leg matched)'}</option>
+      </select>
+      <Button onClick={copy}>Copy browser prompt</Button>
+      {toast && <span role="status" className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-panel px-4 py-2 text-sm font-semibold shadow-card ${toast === 'Copied' ? 'bg-good-bg text-good' : 'bg-bad-bg text-bad'}`}>{toast}</span>}
     </div>
   )
 }

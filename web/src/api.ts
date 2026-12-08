@@ -205,5 +205,6 @@ export const api = {
   leg: (id: string, slug: string, p: Params) => call<LegDetail>(`/api/boards/${id}/legs/${slug}?${query(p)}`),
   manualLeg: (m: ManualRef) => call<PanelLeg>('/api/manual-leg', json('POST', m)),
   check: (legs: PanelLeg[], multiplier: number | null) => call<Check>('/api/check', json('POST', { legs, multiplier })),
+  browserPrompt: (legs: PanelLeg[], venue: 'polymarket' | 'kalshi') => call<{ prompt: string }>('/api/browser-prompt', json('POST', { legs, venue })),
   tracker: (legs: TrackLeg[]) => call<Tracker>('/api/tracker', json('POST', { legs })),
 }

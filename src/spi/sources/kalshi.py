@@ -103,3 +103,16 @@ def fetch_combo_events(client: httpx.Client | None = None) -> set[str]:
     body = _get(client, f"/multivariate_event_collections/{COMBO_COLLECTION}")
     coll = body.get("multivariate_contract") or body
     return {e["ticker"] for e in coll.get("associated_events", [])}
+
+
+SERIES_SLUG = {"KXNBAPTS": "nba-player-points", "KXNBAREB": "nba-player-rebounds", "KXNBAAST": "nba-player-assists",
+               "KXNBA3PT": "nba-player-threes"}
+
+
+def event_url(ticker: str) -> str | None:
+    """Kalshi's web page for the game holding a market (it has no per-market page; the ticker picks the market).
+    KXNBAREB-26DEC08BOSATL-...-2 -> https://kalshi.com/markets/kxnbareb/nba-player-rebounds/kxnbareb-26dec08bosatl"""
+    parts = ticker.split("-")
+    if len(parts) < 2 or parts[0] not in SERIES_SLUG:
+        return None
+    return f"https://kalshi.com/markets/{parts[0].lower()}/{SERIES_SLUG[parts[0]]}/{parts[0].lower()}-{parts[1].lower()}"

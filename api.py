@@ -152,7 +152,7 @@ LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "li
               "hit_rate", "comfort", "min_margin", "avg_margin", "near_misses", "std", "dnps_last15", "injury",
               "injury_note", "projection", "proj_margin", "flag_text", "flag_minutes", "flag_b2b", "flag_blowout",
               "flag_projection", "flag_injury", "flag_watch", "flag_matchup", "flag_cushion", "flag_bench",
-              "watch_reason", "slate_unpublished", "opp_def_rank", "kalshi_status", "kalshi_ticker", "kalshi_ask", "kalshi_bid", "kalshi_fee", "kalshi_dnp_rule", "poly_unit", "kalshi_unit", "cheaper_on", "kalshi_combo_ok", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
+              "watch_reason", "slate_unpublished", "opp_def_rank", "kalshi_status", "kalshi_ticker", "kalshi_url", "kalshi_ask", "kalshi_bid", "kalshi_fee", "kalshi_dnp_rule", "poly_unit", "kalshi_unit", "cheaper_on", "kalshi_combo_ok", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
               "market_slug", "game_id", "last10"]
 
 
@@ -298,6 +298,20 @@ def check(req: CheckReq):
     if len(req.legs) < 2:
         raise HTTPException(422, "tick at least 2 legs")
     return combos_mod.check(req.legs, req.multiplier)
+
+
+class PromptReq(BaseModel):
+    legs: list[dict]  # the ticked legs as the checker holds them (board rows or manual legs)
+    venue: str  # polymarket / kalshi
+
+
+@app.post("/api/browser-prompt")
+def browser_prompt(req: PromptReq):
+    """A prompt for a browser agent to put exactly these legs on the venue's combo slip and stop before any stake."""
+    try:
+        return {"prompt": combos_mod.browser_prompt(req.legs, req.venue)}
+    except combos_mod.PromptError as e:
+        raise HTTPException(422, str(e))
 
 
 class TrackLeg(BaseModel):
