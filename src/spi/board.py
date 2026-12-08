@@ -18,7 +18,7 @@ from spi.matching import confirm_teams, match_kalshi, match_props, needs_search
 from spi.filters import teams_that_played, unpublished
 from spi.models import Game, GameLog, Injury, KalshiProp, Match, Projection, Skipped, TeamGrid, Unmatched
 from spi.sources.polymarket import fetch_book, fetch_nba_props
-from spi.sources.kalshi import fetch_combo_events, fetch_nba_props as fetch_kalshi
+from spi.sources.kalshi import event_url, fetch_combo_events, fetch_nba_props as fetch_kalshi
 from spi.sources.statz import Statz
 
 log = logging.getLogger("spi.board")
@@ -124,7 +124,8 @@ def kalshi_cols(kalshi: dict[str, KalshiProp] | None, combo: set[str] | None, sl
     k = (kalshi or {}).get(slug)
     unit = unit_prices(poly_ask, theta, k.yes_ask, k.fee_multiplier) if k else None
     return {"kalshi_status": "?" if kalshi is None else "matched" if k else "no market",
-            "kalshi_ticker": k.ticker if k else None, "kalshi_ask": k.yes_ask if k else None,
+            "kalshi_ticker": k.ticker if k else None, "kalshi_url": event_url(k.ticker) if k else None,
+            "kalshi_ask": k.yes_ask if k else None,
             "kalshi_bid": k.yes_bid if k else None, "kalshi_fee": kalshi_fee(k.yes_ask, k.fee_multiplier) if k else None,
             "kalshi_dnp_rule": k.dnp_rule if k else None,
             "poly_unit": unit["polymarket"] if unit else None, "kalshi_unit": unit["kalshi"] if unit else None,

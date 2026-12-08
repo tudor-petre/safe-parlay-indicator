@@ -177,3 +177,74 @@ def resolve_manual_leg(name: str, stat: str, line: int, day: date, slug: str | N
         if isinstance(e, ManualLegError):
             raise e
         raise ManualLegError(f"Statz failed: {type(e).__name__}: {e}") from e
+
+
+# --- browser prompt: hand the ticked legs to a browser agent to fill the venue's combo slip (never to place it) ---
+
+POLY_STAT_WORD = {"PTS": "points", "REB": "total rebounds", "AST": "assists", "3PM": "three-point field goals made"}
+KALSHI_STAT_WORD = {"PTS": "points", "REB": "rebounds", "AST": "assists", "3PM": "threes"}
+PRICE_TOLERANCE = 0.02  # report a leg whose live YES price moved more than this from the board's
+
+
+class PromptError(ValueError):
+    """The prompt can't be built for this venue (a leg isn't listed there). Message is for the user."""
+
+
+def _when(leg: Mapping) -> str:
+    tip = leg["tip_off"]
+    tip = datetime.fromisoformat(tip) if isinstance(tip, str) else tip
+    t = tip.astimezone(ET)
+    return f"{t:%a %b} {t.day}, {t:%I:%M %p}".replace(" 0", " ") + " ET"
+
+
+def _leg_block(i: int, leg: Mapping, venue: str) -> str:
+    from spi.tracker import matchup  # (away, home) from the event slug
+    away, home = matchup(str(leg.get("game_id", "")), [leg])
+    n, stat = int(leg["line"]), leg["stat"]
+    game = f"   Game: {away} @ {home}, {_when(leg)} ({leg['player']} plays for {leg['team']})"
+    if venue == "kalshi":
+        return "\n".join([
+            f"{i}. {leg['player']}: {n}+ {KALSHI_STAT_WORD[stat]} (Kalshi line: over {n - 0.5}), side YES", game,
+            f"   Market ticker: {leg['kalshi_ticker']}",
+            f"   Page: {leg['kalshi_url']} (the game's {KALSHI_STAT_WORD[stat]} page; find the ticker's row)",
+            f"   Board price (best YES ask): ${float(leg['kalshi_ask']):.2f}"])
+    return "\n".join([
+        f"{i}. {leg['player']} {n}+ {POLY_STAT_WORD[stat]} (rules: records {n} or more {POLY_STAT_WORD[stat]}), side YES", game,
+        f"   Market id: {leg['market_slug']}",
+        f"   Page: {leg['market_url']} (the game's page; open the player props and find this exact market)",
+        f"   Board price (best YES ask): ${float(leg['ask']):.2f}"])
+
+
+def browser_prompt(legs: list[Mapping], venue: str) -> str:
+    """A prompt for a browser agent (e.g. Claude in Chrome) to put exactly these legs, YES side, on the venue's
+    combo slip and stop before any stake or confirmation. Only legs the user ticked; never chooses legs."""
+    if venue not in ("polymarket", "kalshi"):
+        raise PromptError("venue must be polymarket or kalshi")
+    if len(legs) < 2:
+        raise PromptError("tick at least 2 legs")
+    listed = (lambda l: l.get("kalshi_status") == "matched" and l.get("kalshi_ticker") and l.get("kalshi_url")) \
+        if venue == "kalshi" else (lambda l: l.get("market_slug") and l.get("market_url") and _p(l.get("ask")) is not None)
+    missing = [f"{l['player']} {l['stat']} {int(l['line'])}+" for l in legs if not listed(l)]
+    if missing:
+        where = "Kalshi (no exact match)" if venue == "kalshi" else "Polymarket US (manual leg, no market)"
+        raise PromptError(f"not on {where}: {', '.join(missing)}")
+    name = "Kalshi" if venue == "kalshi" else "Polymarket US"
+    return "\n".join([
+        f"Help me set up a combo (parlay) on {name} in my browser. Do NOT place, submit or confirm any order.",
+        "",
+        "For each leg below, in order:",
+        "1. Open the page given for the leg.",
+        "2. Find the exact market: the player, stat and line must match exactly as written, on the YES side.",
+        "   If the player, stat or line is different, or the market is missing or closed, skip that leg and",
+        "   tell me why. Never substitute a different line, player or stat.",
+        "3. Add that market's YES side to the combo/parlay slip.",
+        f"4. Read the current YES price. If it differs from the board price below by more than {round(PRICE_TOLERANCE * 100)}¢,",
+        "   report it with both prices.",
+        "",
+        "Then STOP. Do not enter a stake or amount, do not confirm, and do not submit the order. Leave the slip for",
+        "me to review. Report: legs added, legs skipped (and why), and any price that moved more than",
+        f"{round(PRICE_TOLERANCE * 100)}¢.",
+        "",
+        f"Legs ({len(legs)}):",
+        "\n\n".join(_leg_block(i + 1, l, venue) for i, l in enumerate(legs)),
+    ])
