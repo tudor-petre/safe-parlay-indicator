@@ -87,14 +87,14 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, date, stats }: {
   )
 }
 
-/** Implied combo price per venue (product of each leg's ask + fee) and Kalshi combo support. Display only. */
+/** Implied combo price per $1 payout on each venue (product of each leg's one-contract all-in price) and Kalshi combo support. Display only. */
 function Venues({ c, n }: { c: Check; n: number }) {
   const show = (v: Check['venues']['kalshi'], venue: string) => v.price != null
     ? `${price(v.price, 3)} (${v.multiplier?.toFixed(2)}x)`
     : v.missing === n ? '?' : `${v.missing} leg${v.missing > 1 ? 's' : ''} not on ${venue}`
   return (
     <div className="mt-3 rounded-panel bg-raised px-3 py-2 text-xs">
-      <div className="mb-1 font-semibold text-ink-soft">Implied combo price (product of ask + fee)</div>
+      <div className="mb-1 font-semibold text-ink-soft">Implied combo price per $1 payout <span className="font-normal text-mute">(product of each leg's ask + fee)</span></div>
       <div className="grid grid-cols-2 gap-x-3 tabular-nums">
         <span className="text-mute">Polymarket</span><span className="text-right">{show(c.venues.polymarket, 'Polymarket')}</span>
         <span className="text-mute">Kalshi</span><span className="text-right">{show(c.venues.kalshi, 'Kalshi')}</span>

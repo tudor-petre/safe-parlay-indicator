@@ -1,6 +1,5 @@
 """Per-prop metrics from SPEC.md "Per-prop metrics". Pure functions: plain data in, plain data out."""
 
-import math
 from decimal import ROUND_CEILING, ROUND_HALF_EVEN, Decimal
 from statistics import mean, pstdev
 
@@ -48,7 +47,7 @@ def taker_fee(ask: float, theta: float) -> float:
 
 def kalshi_fee(ask: float, multiplier: float = 1.0) -> float:
     """Kalshi taker fee per contract, 0.07 * multiplier * p * (1 - p), unrounded (rounding is per order, see
-    order_costs). Kalshi fee schedule, July 2026 (7.7.26 update). Display only: Kalshi never feeds edge."""
+    unit_prices). Kalshi fee schedule, July 2026 (7.7.26 update). Display only: Kalshi never feeds edge."""
     return 0.07 * multiplier * ask * (1 - ask)
 
 
@@ -84,17 +83,11 @@ def kalshi_order(contracts: int, ask: float, multiplier: float = 1.0) -> float:
     return float((cost + fee).quantize(Decimal("0.0001"), ROUND_CEILING))
 
 
-def order_costs(stake: float, poly_ask: float, theta: float, kalshi_ask: float, multiplier: float = 1.0) -> dict | None:
-    """The same whole number of contracts priced on both venues: the most `stake` buys on the dearer one.
-    None if the stake can't buy one contract there. `cheaper` is "same" within the rounding error."""
-    per = max(poly_ask + taker_fee(poly_ask, theta), kalshi_ask + kalshi_fee(kalshi_ask, multiplier))
-    c = math.floor(stake / per)
-    while c > 0 and max(polymarket_order(c, poly_ask, theta), kalshi_order(c, kalshi_ask, multiplier)) > stake:
-        c -= 1  # rounding pushed an order over the stake
-    if c <= 0:
-        return None
-    poly, kalshi = polymarket_order(c, poly_ask, theta), kalshi_order(c, kalshi_ask, multiplier)
-    return {"contracts": c, "polymarket": poly, "kalshi": kalshi, "cheaper": cheaper(poly, kalshi, tol=ORDER_ROUNDING)}
+def unit_prices(poly_ask: float, theta: float, kalshi_ask: float, multiplier: float = 1.0) -> dict:
+    """All-in price of one contract (C = 1) on each venue, each with its own rounding: what a $1 payout costs.
+    `cheaper` is "same" when the two are within the rounding error (ORDER_ROUNDING)."""
+    poly, kalshi = polymarket_order(1, poly_ask, theta), kalshi_order(1, kalshi_ask, multiplier)
+    return {"polymarket": poly, "kalshi": kalshi, "cheaper": cheaper(poly, kalshi, tol=ORDER_ROUNDING)}
 
 
 def comfort_score(avg_margin: float, std: float) -> float:

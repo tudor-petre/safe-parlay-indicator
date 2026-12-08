@@ -361,11 +361,12 @@ Display only: Kalshi prices never feed p, edge, filters or ranking (`spi/sources
   - Maker: `round up(M x 0.0175 x C x P x (1-P))`, with M "default is 0", so no maker fee unless the series
     says so. Charged only on orders that are matched.
   - These series: `fee_type: "quadratic"`, `fee_multiplier: 1`.
-- **Order comparison (app):** for the stake setting (default $10), the app prices the same whole number of
-  contracts on both venues: the most the stake buys on the dearer one, each with its own rounding.
-  - Polymarket: the order's fee is rounded to the nearest cent (banker's rounding, see Fees above).
-  - Kalshi: fee + cost is rounded up to $0.0001.
-  - "Same price" when the totals are within $0.0051 (half a cent + a centicent).
+- **Price comparison (app):** the all-in price of **one contract** (C = 1) on each venue, i.e. what a $1
+  payout costs, each with its own rounding:
+  - Polymarket: ask + θ·p·(1−p), with the order's fee rounded to the nearest cent (banker's rounding, see Fees
+    above). At C = 1 that rounding can be up to half a cent.
+  - Kalshi: ask + 0.07·M·p·(1−p), with fee + cost rounded up to $0.0001.
+  - "Same price" when the two are within $0.0051 (half a cent + a centicent).
 - **Combos:**
   - Open collection `KXMVESPORTSMULTIGAMEEXTENDED-R`: "resolves to YES only if every associated market
     resolves to YES".

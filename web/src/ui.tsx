@@ -127,16 +127,18 @@ export function Injury({ status, note }: { status: string; note?: string }) {
 }
 
 const CHEAPER_LOOK: Record<string, { label: string; cls: string; title: string }> = {
-  polymarket: { label: 'POLY', cls: 'bg-poly-bg text-poly ring-1 ring-poly/50', title: 'Cheaper on Polymarket for your stake, fees included' },
-  kalshi: { label: 'KALSHI', cls: 'bg-kalshi-bg text-kalshi ring-1 ring-kalshi/50', title: 'Cheaper on Kalshi for your stake, fees included' },
+  polymarket: { label: 'POLY', cls: 'bg-poly-bg text-poly ring-1 ring-poly/50', title: 'Cheaper on Polymarket' },
+  kalshi: { label: 'KALSHI', cls: 'bg-kalshi-bg text-kalshi ring-1 ring-kalshi/50', title: 'Cheaper on Kalshi' },
   same: { label: 'SAME', cls: 'bg-subtle text-mute', title: 'Same price within fee rounding' },
 }
 
-/** Which venue is cheaper for the stake. "?" when Kalshi has no matching market, didn't load, or the stake buys nothing. */
-export function CheaperBadge({ on }: { on: string | null }) {
+/** Which venue is cheaper for one contract, fees included; the tooltip gives both per-contract prices.
+ *  "?" when Kalshi has no matching market or didn't load. */
+export function CheaperBadge({ on, poly, kalshi }: { on: string | null; poly?: number | null; kalshi?: number | null }) {
   const look = on ? CHEAPER_LOOK[on] : undefined
   if (!look) return <span className="text-mute" title="No Kalshi price to compare (no matching market, or Kalshi didn't load)">?</span>
-  return <span title={look.title} className={`inline-flex min-w-14 justify-center rounded-tag px-1.5 py-0.5 text-[11px] font-bold tracking-wide ${look.cls}`}>{look.label}</span>
+  const prices = poly != null && kalshi != null ? ` · per contract, fees included: Polymarket $${poly.toFixed(2)} · Kalshi $${kalshi.toFixed(4)}` : ''
+  return <span title={look.title + prices} className={`inline-flex min-w-14 justify-center rounded-tag px-1.5 py-0.5 text-[11px] font-bold tracking-wide ${look.cls}`}>{look.label}</span>
 }
 
 export function Chip({ children, tone = 'mute', title }: { children: ReactNode; tone?: 'mute' | 'warn' | 'bad' | 'good' | 'accent'; title?: string }) {
