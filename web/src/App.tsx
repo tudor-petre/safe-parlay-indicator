@@ -181,7 +181,8 @@ function Header({ board, loading, onRefresh, date, onDate }: { board: BoardSumma
           const partial = name === 'Statz' && !err && Object.keys(board.statz_errors).length > 0
           const unused = name === 'Statz' && !err && board.prop_count === 0
           return (
-            <Chip key={name} tone={err ? 'bad' : unused ? 'mute' : partial ? 'warn' : 'good'}>
+            <Chip key={name} tone={err ? 'bad' : unused ? 'mute' : partial ? 'warn' : 'good'}
+              title={err ?? (partial ? Object.entries(board.statz_errors).map(([what, e]) => `${what}: ${e}\n  → ${board.statz_effects[what]}`).join('\n') : undefined)}>
               {err ? '✗' : unused ? '–' : partial ? '⚠' : '✓'} {name}{partial ? `: ${Object.keys(board.statz_errors).length} failed calls` : unused ? ': not called' : ''}
             </Chip>
           )

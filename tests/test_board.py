@@ -85,7 +85,7 @@ def hale_board(asks: dict[int, float]):
     matches = [Match(prop=pts.model_copy(update={"line": line, "yes_best_ask": ask, "market_slug": f"m{line}"}),
                      player=player, method="exact", team_mismatch=False) for line, ask in asks.items()]
     return bd.Board(day=DAY, fetched_at=BEFORE_TIP, sources={"Polymarket": None, "Statz": None}, prop_count=len(asks),
-                    matches=matches, logs={"marcus-hale": log}, grids={"PHI": grid})
+                    matches=matches, logs={"marcus-hale": log}, grids={"PHI": grid}, injuries={"PHI": []})
 
 
 def test_simulated_out_marks_the_top_player_out():
@@ -185,3 +185,41 @@ def test_book_read_finishes_when_books_hang_or_stay_rate_limited(monkeypatch, mo
     srv.shutdown()
     assert set(b.books) == {"m6", "m1"} and elapsed < 3  # 2 books x 2 tries, each capped: finished, not stuck
     assert all(isinstance(v, str) and error in v for v in b.books.values())
+
+
+def test_error_effects_name_what_each_failure_blanks():
+    b = hale_board({6: 0.5, 10: 0.6})  # 2 PHI legs, both Marcus Hale
+    errors = {"game log marcus-hale": "x", "injuries PHI": "x", "search Tomas Vidovic": "x",
+              "points allowed ranks": "x", "schedule 2026-12-04": "x", "schedule 2026-12-03": "x", "odd thing": "x"}
+    fx = bd.error_effects(errors, b.matches, DAY)
+    assert fx["game log marcus-hale"] == "2 props of marcus-hale left off the board"
+    assert fx["injuries PHI"].endswith("injury Unknown, injury flag ? on 2 PHI legs")
+    assert fx["search Tomas Vidovic"].startswith("Tomas Vidovic's props unmatched")
+    assert fx["points allowed ranks"] == "matchup flag ? on every leg"
+    assert fx["schedule 2026-12-04"].startswith("blowout flag ?") and fx["schedule 2026-12-03"].startswith("back-to-back")
+    assert fx["odd thing"] == "effect not mapped"
+
+
+def test_statz_failures_are_logged_with_their_effect(monkeypatch, caplog):
+    monkeypatch.setattr(bd, "fetch_nba_props", lambda day: (fake_props(day)[0], []))
+    async def partial(day, props, b):
+        b.errors["projections PHI"] = "StatzError: get_player_projections({'team': 'PHI'}): ReadTimeout: "
+    monkeypatch.setattr(bd, "_fetch_stats", partial)
+    with caplog.at_level("WARNING", logger="spi.board"):
+        bd.build_board(DAY)
+    assert "[projections PHI] StatzError: get_player_projections" in caplog.text and "projection flag ?" in caplog.text
+
+
+def test_failed_injury_report_is_unknown_not_healthy():
+    from spi.filters import add_flags, apply_filters
+    b = hale_board({6: 0.85, 1: 0.90})
+    ok = b.score()
+    b.injuries = {}  # the PHI injury call failed
+    df = b.score()
+    assert set(df.injury) == {"Unknown"}
+    assert df[["p_adj", "edge_adj", "edge_raw"]].equals(ok[["p_adj", "edge_adj", "edge_raw"]])  # p and edge unchanged
+    flagged = add_flags(df, games=None, played_yesterday=None, minutes_ratio=0.7, minutes_max_std=6,
+                        blowout_threshold=80, projection_margin=0, injury_statuses=["Out"], def_ranks=None,
+                        leaders={"PHI": []}, injuries=b.injuries, cushion_pct=0.1, bench_minutes=15)
+    assert list(flagged.flag_injury) == [None, None] and all("injury?" in t for t in flagged.flag_text)
+    assert len(apply_filters(flagged, [])) == 2 and len(apply_filters(flagged, ["injury"])) == 0

@@ -24,7 +24,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from spi import config
-from spi.board import SIMULATIONS, Board, build_board, filter_and_rank, skipped_summary
+from spi.board import SIMULATIONS, Board, build_board, error_effects, filter_and_rank, skipped_summary
 from spi.filters import add_flags, apply_filters, best_leg_per_game
 import spi.combos as combos_mod  # COMBOS_DIR read at call time (SPI_COMBOS_DIR / tests)
 import spi.picks as picks_mod  # PICKS_PATH read at call time (SPI_PICKS_PATH / tests)
@@ -229,7 +229,7 @@ def board_summary(board_id: str):
                       "props": sum(1 for mt in b.matches if {mt.prop.team, mt.prop.opponent} == {g.away.abbr, g.home.abbr})})
     return {
         "id": board_id, "date": b.day.isoformat(), "fetched_at": b.fetched_at.isoformat(),
-        "sources": b.sources, "statz_errors": b.errors, "prop_count": b.prop_count, "matched": len(b.matches),
+        "sources": b.sources, "statz_errors": b.errors, "statz_effects": error_effects(b.errors, b.matches, b.day), "prop_count": b.prop_count, "matched": len(b.matches),
         "games": games, "games_known": b.games is not None,
         "skipped": skipped_summary(b.skipped), "skipped_count": len(b.skipped),
         "unmatched": [{"player": n, "team": t, "reason": r, "props": c} for (n, t, r), c in unmatched.items()],

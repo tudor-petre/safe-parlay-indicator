@@ -133,7 +133,10 @@ class Statz:
 
     async def _call(self, tool: str, args: dict) -> dict:
         async with self._sem:
-            res = await self._session.call_tool(tool, args)
+            try:
+                res = await self._session.call_tool(tool, args)
+            except Exception as e:  # timeout / HTTP / transport: keep which call it was
+                raise StatzError(f"{tool}({args}): {type(e).__name__}: {e}") from e
         if res.is_error or res.structured_content is None:
             text = " ".join(getattr(c, "text", "") for c in res.content)
             raise StatzError(f"{tool}({args}): {text or 'no structured result'}")

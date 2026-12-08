@@ -52,8 +52,9 @@ def projection_short(projection: float | None, line: int, *, margin: float) -> b
     return None if projection is None or pd.isna(projection) else projection < line + margin
 
 
-def injury_flagged(status: str, statuses: Iterable[str]) -> bool:
-    return status in set(statuses)
+def injury_flagged(status: str, statuses: Iterable[str]) -> bool | None:
+    """None when his status is Unknown (the team's injury report didn't load)."""
+    return None if status == "Unknown" else status in set(statuses)
 
 
 def tough_matchup(stat: str, opponent: str, ranks: dict[str, int] | None, *, top_n: int) -> bool | None:
@@ -92,9 +93,9 @@ def teammates_out(slug: str, team: str, leaders: dict[str, list[str]], injuries:
     return [out[s] for s in leaders[team] if s != slug and s in out]
 
 
-def injury_or_teammate(own: bool, mates: list[str] | None) -> bool | None:
-    """Own status flagged, or a top teammate Out. Unknown only when his own status is clear and the teammate check can't run."""
-    return True if own or mates else (None if mates is None else False)
+def injury_or_teammate(own: bool | None, mates: list[str] | None) -> bool | None:
+    """Own status flagged, or a top teammate Out. Otherwise unknown if either check can't run."""
+    return True if own or mates else (None if own is None or mates is None else False)
 
 
 def best_leg_per_game(df: pd.DataFrame, rank_by: str) -> pd.Series:
@@ -152,10 +153,13 @@ def add_flags(df: pd.DataFrame, *, games: list[Game] | None, played_yesterday: s
 
 
 def apply_filters(df: pd.DataFrame, hide: Iterable[str]) -> pd.DataFrame:
-    """Drop rows whose flag is True for every name in `hide` (e.g. {"minutes", "b2b"}). None never hides."""
+    """Drop rows whose flag is True for every name in `hide` (e.g. {"minutes", "b2b"}). None never hides,
+    except injury: a player whose own status is Unknown is hidden too, never passed as healthy."""
     if not len(df):
         return df
     keep = pd.Series(True, index=df.index)
     for name in hide:
         keep &= df[f"flag_{name}"].map(lambda v: flag_state(v) is not True)
+        if name == "injury":
+            keep &= df.injury.ne("Unknown")
     return df[keep]

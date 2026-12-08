@@ -19,6 +19,7 @@ export type BoardSummary = {
   fetched_at: string
   sources: Record<string, string | null>
   statz_errors: Record<string, string>
+  statz_effects: Record<string, string>  // same keys: what each failure leaves out or "?" on the board
   prop_count: number
   matched: number
   games: Game[]

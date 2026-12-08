@@ -34,9 +34,10 @@ export function flagExplanations(l: Leg, p: Params): Explanation[] {
     const mates = l.teammates_out ?? []
     if (own) add('red', 'Injury', `He is listed ${l.injury} on the injury report${l.injury_note ? `: ${l.injury_note}` : '.'}`)
     if (mates.length) add('red', 'Teammate out', `His team's top-2 scorer${mates.length > 1 ? 's' : ''} ${list(mates)} ${mates.length > 1 ? 'are' : 'is'} listed Out: his role and shots may change.`)
-  } else if (l.flag_injury === null) {
+  } else if (l.flag_injury === null && l.injury !== 'Unknown') {
     add('grey', 'Injury?', `His own status is clear, but the team's top scorers or injury report didn't load, so the teammate check can't run.`)
   }
+  if (l.injury === 'Unknown') add('grey', 'Injury status unknown', `${l.team}'s injury report didn't load from Statz this refresh, so his status isn't known. Not shown as Healthy; the injury filter hides him.`)
   if (l.flag_projection) add('orange', 'Projection below the line', `Statz projects ${l.projection?.toFixed(1)} ${l.stat}; the filter wants at least ${l.line} + ${p.proj_margin} = ${l.line + p.proj_margin}.`)
   else if (l.flag_projection === null) add('grey', 'Projection?', `Statz has no ${l.stat} projection for him today, so this check can't run.`)
   if (l.flag_cushion) add('orange', 'Thin cushion', `He averages ${l.avg_stat?.toFixed(1)} ${l.stat} over his last ${l.games} games, within ${Math.round(p.cushion * 100)}% of the line ${l.line} (or below it).`)
