@@ -75,6 +75,7 @@ class Params(BaseModel):
     nm_3pm: int = config.NEAR_MISS["3PM"]
     min_streak: int = config.MIN_STREAK
     max_price: float = config.MAX_PRICE
+    min_hit_rate: float = config.MIN_HIT_RATE
     stat: str = "All"  # the pill: All / PTS / REB / AST / 3PM
     rank_by: str = "edge_adj"
     hide: list[str] = []  # flag names: injury, watch, matchup, cushion, bench, minutes, b2b, blowout, projection
@@ -93,7 +94,8 @@ def params(
     k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN, tier: str = config.FEE_TIER,
     nm_pts: int = config.NEAR_MISS["PTS"], nm_reb: int = config.NEAR_MISS["REB"],
     nm_ast: int = config.NEAR_MISS["AST"], nm_3pm: int = config.NEAR_MISS["3PM"],
-    min_streak: int = config.MIN_STREAK, max_price: float = config.MAX_PRICE, stat: str = "All",
+    min_streak: int = config.MIN_STREAK, max_price: float = config.MAX_PRICE,
+    min_hit_rate: float = config.MIN_HIT_RATE, stat: str = "All",
     rank_by: str = "edge_adj", hide: Annotated[list[str], Query()] = [],
     mins_ratio: float = config.MINUTES_RATIO, mins_std: float = config.MINUTES_MAX_STD,
     blowout: float = config.BLOWOUT_WIN_PROB, proj_margin: float = config.PROJECTION_MARGIN,
@@ -107,7 +109,7 @@ def params(
     if stat != "All" and stat not in config.STATS:
         raise HTTPException(422, f"stat must be All or one of {config.STATS}")
     return Params(k=k, m=m, tier=tier, nm_pts=nm_pts, nm_reb=nm_reb, nm_ast=nm_ast, nm_3pm=nm_3pm,
-                  min_streak=min_streak, max_price=max_price, stat=stat, rank_by=rank_by, hide=hide,
+                  min_streak=min_streak, max_price=max_price, min_hit_rate=min_hit_rate, stat=stat, rank_by=rank_by, hide=hide,
                   mins_ratio=mins_ratio, mins_std=mins_std, blowout=blowout, proj_margin=proj_margin,
                   cushion=cushion, bench_min=bench_min,
                   inj=list(config.INJURY_STATUSES) if inj is None else inj, game=game, best=best)
@@ -130,7 +132,7 @@ def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
     if not len(df):
         return df, df
     df = _flagged(b, p, df)
-    ranked = apply_filters(filter_and_rank(df, min_streak=p.min_streak, max_price=p.max_price,
+    ranked = apply_filters(filter_and_rank(df, min_streak=p.min_streak, max_price=p.max_price, min_hit_rate=p.min_hit_rate,
                                            stats=config.STATS, rank_by=p.rank_by), p.hide).reset_index(drop=True)
     if not len(ranked):
         return ranked, ranked

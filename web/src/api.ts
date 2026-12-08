@@ -145,6 +145,7 @@ export type Params = {
   nm_3pm: number
   min_streak: number
   max_price: number
+  min_hit_rate: number
   stat: 'All' | Stat
   rank_by: 'edge_adj' | 'edge_raw'
   hide: string[]

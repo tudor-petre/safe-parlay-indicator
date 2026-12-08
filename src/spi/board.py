@@ -175,11 +175,13 @@ _EFFECTS = ("points allowed ranks", "game log", "team roster", "search", "injuri
             "scoring leaders", "schedule")
 
 
-def filter_and_rank(df: pd.DataFrame, *, min_streak: int, max_price: float, stats, rank_by: str) -> pd.DataFrame:
-    """Pure: always-on filters (max price on the ask alone), ranked by `rank_by`, Out players last."""
+def filter_and_rank(df: pd.DataFrame, *, min_streak: int, max_price: float, stats, rank_by: str,
+                    min_hit_rate: float = 0.0) -> pd.DataFrame:
+    """Pure: always-on filters (max price on the ask alone, hits/games >= min_hit_rate), ranked by
+    `rank_by`, Out players last. Filters only drop rows: p, edge and order are untouched."""
     if not len(df):
         return df
-    f = df[(df.streak >= min_streak) & (df.ask <= max_price) & df.stat.isin(stats)]
+    f = df[(df.streak >= min_streak) & (df.ask <= max_price) & df.stat.isin(stats) & (df.hit_rate >= min_hit_rate)]
     return (f.assign(_out=f.injury.eq("Out")).sort_values(["_out", rank_by], ascending=[True, False])
              .drop(columns="_out").reset_index(drop=True))
 
