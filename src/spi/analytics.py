@@ -1,5 +1,7 @@
 """Per-prop metrics from SPEC.md "Per-prop metrics". Pure functions: plain data in, plain data out."""
 
+import math
+from decimal import ROUND_CEILING, ROUND_HALF_EVEN, Decimal
 from statistics import mean, pstdev
 
 from spi.models import GameLog
@@ -45,8 +47,8 @@ def taker_fee(ask: float, theta: float) -> float:
 
 
 def kalshi_fee(ask: float, multiplier: float = 1.0) -> float:
-    """Kalshi taker fee per contract, 0.07 * multiplier * p * (1 - p), unrounded (Kalshi rounds per fill).
-    Display only: Kalshi never feeds edge."""
+    """Kalshi taker fee per contract, 0.07 * multiplier * p * (1 - p), unrounded (rounding is per order, see
+    order_costs). Kalshi fee schedule, July 2026 (7.7.26 update). Display only: Kalshi never feeds edge."""
     return 0.07 * multiplier * ask * (1 - ask)
 
 
@@ -58,6 +60,41 @@ def cheaper(poly_cost: float | None, kalshi_cost: float | None, tol: float = 0.0
     if abs(poly_cost - kalshi_cost) <= tol:
         return "same"
     return "kalshi" if kalshi_cost < poly_cost else "polymarket"
+
+
+# Worst-case rounding gap between the two venues' order totals: Polymarket rounds the order's fee to the
+# nearest cent (half a cent either way), Kalshi rounds fee + cost up to the next $0.0001.
+ORDER_ROUNDING = 0.005 + 0.0001
+
+
+def _d(x: float) -> Decimal:
+    return Decimal(repr(x))
+
+
+def polymarket_order(contracts: int, ask: float, theta: float) -> float:
+    """Polymarket US: contracts x ask + the order's fee theta * C * p * (1 - p), rounded to the cent (banker's)."""
+    fee = (_d(theta) * contracts * _d(ask) * (1 - _d(ask))).quantize(Decimal("0.01"), ROUND_HALF_EVEN)
+    return float(contracts * _d(ask) + fee)
+
+
+def kalshi_order(contracts: int, ask: float, multiplier: float = 1.0) -> float:
+    """Kalshi: fee = round up(M x 0.07 x C x P x (1 - P)) such that fee + position cost is a whole centicent."""
+    cost = contracts * _d(ask)
+    fee = _d(multiplier) * Decimal("0.07") * contracts * _d(ask) * (1 - _d(ask))
+    return float((cost + fee).quantize(Decimal("0.0001"), ROUND_CEILING))
+
+
+def order_costs(stake: float, poly_ask: float, theta: float, kalshi_ask: float, multiplier: float = 1.0) -> dict | None:
+    """The same whole number of contracts priced on both venues: the most `stake` buys on the dearer one.
+    None if the stake can't buy one contract there. `cheaper` is "same" within the rounding error."""
+    per = max(poly_ask + taker_fee(poly_ask, theta), kalshi_ask + kalshi_fee(kalshi_ask, multiplier))
+    c = math.floor(stake / per)
+    while c > 0 and max(polymarket_order(c, poly_ask, theta), kalshi_order(c, kalshi_ask, multiplier)) > stake:
+        c -= 1  # rounding pushed an order over the stake
+    if c <= 0:
+        return None
+    poly, kalshi = polymarket_order(c, poly_ask, theta), kalshi_order(c, kalshi_ask, multiplier)
+    return {"contracts": c, "polymarket": poly, "kalshi": kalshi, "cheaper": cheaper(poly, kalshi, tol=ORDER_ROUNDING)}
 
 
 def comfort_score(avg_margin: float, std: float) -> float:

@@ -186,6 +186,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
         <div className="reveal grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
           <Slider label="Min streak (games)" value={p.min_streak} min={1} max={cfg.streak_cap} step={1} fmt={(v) => String(v)} onChange={(v) => set({ min_streak: v })} />
           <Slider label="Max price (ask)" value={p.max_price} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ max_price: v })} />
+          <Slider label="Stake for the Kalshi comparison" value={p.stake} min={1} max={200} step={1} fmt={(v) => `$${v}`} onChange={(v) => set({ stake: v })} />
           <div className="flex items-center gap-3">
             <span className="text-mute">Rank by</span>
             <Pills options={[{ id: 'edge_adj', label: 'Edge (adj)' }, { id: 'edge_raw', label: 'Edge (raw)' }]} value={p.rank_by} onChange={(v) => set({ rank_by: v })} />

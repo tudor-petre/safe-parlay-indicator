@@ -145,9 +145,13 @@ as `name?` and never hides a leg.
   that two Kalshi players share on a team is ambiguous: no match. Never fuzzy. The Skipped tab shows the
   counts (matched / line not on Kalshi / player not on Kalshi / no Kalshi game / ambiguous / Kalshi markets
   unmatched).
-- Per leg: Kalshi all-in = yes ask + 0.07 × fee multiplier × p × (1 − p); Polymarket all-in = ask + fee.
-  Leg detail: both all-in prices and a "Cheaper on Kalshi / Polymarket / Same price" tag (within $0.0005),
-  plus Kalshi's bid, ticker and how its settlement differs.
+- Per leg, for a **stake** (Filters, default $10): the same whole number of contracts (the most the stake
+  buys on the dearer venue) priced on both venues with each venue's fee rounding.
+  - Polymarket: C × ask + θ·C·p·(1−p), with the fee rounded to the cent.
+  - Kalshi: C × ask + 0.07·M·C·p·(1−p), with fee + cost rounded up to $0.0001.
+  - Leg detail shows both totals and the per-contract all-in prices. The tag reads "Cheaper on Kalshi" or
+    "Cheaper on Polymarket", or "Same price" when the totals are within the rounding error ($0.0051).
+  - It also shows Kalshi's bid, ticker and how its settlement differs.
 - Never feeds p, edge, filters or ranking. If Kalshi fails: red Kalshi source, "?" per leg.
 
 ## Combos (v1.3): checker and live tracker

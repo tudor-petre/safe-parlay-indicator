@@ -353,11 +353,19 @@ Display only: Kalshi prices never feed p, edge, filters or ranking (`spi/sources
 - **Rules (`rules_secondary`):** "If a player is inactive, or active but never takes the court, the market
   settles to a fair price." Stats are final at expiration, and **corrections before expiration count**,
   unlike Polymarket, which settles on the first official game book. Sources: ESPN / the NBA.
-- **Fees:**
-  - Series `fee_type: "quadratic"`, `fee_multiplier: 1`.
-  - Taker fee per contract taken as `0.07 × multiplier × P × (1 − P)`, shown unrounded.
-  - **Unverified against Kalshi's own fee schedule**, which answered 429. The formula comes from secondary
-    sources and CFTC filings. Kalshi's docs say fees round up per fill to $0.000001.
+- **Fees (verified 2026-12-08 in Kalshi's "Fee Schedule for July 2026 – 7.7.26 Update", p. 2, "Trading Fees"):**
+  - Taker: `fees = round up(M x 0.07 x C x P x (1-P))`. P is the price in dollars, C the number of contracts
+    in the order, and M "the multiplier for each contract (default is 1 unless otherwise indicated)".
+  - Rounding: "rounds up such that the fee + positionCost is rounded to a centicent". So per order, up to
+    $0.0001, not to the cent.
+  - Maker: `round up(M x 0.0175 x C x P x (1-P))`, with M "default is 0", so no maker fee unless the series
+    says so. Charged only on orders that are matched.
+  - These series: `fee_type: "quadratic"`, `fee_multiplier: 1`.
+- **Order comparison (app):** for the stake setting (default $10), the app prices the same whole number of
+  contracts on both venues: the most the stake buys on the dearer one, each with its own rounding.
+  - Polymarket: the order's fee is rounded to the nearest cent (banker's rounding, see Fees above).
+  - Kalshi: fee + cost is rounded up to $0.0001.
+  - "Same price" when the totals are within $0.0051 (half a cent + a centicent).
 - **Combos:**
   - Open collection `KXMVESPORTSMULTIGAMEEXTENDED-R`: "resolves to YES only if every associated market
     resolves to YES".

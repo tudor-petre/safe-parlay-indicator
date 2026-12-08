@@ -158,3 +158,42 @@ def test_checker_venue_totals_and_kalshi_combo_support():
     assert unknown["kalshi_combo"] == "?" and unknown["venues"]["kalshi"]["missing"] == 1
     manual = {"p_adj": None, "team": "BOS", "opponent": "NYK", "game_date": "2026-12-04"}  # no prices at all
     assert check([leg(0.9, 0.8), manual], None)["kalshi_combo"] == "?"
+
+
+# --- the same stake on both venues (Kalshi fee schedule, July 2026: per order, rounded up to $0.0001) ---
+
+
+def test_order_totals_use_each_venues_rounding():
+    from spi.analytics import kalshi_order, polymarket_order
+    # Polymarket: 12 x 0.82 = 9.84; fee 0.11 x 12 x 0.82 x 0.18 = 0.194832 -> 0.19 (nearest cent) = 10.03
+    assert polymarket_order(12, 0.82, 0.11) == pytest.approx(10.03)
+    # Kalshi: 12 x 0.81 = 9.72; fee 0.07 x 12 x 0.81 x 0.19 = 0.129276; 9.849276 rounded UP to 9.8493
+    assert kalshi_order(12, 0.81) == pytest.approx(9.8493)
+    assert kalshi_order(1, 0.50) == pytest.approx(0.5175)  # 0.5 + 0.0175 exactly: no rounding
+    assert kalshi_order(3, 0.33) == pytest.approx(1.0365)  # 0.99 + 0.046431 = 1.036431, rounded UP to 1.0365
+
+
+def test_order_costs_for_a_stake():
+    from spi.analytics import ORDER_ROUNDING, order_costs
+    # all-in per contract: Polymarket 0.82 + 0.016236 = 0.836236 (dearer); $10 / 0.836236 = 11.96 -> 11 contracts
+    o = order_costs(10, 0.82, 0.11, 0.81)
+    # Polymarket 11 x 0.82 = 9.02 + 0.178596 -> 0.18 = 9.20; Kalshi 8.91 + 0.118503 -> 9.0286 (rounded up)
+    assert o == {"contracts": 11, "polymarket": pytest.approx(9.20), "kalshi": pytest.approx(9.0286), "cheaper": "kalshi"}
+    assert order_costs(0.5, 0.90, 0.11, 0.90) is None  # $0.50 can't buy one contract
+    # 1 contract at 0.50: Polymarket 0.50 + 0.0275 -> 0.03 (nearest cent) = 0.53; Kalshi 0.5175.
+    # A 0.0125 gap is more than rounding (0.0051): Kalshi. At 0.99 / 0.99: Polymarket 0.99 + 0.001089 -> 0.00 = 0.99,
+    # Kalshi 0.99 + 0.000693 -> 0.9907: 0.0007 apart, inside the rounding error -> same.
+    assert order_costs(0.6, 0.50, 0.11, 0.50)["cheaper"] == "kalshi"
+    same = order_costs(1, 0.99, 0.11, 0.99)
+    assert same["contracts"] == 1 and same["cheaper"] == "same" and ORDER_ROUNDING == pytest.approx(0.0051)
+
+
+def test_stake_changes_the_comparison_not_the_edge():
+    b = hale_board({10: 0.90})
+    k = prop(mk("KXNBAPTS", "points", "Marcus Hale", 10, "PHI", ask=0.80), "PTS")
+    b.kalshi, b.kalshi_combo = {"m10": k}, set()
+    r10 = b.score(stake=10).iloc[0]
+    r100 = b.score(stake=100).iloc[0]
+    # Polymarket all-in 0.9099 is dearer: $10 -> 10 contracts (9.00 + 0.099 -> 0.10 = 9.10); Kalshi 8.00 + 0.112 = 8.112
+    assert (r10.stake_contracts, r10.stake_polymarket, r10.stake_kalshi) == (10, pytest.approx(9.10), pytest.approx(8.112))
+    assert r100.stake_contracts == 109 and r10.edge_adj == r100.edge_adj

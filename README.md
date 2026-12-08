@@ -215,7 +215,7 @@ Click a row to open it.
 | Item | Meaning |
 |---|---|
 | Price (YES) | Best ask, bid, spread, fee, cost (best ask + fee), and a note if the ask has moved since the refresh |
-| vs Kalshi | The same bet's all-in price on Kalshi and a "Cheaper on …" tag. Edge still uses Polymarket only |
+| vs Kalshi | What your stake (Filters, default $10) buys on each venue: the same number of contracts, fees included, and a "Cheaper on …" or "Same price" tag. Edge still uses Polymarket only |
 | Order depth | Live YES order book: contracts offered at each ask, and bids |
 | Stat vs the line | Chart of (stat − line) per game played: green above the line, purple below |
 | p raw | Hit rate over the active streak, so 100% for every streak leg |

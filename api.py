@@ -74,6 +74,7 @@ class Params(BaseModel):
     nm_3pm: int = config.NEAR_MISS["3PM"]
     min_streak: int = config.MIN_STREAK
     max_price: float = config.MAX_PRICE
+    stake: float = config.STAKE  # $ for the Polymarket vs Kalshi order comparison (display only)
     stat: str = "All"  # the pill: All / PTS / REB / AST / 3PM
     rank_by: str = "edge_adj"
     hide: list[str] = []  # flag names: injury, watch, matchup, cushion, bench, minutes, b2b, blowout, projection
@@ -92,13 +93,15 @@ def params(
     k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN, tier: str = config.FEE_TIER,
     nm_pts: int = config.NEAR_MISS["PTS"], nm_reb: int = config.NEAR_MISS["REB"],
     nm_ast: int = config.NEAR_MISS["AST"], nm_3pm: int = config.NEAR_MISS["3PM"],
-    min_streak: int = config.MIN_STREAK, max_price: float = config.MAX_PRICE, stat: str = "All",
+    min_streak: int = config.MIN_STREAK, max_price: float = config.MAX_PRICE, stake: float = config.STAKE, stat: str = "All",
     rank_by: str = "edge_adj", hide: Annotated[list[str], Query()] = [],
     mins_ratio: float = config.MINUTES_RATIO, mins_std: float = config.MINUTES_MAX_STD,
     blowout: float = config.BLOWOUT_WIN_PROB, proj_margin: float = config.PROJECTION_MARGIN,
     cushion: float = config.CUSHION_PCT, bench_min: float = config.BENCH_MINUTES,
     inj: Annotated[list[str] | None, Query()] = None, game: str | None = None, best: bool = False,
 ) -> Params:
+    if not 0 < stake <= 100_000:
+        raise HTTPException(422, "stake must be more than $0")
     if tier not in config.FEE_TIERS:
         raise HTTPException(422, f"unknown fee tier {tier!r}")
     if rank_by not in ("edge_adj", "edge_raw"):
@@ -106,7 +109,7 @@ def params(
     if stat != "All" and stat not in config.STATS:
         raise HTTPException(422, f"stat must be All or one of {config.STATS}")
     return Params(k=k, m=m, tier=tier, nm_pts=nm_pts, nm_reb=nm_reb, nm_ast=nm_ast, nm_3pm=nm_3pm,
-                  min_streak=min_streak, max_price=max_price, stat=stat, rank_by=rank_by, hide=hide,
+                  min_streak=min_streak, max_price=max_price, stake=stake, stat=stat, rank_by=rank_by, hide=hide,
                   mins_ratio=mins_ratio, mins_std=mins_std, blowout=blowout, proj_margin=proj_margin,
                   cushion=cushion, bench_min=bench_min,
                   inj=list(config.INJURY_STATUSES) if inj is None else inj, game=game, best=best)
@@ -125,7 +128,7 @@ def _flagged(b: Board, p: Params, df: pd.DataFrame) -> pd.DataFrame:
 def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(legs passing the always-on and hide filters, the legs shown for the pill/game selection)."""
     df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier],
-                 near_miss={"PTS": p.nm_pts, "REB": p.nm_reb, "AST": p.nm_ast, "3PM": p.nm_3pm})
+                 near_miss={"PTS": p.nm_pts, "REB": p.nm_reb, "AST": p.nm_ast, "3PM": p.nm_3pm}, stake=p.stake)
     if not len(df):
         return df, df
     df = _flagged(b, p, df)
@@ -152,7 +155,7 @@ LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "li
               "hit_rate", "comfort", "min_margin", "avg_margin", "near_misses", "std", "dnps_last15", "injury",
               "injury_note", "projection", "proj_margin", "flag_text", "flag_minutes", "flag_b2b", "flag_blowout",
               "flag_projection", "flag_injury", "flag_watch", "flag_matchup", "flag_cushion", "flag_bench",
-              "watch_reason", "slate_unpublished", "opp_def_rank", "kalshi_status", "kalshi_ticker", "kalshi_ask", "kalshi_bid", "kalshi_fee", "kalshi_cost", "kalshi_dnp_rule", "cheaper_on", "kalshi_combo_ok", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
+              "watch_reason", "slate_unpublished", "opp_def_rank", "kalshi_status", "kalshi_ticker", "kalshi_ask", "kalshi_bid", "kalshi_fee", "kalshi_cost", "kalshi_dnp_rule", "cheaper_on", "stake", "stake_contracts", "stake_polymarket", "stake_kalshi", "kalshi_combo_ok", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
               "market_slug", "game_id", "last10"]
 
 
@@ -165,7 +168,7 @@ def _row(b: Board, p: Params, slug: str) -> pd.Series:
     ranked, _ = scored(b, p)
     hit = ranked[ranked.market_slug == slug] if len(ranked) else ranked
     if not len(hit):  # leg filtered out by the current settings: score it without the filters
-        df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier])
+        df = b.score(k=p.k, m=p.m, theta=config.FEE_TIERS[p.tier], stake=p.stake)
         df = _flagged(b, p, df) if len(df) else df
         hit = df[df.market_slug == slug] if len(df) else df
         if not len(hit):

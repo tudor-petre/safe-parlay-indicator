@@ -50,6 +50,8 @@ export type Leg = {
   kalshi_status: 'matched' | 'no market' | '?'; kalshi_ticker: string | null; kalshi_ask: number | null; kalshi_bid: number | null
   kalshi_fee: number | null; kalshi_cost: number | null; kalshi_dnp_rule: string | null
   cheaper_on: 'kalshi' | 'polymarket' | 'same' | null; kalshi_combo_ok: boolean | null
+  // the same whole number of contracts bought with `stake` on each venue, each with its own fee rounding
+  stake: number; stake_contracts: number | null; stake_polymarket: number | null; stake_kalshi: number | null
   edge_adj: number | null
   edge_raw: number | null
   p_adj: number | null
@@ -144,6 +146,7 @@ export type Params = {
   nm_3pm: number
   min_streak: number
   max_price: number
+  stake: number  // $ for the Polymarket vs Kalshi order comparison (display only)
   stat: 'All' | Stat
   rank_by: 'edge_adj' | 'edge_raw'
   hide: string[]

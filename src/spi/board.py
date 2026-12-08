@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 import pandas as pd
 
 from spi import config
-from spi.analytics import STAT_FIELD, cheaper, kalshi_fee, prop_metrics
+from spi.analytics import STAT_FIELD, kalshi_fee, order_costs, prop_metrics
 from spi.matching import confirm_teams, match_kalshi, match_props, needs_search
 from spi.filters import teams_that_played, unpublished
 from spi.models import Game, GameLog, Injury, KalshiProp, Match, Projection, Skipped, TeamGrid, Unmatched
@@ -49,9 +49,11 @@ class Board:
     books: dict[str, dict | str] = field(default_factory=dict)  # order books of legs opened in the detail panel, this refresh only
 
     def score(self, *, k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN,
-              theta: float = config.FEE_TIERS[config.FEE_TIER], near_miss: dict[str, int] = config.NEAR_MISS) -> pd.DataFrame:
+              theta: float = config.FEE_TIERS[config.FEE_TIER], near_miss: dict[str, int] = config.NEAR_MISS,
+              stake: float = config.STAKE) -> pd.DataFrame:
         return board_rows(self.matches, self.logs, self.grids, self.injuries, self.projections,
-                          k=k, m=m, theta=theta, near_miss=near_miss, kalshi=self.kalshi, kalshi_combo=self.kalshi_combo)
+                          k=k, m=m, theta=theta, near_miss=near_miss, kalshi=self.kalshi, kalshi_combo=self.kalshi_combo,
+                          stake=stake)
 
     def ensure_books(self, slugs) -> None:
         """Fetch the order book of each slug not yet fetched in this refresh, one call at a time
@@ -77,7 +79,8 @@ class Board:
 def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, TeamGrid],
                injuries: dict[str, list[Injury]], projections: dict[str, list[Projection]], *,
                k: float, m: float, theta: float, near_miss: dict[str, int] = config.NEAR_MISS,
-               kalshi: dict[str, KalshiProp] | None = None, kalshi_combo: set[str] | None = None) -> pd.DataFrame:
+               kalshi: dict[str, KalshiProp] | None = None, kalshi_combo: set[str] | None = None,
+               stake: float = config.STAKE) -> pd.DataFrame:
     """Pure: join each match with its log and context. Matches without a log are left out (caller reports).
     Kalshi columns are display only (None = Kalshi unknown); they never touch p, edge or the order."""
     inj = {i.slug: i for team in injuries.values() for i in team}
@@ -111,20 +114,25 @@ def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, 
             "dnp_rule": p.dnp_rule, "market_url": p.market_url, "market_slug": p.market_slug,
             "statz_slug": slug, "game_id": p.game_id, "rules_text": p.rules_text,
         })
-        rows[-1].update(kalshi_cols(kalshi, kalshi_combo, p.market_slug, rows[-1]["cost"]))
+        rows[-1].update(kalshi_cols(kalshi, kalshi_combo, p.market_slug, p.yes_best_ask, theta, stake))
     df = pd.DataFrame(rows)
     return df.sort_values("edge_adj", ascending=False, ignore_index=True) if len(df) else df
 
 
-def kalshi_cols(kalshi: dict[str, KalshiProp] | None, combo: set[str] | None, slug: str, poly_cost: float) -> dict:
-    """Pure: the Kalshi comparison for one leg. kalshi_status: "matched", "no market", or "?" (Kalshi failed)."""
+def kalshi_cols(kalshi: dict[str, KalshiProp] | None, combo: set[str] | None, slug: str, poly_ask: float,
+                theta: float, stake: float) -> dict:
+    """Pure: the Kalshi comparison for one leg. kalshi_status: "matched", "no market", or "?" (Kalshi failed).
+    cheaper_on compares the same whole number of contracts bought with `stake` on each venue, each with its
+    own fee rounding (analytics.order_costs); None when Kalshi is missing or the stake buys no contract."""
     k = (kalshi or {}).get(slug)
     fee = kalshi_fee(k.yes_ask, k.fee_multiplier) if k else None
-    cost = k.yes_ask + fee if k else None
+    order = order_costs(stake, poly_ask, theta, k.yes_ask, k.fee_multiplier) if k else None
     return {"kalshi_status": "?" if kalshi is None else "matched" if k else "no market",
             "kalshi_ticker": k.ticker if k else None, "kalshi_ask": k.yes_ask if k else None,
-            "kalshi_bid": k.yes_bid if k else None, "kalshi_fee": fee, "kalshi_cost": cost,
-            "kalshi_dnp_rule": k.dnp_rule if k else None, "cheaper_on": cheaper(poly_cost, cost),
+            "kalshi_bid": k.yes_bid if k else None, "kalshi_fee": fee, "kalshi_cost": k.yes_ask + fee if k else None,
+            "kalshi_dnp_rule": k.dnp_rule if k else None, "cheaper_on": order["cheaper"] if order else None,
+            "stake": stake, "stake_contracts": order["contracts"] if order else None,
+            "stake_polymarket": order["polymarket"] if order else None, "stake_kalshi": order["kalshi"] if order else None,
             "kalshi_combo_ok": (k.event_ticker in combo) if k and combo is not None else None}
 
 
