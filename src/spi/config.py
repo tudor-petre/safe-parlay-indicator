@@ -44,6 +44,8 @@ WATCHLIST = [
     ("Bam Adebayo", "all", "busted parlays"),
     ("Domantas Sabonis", "all", "busted parlays"),
     ("Kevin Durant", "REB", "busted rebound legs"),
+    ("Immanuel Quickley", "all", "busted parlays"),
+    ("Yaxel Lendeborg", "all", "busted parlays"),
 ]
 
 # Order book for the leg opened in the detail panel (Polymarket gateway: ~11 calls per burst, then 429 with Retry-After ~10 s)
