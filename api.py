@@ -120,7 +120,7 @@ def _flagged(b: Board, p: Params, df: pd.DataFrame) -> pd.DataFrame:
     return add_flags(df, games=b.games, played_yesterday=b.played_yesterday, minutes_ratio=p.mins_ratio,
                      minutes_max_std=p.mins_std, blowout_threshold=p.blowout, projection_margin=p.proj_margin,
                      injury_statuses=p.inj, def_ranks=b.def_ranks, leaders=b.leaders, injuries=b.injuries,
-                     cushion_pct=p.cushion, bench_minutes=p.bench_min)
+                     cushion_pct=p.cushion, bench_minutes=p.bench_min, slate_unpublished=b.unpublished)
 
 
 def scored(b: Board, p: Params) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -153,7 +153,7 @@ LEG_FIELDS = ["player", "team", "opponent", "statz_team", "tip_off", "stat", "li
               "hit_rate", "comfort", "min_margin", "avg_margin", "near_misses", "std", "dnps_last15", "injury",
               "injury_note", "projection", "proj_margin", "flag_text", "flag_minutes", "flag_b2b", "flag_blowout",
               "flag_projection", "flag_injury", "flag_watch", "flag_matchup", "flag_cushion", "flag_bench",
-              "watch_reason", "opp_def_rank", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
+              "watch_reason", "slate_unpublished", "opp_def_rank", "teammates_out", "avg_stat", "avg_minutes", "team_mismatch", "match_method", "dnp_rule", "market_url",
               "market_slug", "game_id", "last10"]
 
 
@@ -230,7 +230,7 @@ def board_summary(board_id: str):
     return {
         "id": board_id, "date": b.day.isoformat(), "fetched_at": b.fetched_at.isoformat(),
         "sources": b.sources, "statz_errors": b.errors, "statz_effects": error_effects(b.errors, b.matches, b.day), "prop_count": b.prop_count, "matched": len(b.matches),
-        "games": games, "games_known": b.games is not None,
+        "games": games, "games_known": b.games is not None, "unpublished": b.unpublished,
         "skipped": skipped_summary(b.skipped), "skipped_count": len(b.skipped),
         "unmatched": [{"player": n, "team": t, "reason": r, "props": c} for (n, t, r), c in unmatched.items()],
         "simulations": {s: SIMULATIONS[s] for s in sorted(SIMULATE)},

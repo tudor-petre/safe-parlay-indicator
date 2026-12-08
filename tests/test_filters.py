@@ -179,3 +179,20 @@ def test_new_flags_unknown_show_question_mark_and_never_hide():
 def test_new_watchlist_names_fire_on_every_stat(name):
     from spi import config
     assert all(fl.watch_reason(name, s, config.WATCHLIST) == "busted parlays" for s in config.STATS)
+
+
+def _game(away_wp, home_wp):
+    from spi.models import Game, TeamLine
+    from datetime import date
+    return Game(game_id=1, date=date(2026, 12, 8), start_time=None, status="scheduled",
+                away=TeamLine(abbr="BOS", projected_points=None, win_probability=away_wp),
+                home=TeamLine(abbr="ATL", projected_points=None, win_probability=home_wp))
+
+
+def test_unpublished_is_slate_wide_only():
+    from spi.models import Projection
+    proj = Projection(name="X", slug="x", team="ATL", opponent="BOS", values={"PTS": 20.0})
+    assert fl.unpublished({"ATL": [], "BOS": []}, [_game(None, None)]) == ["projection", "blowout"]
+    assert fl.unpublished({"ATL": [proj], "BOS": []}, [_game(None, None), _game(40.0, 60.0)]) == []  # some teams/games have data
+    assert fl.unpublished({}, None) == []  # every call failed: per-leg "?" under the Statz badge, not "unpublished"
+    assert fl.unpublished({"ATL": []}, None) == ["projection"]

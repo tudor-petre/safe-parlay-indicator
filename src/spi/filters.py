@@ -106,6 +106,18 @@ def best_leg_per_game(df: pd.DataFrame, rank_by: str) -> pd.Series:
     return pd.Series(df.index.isin(best.to_numpy()), index=df.index)
 
 
+def unpublished(projections: dict[str, list] | None, games: list[Game] | None) -> list[str]:
+    """Flags Statz hasn't published data for on the whole slate: "projection" when the projection calls
+    that loaded returned no player at all, "blowout" when no game has a win probability. A failed call
+    is not "unpublished" (it stays a per-leg "?", listed under the Statz badge)."""
+    out = []
+    if projections and not any(projections.values()):
+        out.append("projection")
+    if games and all(g.away.win_probability is None and g.home.win_probability is None for g in games):
+        out.append("blowout")
+    return out
+
+
 def flag_state(v) -> bool | None:
     """Normalize a flag cell (Python bool, numpy bool or None/NaN) to True / False / None."""
     return None if v is None or (isinstance(v, float) and pd.isna(v)) else bool(v)
@@ -119,16 +131,20 @@ def add_flags(df: pd.DataFrame, *, games: list[Game] | None, played_yesterday: s
               minutes_ratio: float, minutes_max_std: float, blowout_threshold: float,
               projection_margin: float, injury_statuses: Iterable[str], def_ranks: dict[str, int] | None,
               leaders: dict[str, list[str]], injuries: dict[str, list[Injury]], cushion_pct: float,
-              bench_minutes: float, matchup_top_n: int = config.MATCHUP_TOP_N, watchlist=config.WATCHLIST) -> pd.DataFrame:
+              bench_minutes: float, matchup_top_n: int = config.MATCHUP_TOP_N, watchlist=config.WATCHLIST,
+              slate_unpublished: Iterable[str] = ()) -> pd.DataFrame:
     """Adds flag_<name> columns (True / False / None) and a readable `flag_text` column ("?" = unknown),
-    plus watch_reason, opp_def_rank and teammates_out for the explanations. Display only: p and edge untouched."""
+    plus watch_reason, opp_def_rank and teammates_out for the explanations. Display only: p and edge untouched.
+    Flags in `slate_unpublished` keep their None but leave flag_text (the header says it once instead)."""
     if not len(df):
         return df
     statuses = list(injury_statuses)
+    off = list(slate_unpublished)
     mates = [teammates_out(s, t, leaders, injuries) for s, t in zip(df.statz_slug, df.team)]
     reasons = [watch_reason(n, s, watchlist) for n, s in zip(df.player, df.stat)]
     out = df.assign(
         watch_reason=reasons,
+        slate_unpublished=[off] * len(df),
         opp_def_rank=[(def_ranks or {}).get(o) for o in df.opponent],
         teammates_out=mates,
         flag_watch=[r is not None for r in reasons],
@@ -144,7 +160,8 @@ def add_flags(df: pd.DataFrame, *, games: list[Game] | None, played_yesterday: s
 
     def text(r) -> str:
         parts = [label if flag_state(r[f"flag_{k}"]) else f"{label}?" for k, label in FLAG_LABELS.items()
-                 if flag_state(r[f"flag_{k}"]) is not False]
+                 if flag_state(r[f"flag_{k}"]) is not False
+                 and not (k in off and flag_state(r[f"flag_{k}"]) is None)]
         if r.get("team_mismatch"):
             parts.append(f"team? Statz has {r.statz_team}")
         return ", ".join(parts)

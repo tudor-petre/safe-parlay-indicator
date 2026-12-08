@@ -97,6 +97,11 @@ export default function App() {
         <Banner tone="warn">DEBUG: simulated failures active (SPI_DEBUG): {Object.values(board.simulations).join('; ')}</Banner>
       )}
       {board && Object.entries(board.sources).map(([name, err]) => err && <Banner key={name} tone="bad"><b>{name} failed:</b> {err}</Banner>)}
+      {board && board.unpublished.length > 0 && (
+        <p className="px-1 text-sm text-mute">
+          Statz {board.unpublished.map((u) => (u === 'projection' ? 'player projections' : 'win probabilities')).join(' and ')} not published for this slate yet: the {board.unpublished.map((u) => (u === 'projection' ? 'projection' : 'blowout')).join(' and ')} check{board.unpublished.length > 1 ? 's are' : ' is'} off on every leg until Statz posts them.
+        </p>
+      )}
       {settled && Object.entries(settled.errors).map(([what, err]) => (
         <Banner key={what} tone="warn">Settlement couldn't read <b>{what}</b>: {err} (those picks stay pending)</Banner>
       ))}

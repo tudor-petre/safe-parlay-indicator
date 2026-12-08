@@ -15,7 +15,7 @@ import pandas as pd
 from spi import config
 from spi.analytics import STAT_FIELD, prop_metrics
 from spi.matching import confirm_teams, match_props, needs_search
-from spi.filters import teams_that_played
+from spi.filters import teams_that_played, unpublished
 from spi.models import Game, GameLog, Injury, Match, Projection, Skipped, TeamGrid, Unmatched
 from spi.sources.polymarket import fetch_book, fetch_nba_props
 from spi.sources.statz import Statz
@@ -57,6 +57,11 @@ class Board:
                     self.books[slug] = fetch_book(slug)
                 except Exception as e:
                     self.books[slug] = _err_text(e)
+
+    @property
+    def unpublished(self) -> list[str]:
+        """Flags with no Statz data for the whole slate yet (see filters.unpublished)."""
+        return unpublished(self.projections, self.games)
 
     @property
     def no_log(self) -> list[Match]:

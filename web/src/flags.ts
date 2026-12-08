@@ -13,9 +13,10 @@ export function flagLevel(l: Leg): FlagLevel | null {
   if (l.flag_projection || l.flag_cushion) return 'orange'
   if (l.flag_minutes || l.flag_bench || l.flag_matchup) return 'yellow'
   if (l.flag_watch) return 'watch'
+  const off = l.slate_unpublished ?? []
   const others = [l.flag_b2b, l.flag_blowout, l.team_mismatch].some(Boolean)
-    || [l.flag_injury, l.flag_projection, l.flag_cushion, l.flag_minutes, l.flag_bench, l.flag_matchup, l.flag_b2b, l.flag_blowout]
-      .some((f) => f === null)
+    || [l.flag_injury, l.flag_cushion, l.flag_minutes, l.flag_bench, l.flag_matchup, l.flag_b2b].some((f) => f === null)
+    || (l.flag_projection === null && !off.includes('projection')) || (l.flag_blowout === null && !off.includes('blowout'))
   return others ? 'grey' : null
 }
 
@@ -27,6 +28,7 @@ export type Explanation = { label: string; text: string; tone: FlagLevel }
 /** One entry per flag that is on or can't be computed, in icon-priority order. */
 export function flagExplanations(l: Leg, p: Params): Explanation[] {
   const out: Explanation[] = []
+  const off = l.slate_unpublished ?? []  // slate-wide gaps are said once in the header, not per leg
   const add = (tone: FlagLevel, label: string, text: string) => out.push({ tone, label, text })
 
   if (l.flag_injury) {
@@ -39,7 +41,7 @@ export function flagExplanations(l: Leg, p: Params): Explanation[] {
   }
   if (l.injury === 'Unknown') add('grey', 'Injury status unknown', `${l.team}'s injury report didn't load from Statz this refresh, so his status isn't known. Not shown as Healthy; the injury filter hides him.`)
   if (l.flag_projection) add('orange', 'Projection below the line', `Statz projects ${l.projection?.toFixed(1)} ${l.stat}; the filter wants at least ${l.line} + ${p.proj_margin} = ${l.line + p.proj_margin}.`)
-  else if (l.flag_projection === null) add('grey', 'Projection?', `Statz has no ${l.stat} projection for him today, so this check can't run.`)
+  else if (l.flag_projection === null && !off.includes('projection')) add('grey', 'Projection?', `Statz hasn't published a ${l.stat} projection for him on this slate, or ${l.team}'s projections didn't load (the Statz badge would list that), so this check can't run.`)
   if (l.flag_cushion) add('orange', 'Thin cushion', `He averages ${l.avg_stat?.toFixed(1)} ${l.stat} over his last ${l.games} games, within ${Math.round(p.cushion * 100)}% of the line ${l.line} (or below it).`)
   else if (l.flag_cushion === null) add('grey', 'Thin cushion?', `No played games in his log, so this check can't run.`)
   if (l.flag_matchup) add('yellow', 'Tough matchup', `${l.opponent} allows the ${ord(l.opp_def_rank ?? 0)}-fewest points per game in the league (Statz).`)
@@ -52,7 +54,7 @@ export function flagExplanations(l: Leg, p: Params): Explanation[] {
   if (l.flag_b2b) add('grey', 'Back-to-back', `His team played yesterday.`)
   else if (l.flag_b2b === null) add('grey', 'Back-to-back?', `Yesterday's schedule didn't load, so this check can't run.`)
   if (l.flag_blowout) add('grey', 'Blowout risk', `One side's Statz win chance is ${p.blowout}% or more: starters may sit late.`)
-  else if (l.flag_blowout === null) add('grey', 'Blowout?', `Statz has no win probabilities for this game, so this check can't run.`)
+  else if (l.flag_blowout === null && !off.includes('blowout')) add('grey', 'Blowout?', `Statz hasn't published win probabilities for this game yet, or today's schedule didn't load (the Statz badge would list that), so this check can't run.`)
   if (l.team_mismatch) add('grey', 'Team mismatch', `Polymarket lists him on ${l.team} but Statz has him on ${l.statz_team}: a trade, or a different player with the same name.`)
   return out
 }
