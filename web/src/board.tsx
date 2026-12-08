@@ -4,7 +4,7 @@ import type { Config, Game, Leg, Params } from './api'
 import { etDateTime, etTime, price, shortDate } from './format'
 import { team } from './teams'
 import { flagExplanations } from './flags'
-import { Card, EdgeBadge, FlagButton, FlagList, HitSquares, Injury, Pills, Streak, TeamBadge } from './ui'
+import { Card, CheaperBadge, EdgeBadge, FlagButton, FlagList, HitSquares, Injury, Pills, Streak, TeamBadge } from './ui'
 
 // ---------- Featured ----------
 
@@ -186,6 +186,7 @@ export function FilterPanel({ p, set, cfg }: { p: Params; set: (patch: Partial<P
         <div className="reveal grid gap-x-8 gap-y-4 border-t border-line px-4 py-4 text-sm md:grid-cols-2">
           <Slider label="Min streak (games)" value={p.min_streak} min={1} max={cfg.streak_cap} step={1} fmt={(v) => String(v)} onChange={(v) => set({ min_streak: v })} />
           <Slider label="Max price (ask)" value={p.max_price} min={0.5} max={0.99} step={0.01} fmt={(v) => v.toFixed(2)} onChange={(v) => set({ max_price: v })} />
+          <Slider label="Stake for the Kalshi comparison" value={p.stake} min={1} max={200} step={1} fmt={(v) => `$${v}`} onChange={(v) => set({ stake: v })} />
           <div className="flex items-center gap-3">
             <span className="text-mute">Rank by</span>
             <Pills options={[{ id: 'edge_adj', label: 'Edge (adj)' }, { id: 'edge_raw', label: 'Edge (raw)' }]} value={p.rank_by} onChange={(v) => set({ rank_by: v })} />
@@ -277,7 +278,17 @@ function costTip(l: Leg): string {
   return `ask ${price(l.ask)} + fee ${price(l.fee, 3)} = cost ${price(l.cost, 3)}`
 }
 
+// Cheaper column sort: a view order only (the # column keeps the edge rank; ties keep the edge order).
+const CHEAPER_ORDER: Record<string, number> = { kalshi: 0, polymarket: 1, same: 2 }
+const cheaperKey = (l: Leg) => CHEAPER_ORDER[l.cheaper_on ?? ''] ?? 3
+type CheaperSort = 'off' | 'asc' | 'desc'
+
 export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }: { legs: Leg[]; p: Params; rankBy: string; onOpen: (l: Leg) => void; ticked: Set<string>; tickKey: (l: Leg) => string; onTick: (l: Leg) => void }) {
+  const [sort, setSort] = useState<CheaperSort>('off')
+  const ranked = legs.map((l, i) => ({ l, rank: i + 1 }))
+  const rows = sort === 'off' ? ranked
+    : [...ranked].sort((a, b) => (cheaperKey(a.l) - cheaperKey(b.l)) * (sort === 'asc' ? 1 : -1) || a.rank - b.rank)
+  const nextSort: Record<CheaperSort, CheaperSort> = { off: 'asc', asc: 'desc', desc: 'off' }
   return (
     <div className="overflow-x-auto px-1.5 pb-3">
       <table className="w-full text-[14px] whitespace-nowrap">
@@ -292,18 +303,23 @@ export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }:
             <th className={`px-1.5 text-center font-normal ${rankBy === 'edge_adj' ? 'text-accent' : ''}`}>Edge (adj)</th>
             <th className="px-1.5 text-center font-normal">STR</th>
             <th className="px-1.5 text-center font-normal">Last 10</th>
-            <th className="px-1.5 text-right font-normal">Comfort</th>
+            <th className="px-1.5 text-center font-normal" aria-sort={sort === 'off' ? 'none' : sort === 'asc' ? 'ascending' : 'descending'}>
+              <button onClick={() => setSort(nextSort[sort])} className={`press inline-flex items-center gap-1 ${sort !== 'off' ? 'text-accent' : 'hover:text-ink'}`}
+                title={`Cheaper venue for your $${p.stake} stake, fees included. Click to sort: Kalshi first, Polymarket first, then back to edge order.`}>
+                Cheaper <span aria-hidden>{sort === 'asc' ? '▲' : sort === 'desc' ? '▼' : '↕'}</span>
+              </button>
+            </th>
           </tr>
         </thead>
         <tbody>
-          {legs.map((l, i) => (
+          {rows.map(({ l, rank }) => (
             <tr key={l.market_slug} onClick={() => onOpen(l)}
               className={`press-row border-t border-line-soft hover:bg-row-hover ${l.injury === 'Out' ? 'text-mute grayscale' : ''} ${l.best ? 'bg-row-best' : ''}`}>
               <td className={`px-1.5 py-3 text-center ${l.safer ? 'row-safer' : ''}`} onClick={(e) => e.stopPropagation()}>
                 <input type="checkbox" checked={ticked.has(tickKey(l))} onChange={() => onTick(l)}
                   aria-label={`Pick ${l.player} ${l.stat} ${l.line}+ for the combo checker`} className="h-4 w-4 cursor-pointer accent-accent-fill" />
               </td>
-              <td className="px-1.5 text-center font-semibold">{i + 1}</td>
+              <td className="px-1.5 text-center font-semibold">{rank}</td>
               <td className="px-1.5">
                 <div className="flex items-center gap-2.5">
                   <TeamBadge abbr={l.team} size={30} />
@@ -319,7 +335,7 @@ export function BoardTable({ legs, p, rankBy, onOpen, ticked, tickKey, onTick }:
               <td className="px-1.5 text-center" title={costTip(l)}><EdgeBadge edge={l.edge_adj} /></td>
               <td className="px-1.5 text-center font-semibold"><Streak l={l} /></td>
               <td className="px-1.5 text-center"><HitSquares hits={l.last10} size={13} /></td>
-              <td className="px-1.5 text-right">{l.comfort == null ? '—' : l.comfort.toFixed(0)}</td>
+              <td className="px-1.5 text-center"><CheaperBadge on={l.cheaper_on} /></td>
             </tr>
           ))}
         </tbody>

@@ -156,6 +156,11 @@ the old folder; the app no longer reads it.
 |---|---|---|
 | Polymarket US public market-data API | Props, best bid/ask, order books | Public, no key. Rate-limited to about 11 requests per burst, then a 10 s wait |
 | Statz NBA MCP server (`https://statz.ai/nba/mcp`) | Game logs, injuries, games, win chances, projections | Free, no key |
+| Kalshi public market-data API | The same props' prices, for comparison only (never in edge) | Public, no key |
+
+**Kalshi terms:** Kalshi's Developer Agreement limits its API to helping a Kalshi member with their own
+Kalshi trading, and bars sharing its data and "benchmarking or competitive purposes". Only use the Kalshi
+comparison if you're a Kalshi member deciding your own trades there; you accept the risk to your account.
 
 **Statz terms:** Statz's terms don't mention the MCP endpoint and forbid "automated bots or
 scripts". Written confirmation from Statz is pending. If you run this tool, you are responsible
@@ -199,7 +204,8 @@ for using Statz within its terms.
 | Last 10 | Last 10 games played: green H = at or above the line, red M = below (oldest left) |
 | Hits/Games | Games at or above the line / games played this season (max 30) |
 | p adj % | Hit rate shrunk toward a skeptical prior: (h + k·m′)/(n + k), m′ = min(0.80, h/n), k = 10 |
-| Comfort | 0–100: average margin over the streak in standard deviations, 100·min(avg/std, 2)/2. Display only |
+| Cheaper | Which venue is cheaper for your stake, fees included: **POLY** (blue), **KALSHI** (emerald outline), **SAME** (grey, within fee rounding), **?** (no Kalshi market, or Kalshi didn't load). Click the header to sort (Kalshi first, Polymarket first, back to edge order); `#` keeps the edge rank |
+| Comfort | Now in the leg detail only: 0–100, average margin over the streak in standard deviations, 100·min(avg/std, 2)/2. Display only |
 | Injury | Statz injury report (Healthy = not listed). Out players are greyed and moved to the bottom |
 | Flags | minutes (unstable minutes), B2B (team played the day before), blowout (a side ≥ 80% to win), proj<line (Statz projection < line + 1), injury, team? (Polymarket and Statz disagree on his team). `name?` = no data to tell |
 
@@ -210,6 +216,7 @@ Click a row to open it.
 | Item | Meaning |
 |---|---|
 | Price (YES) | Best ask, bid, spread, fee, cost (best ask + fee), and a note if the ask has moved since the refresh |
+| vs Kalshi | What your stake (Filters, default $10) buys on each venue: the same number of contracts, fees included, and a "Cheaper on …" or "Same price" tag. Edge still uses Polymarket only |
 | Order depth | Live YES order book: contracts offered at each ask, and bids |
 | Stat vs the line | Chart of (stat − line) per game played: green above the line, purple below |
 | p raw | Hit rate over the active streak, so 100% for every streak leg |

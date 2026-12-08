@@ -50,6 +50,11 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
   Use only its **public market-data API** (no key). Its authenticated API is for trading and is not
   used. Do NOT use polymarket.com's Gamma/CLOB APIs — that's a different venue with different
   markets, prices and rules.
+- **Kalshi (price comparison only):** public market-data API (`api.elections.kalshi.com`, no key), display
+  only: never in p, edge, filters or ranking; a failure is a red Kalshi source and "?", never a fallback.
+  Its Developer Agreement allows use only to facilitate the member's own Kalshi trading (the user is a
+  member): keep Kalshi data within one refresh, never log or share it, and never commit a real Kalshi
+  response (tests use synthetic markets). Match legs exactly (game, team, player, stat, line), never guess.
 - **Live in-game data: none connected.** Statz has no in-game data (checked 2026-12-07: games stay
   "scheduled" for hours after tip-off). Never use NBA.com or ESPN endpoints (terms; `cdn.nba.com` also
   answers 403). A live provider (candidate: balldontlie GOAT, paid, needs a key) plugs in behind
@@ -80,6 +85,7 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
 src/spi/
   sources/polymarket.py   # fetch + normalize NBA player props -> Prop; game period + market results (tracker)
   sources/live.py         # live in-game provider interface (NullLiveSource: none connected)
+  sources/kalshi.py       # Kalshi NBA props (price comparison only) + combo collection
   sources/statz.py        # MCP client wrapper -> GameLog, Injury, Game, Projection
   matching.py             # map Polymarket player names/teams to Statz players
   analytics.py            # streaks, comfort metrics, probability estimates, edge

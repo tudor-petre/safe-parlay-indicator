@@ -332,6 +332,62 @@ confirm that personal, low-volume use of the MCP endpoint from a script is OK.
   - **Goalserve:** live NBA box scores at $250/month (commercial).
   - Any of them plugs in behind `spi/sources/live.py` (`get_live_games`, `get_box_score`).
 
+## Kalshi — public market data (price comparison only) — verified 2026-12-08
+
+Display only: Kalshi prices never feed p, edge, filters or ranking (`spi/sources/kalshi.py`).
+
+- **Base:** `https://api.elections.kalshi.com/trade-api/v2`, no key. The docs say "No authentication headers
+  are required" for `GET /series/{t}`, `/markets?series_ticker=…&status=open`, `/events/{t}` and
+  `/markets/{t}/orderbook` (the orderbook has bids only). No unauthenticated rate limit is published;
+  back off on 429. `/markets` responses are cached by Kalshi "for a short time".
+- **Series (one per stat):** `KXNBAPTS`, `KXNBAREB`, `KXNBAAST`, `KXNBA3PT`. On 12-08 these had 107 / 125 /
+  106 / 130 open markets, every one with `strike_type: "greater"`. Excluded as different products:
+  `…PROT` (protected), ladders, escalators, ranges and combined stats (PRA, PR, RA…).
+- **Tickers:**
+  - Event: `KXNBAPTS-26DEC08BOSATL` = series, YYMONDD, away + home (3-letter NBA codes).
+  - Market: `KXNBAPTS-26DEC08BOSATL-ATLJDOE7-20`; the third part starts with the player's team.
+- **Line:** title `"Jane Doe: 20+ points"` (invented example) (stat word: points / rebounds / assists / threes) and
+  `floor_strike` 19.5, i.e. YES = 20 or more. The parser requires title N = floor_strike + 0.5 and skips
+  anything else.
+- **Prices:** `yes_ask_dollars`, `yes_bid_dollars`, `yes_ask_size_fp` (strings).
+- **Rules (`rules_secondary`):** "If a player is inactive, or active but never takes the court, the market
+  settles to a fair price." Stats are final at expiration, and **corrections before expiration count**,
+  unlike Polymarket, which settles on the first official game book. Sources: ESPN / the NBA.
+- **Fees (verified 2026-12-08 in Kalshi's "Fee Schedule for July 2026 – 7.7.26 Update", p. 2, "Trading Fees"):**
+  - Taker: `fees = round up(M x 0.07 x C x P x (1-P))`. P is the price in dollars, C the number of contracts
+    in the order, and M "the multiplier for each contract (default is 1 unless otherwise indicated)".
+  - Rounding: "rounds up such that the fee + positionCost is rounded to a centicent". So per order, up to
+    $0.0001, not to the cent.
+  - Maker: `round up(M x 0.0175 x C x P x (1-P))`, with M "default is 0", so no maker fee unless the series
+    says so. Charged only on orders that are matched.
+  - These series: `fee_type: "quadratic"`, `fee_multiplier: 1`.
+- **Order comparison (app):** for the stake setting (default $10), the app prices the same whole number of
+  contracts on both venues: the most the stake buys on the dearer one, each with its own rounding.
+  - Polymarket: the order's fee is rounded to the nearest cent (banker's rounding, see Fees above).
+  - Kalshi: fee + cost is rounded up to $0.0001.
+  - "Same price" when the totals are within $0.0051 (half a cent + a centicent).
+- **Combos:**
+  - Open collection `KXMVESPORTSMULTIGAMEEXTENDED-R`: "resolves to YES only if every associated market
+    resolves to YES".
+  - Its `associated_events` included the PTS/REB/AST/3PT events of the 12-07 and 12-08 games.
+  - Combo prices come only from RFQ quotes, with an authenticated account. There is no public combo price,
+    so the app shows an *implied* price (product of leg prices) and whether every leg's event is in the
+    collection.
+- **Matching (12-08 slate):** 388 of 499 Polymarket props matched exactly; 81 had a line not on Kalshi and
+  30 had a player not on Kalshi. No near-miss names.
+- **Terms: Kalshi Developer Agreement v1.1.**
+  - §1: "Accessing or using Kalshi's API shall be considered a binding acceptance of this Agreement."
+  - §3: "Use of Kalshi APIs is expressly limited to facilitating a members own trading on the Exchange; all
+    other usages are disallowed and may result in account suspension."
+  - §3.1: no "collecting, caching, aggregating, or storing data … except for purposes of facilitating your
+    own trading on Kalshi", and no sharing with third parties without written authorization.
+  - §3.5: no access "for any other benchmarking or competitive purposes".
+  - §4.1.1: "You must be a Member of Kalshi's Exchange."
+  - **Decision (2026-12-08):** the user is a Kalshi member and uses the comparison to decide his own Kalshi
+    trades. He accepted the remaining §3.5 risk.
+  - **Consequences:** Kalshi data is kept only within one refresh, never logged or shared, and no real
+    Kalshi response is committed (tests use synthetic markets).
+
 ## Decisions (2026-12-03)
 
 1. **Fees in edge: yes.** `edge = p − (best ask + fee)`, fee = `theta · ask · (1 − ask)`, theta from

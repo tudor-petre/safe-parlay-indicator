@@ -13,11 +13,12 @@ from datetime import date, datetime, timedelta, timezone
 import pandas as pd
 
 from spi import config
-from spi.analytics import STAT_FIELD, prop_metrics
-from spi.matching import confirm_teams, match_props, needs_search
+from spi.analytics import STAT_FIELD, kalshi_fee, order_costs, prop_metrics
+from spi.matching import confirm_teams, match_kalshi, match_props, needs_search
 from spi.filters import teams_that_played, unpublished
-from spi.models import Game, GameLog, Injury, Match, Projection, Skipped, TeamGrid, Unmatched
+from spi.models import Game, GameLog, Injury, KalshiProp, Match, Projection, Skipped, TeamGrid, Unmatched
 from spi.sources.polymarket import fetch_book, fetch_nba_props
+from spi.sources.kalshi import fetch_combo_events, fetch_nba_props as fetch_kalshi
 from spi.sources.statz import Statz
 
 log = logging.getLogger("spi.board")
@@ -38,15 +39,21 @@ class Board:
     injuries: dict[str, list[Injury]] = field(default_factory=dict)
     projections: dict[str, list[Projection]] = field(default_factory=dict)
     games: list[Game] | None = None  # the slate's games (win probabilities); None if the call failed
+    kalshi: dict[str, KalshiProp] | None = None  # Polymarket slug -> same bet on Kalshi; None = Kalshi failed. Display only
+    kalshi_counts: dict[str, int] = field(default_factory=dict)  # match outcome counts (Skipped tab)
+    kalshi_skipped: list[Skipped] = field(default_factory=list)  # Kalshi markets that didn't parse
+    kalshi_combo: set[str] | None = None  # Kalshi event tickers its combos accept; None = unknown
     played_yesterday: set[str] | None = None  # teams with a game the day before; None if unknown
     def_ranks: dict[str, int] | None = None  # team -> rank in fewest points allowed; None if the call failed
     leaders: dict[str, list[str]] = field(default_factory=dict)  # team -> top scorers' slugs (usage stand-in)
     books: dict[str, dict | str] = field(default_factory=dict)  # order books of legs opened in the detail panel, this refresh only
 
     def score(self, *, k: float = config.PRIOR_WEIGHT, m: float = config.PRIOR_MEAN,
-              theta: float = config.FEE_TIERS[config.FEE_TIER], near_miss: dict[str, int] = config.NEAR_MISS) -> pd.DataFrame:
+              theta: float = config.FEE_TIERS[config.FEE_TIER], near_miss: dict[str, int] = config.NEAR_MISS,
+              stake: float = config.STAKE) -> pd.DataFrame:
         return board_rows(self.matches, self.logs, self.grids, self.injuries, self.projections,
-                          k=k, m=m, theta=theta, near_miss=near_miss)
+                          k=k, m=m, theta=theta, near_miss=near_miss, kalshi=self.kalshi, kalshi_combo=self.kalshi_combo,
+                          stake=stake)
 
     def ensure_books(self, slugs) -> None:
         """Fetch the order book of each slug not yet fetched in this refresh, one call at a time
@@ -71,8 +78,11 @@ class Board:
 
 def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, TeamGrid],
                injuries: dict[str, list[Injury]], projections: dict[str, list[Projection]], *,
-               k: float, m: float, theta: float, near_miss: dict[str, int] = config.NEAR_MISS) -> pd.DataFrame:
-    """Pure: join each match with its log and context. Matches without a log are left out (caller reports)."""
+               k: float, m: float, theta: float, near_miss: dict[str, int] = config.NEAR_MISS,
+               kalshi: dict[str, KalshiProp] | None = None, kalshi_combo: set[str] | None = None,
+               stake: float = config.STAKE) -> pd.DataFrame:
+    """Pure: join each match with its log and context. Matches without a log are left out (caller reports).
+    Kalshi columns are display only (None = Kalshi unknown); they never touch p, edge or the order."""
     inj = {i.slug: i for team in injuries.values() for i in team}
     proj = {p.slug: p for team in projections.values() for p in team}
     rows = []
@@ -104,8 +114,26 @@ def board_rows(matches: list[Match], logs: dict[str, GameLog], grids: dict[str, 
             "dnp_rule": p.dnp_rule, "market_url": p.market_url, "market_slug": p.market_slug,
             "statz_slug": slug, "game_id": p.game_id, "rules_text": p.rules_text,
         })
+        rows[-1].update(kalshi_cols(kalshi, kalshi_combo, p.market_slug, p.yes_best_ask, theta, stake))
     df = pd.DataFrame(rows)
     return df.sort_values("edge_adj", ascending=False, ignore_index=True) if len(df) else df
+
+
+def kalshi_cols(kalshi: dict[str, KalshiProp] | None, combo: set[str] | None, slug: str, poly_ask: float,
+                theta: float, stake: float) -> dict:
+    """Pure: the Kalshi comparison for one leg. kalshi_status: "matched", "no market", or "?" (Kalshi failed).
+    cheaper_on compares the same whole number of contracts bought with `stake` on each venue, each with its
+    own fee rounding (analytics.order_costs); None when Kalshi is missing or the stake buys no contract."""
+    k = (kalshi or {}).get(slug)
+    fee = kalshi_fee(k.yes_ask, k.fee_multiplier) if k else None
+    order = order_costs(stake, poly_ask, theta, k.yes_ask, k.fee_multiplier) if k else None
+    return {"kalshi_status": "?" if kalshi is None else "matched" if k else "no market",
+            "kalshi_ticker": k.ticker if k else None, "kalshi_ask": k.yes_ask if k else None,
+            "kalshi_bid": k.yes_bid if k else None, "kalshi_fee": fee, "kalshi_cost": k.yes_ask + fee if k else None,
+            "kalshi_dnp_rule": k.dnp_rule if k else None, "cheaper_on": order["cheaper"] if order else None,
+            "stake": stake, "stake_contracts": order["contracts"] if order else None,
+            "stake_polymarket": order["polymarket"] if order else None, "stake_kalshi": order["kalshi"] if order else None,
+            "kalshi_combo_ok": (k.event_ticker in combo) if k and combo is not None else None}
 
 
 def _ok(results: dict) -> dict:
@@ -198,6 +226,7 @@ SIMULATIONS = {
     "statz_down": "the Statz connection fails",
     "started_game": "the slate's first tip-off has passed (its markets are skipped as started)",
     "out_player": "the top leg at default filters is listed Out on the injury report",
+    "kalshi_down": "Kalshi's market request fails (prices show ?)",
 }
 
 
@@ -213,6 +242,24 @@ def _simulate_out(b: Board) -> None:
         b.injuries.setdefault(r.statz_team, []).append(Injury(
             name=r.player, slug=r.statz_slug, team=r.statz_team, status="Out", return_date=None,
             note="SIMULATED (SPI_DEBUG=out_player), not a real injury report"))
+
+
+def _fetch_kalshi(day: date, props, b: Board, simulate: frozenset[str]) -> None:
+    """Kalshi prices for the same bets (display only). A failure is a red Kalshi source and "?" per leg."""
+    b.sources["Kalshi"] = None
+    try:
+        if "kalshi_down" in simulate:
+            raise SimulatedOutage("simulated outage (SPI_DEBUG=kalshi_down)")
+        kprops, b.kalshi_skipped = fetch_kalshi(day)
+        b.kalshi, b.kalshi_counts = match_kalshi(props, kprops)
+    except Exception as e:
+        b.sources["Kalshi"] = _err_text(e)
+        log.warning("Kalshi down for %s: %s", day, b.sources["Kalshi"])
+        return
+    try:
+        b.kalshi_combo = fetch_combo_events()
+    except Exception as e:  # only combo support needs it: it shows "?"
+        log.warning("Kalshi combo list failed: %s", _err_text(e))
 
 
 def build_board(day: date, simulate: frozenset[str] = frozenset()) -> Board:
@@ -244,6 +291,7 @@ def build_board(day: date, simulate: frozenset[str] = frozenset()) -> Board:
             log.warning("Statz down for %s: %s", day, b.sources["Statz"])
         for k, effect in error_effects(b.errors, b.matches, day).items():
             log.warning("Statz call failed [%s] %s -> %s", k, b.errors[k], effect)
+        _fetch_kalshi(day, props, b, simulate)
     if "out_player" in simulate:
         _simulate_out(b)
     return b

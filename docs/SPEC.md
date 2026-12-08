@@ -129,7 +129,9 @@ as `name?` and never hides a leg.
   "Advanced": k, m, near-miss tolerances, fee tier) and a ranked table: rank, player + team badge
   (team vs opp, tip-off), a tick box (for the combo checker and tracker), leg, best ask, edge (adj) as a coloured
   badge, edge (raw), streak (H21),
-  last 10 games as hit/miss squares, hits/games, comfort, injury, flags. Out rows greyed at the bottom.
+  last 10 games as hit/miss squares, hits/games, injury, flags, and **Cheaper** (POLY / KALSHI / SAME / ?, for the
+  stake; a click on its header sorts the view by it, `#` keeps the edge rank). Comfort is in the leg detail.
+  Out rows greyed at the bottom.
 - Row click → **leg detail**: header (player, matchup, line, edge, tip-off, injury and note, DNP rule,
   market link), price (best ask, bid, fee, cost),
   order depth from `/book`, a chart of
@@ -139,6 +141,21 @@ as `name?` and never hides a leg.
 - Data loads on page open; a loading state while fetching; per-player errors don't break the page;
   a failed source shows its error in every card instead of "nothing passes the filters"
 
+## Kalshi price comparison (display only)
+- Each refresh also reads Kalshi's open PTS/REB/AST/3PM markets for the slate (public API, no key) and
+  matches each Polymarket prop **exactly**: same game, team, normalized player name, stat and line. A name
+  that two Kalshi players share on a team is ambiguous: no match. Never fuzzy. The Skipped tab shows the
+  counts (matched / line not on Kalshi / player not on Kalshi / no Kalshi game / ambiguous / Kalshi markets
+  unmatched).
+- Per leg, for a **stake** (Filters, default $10): the same whole number of contracts (the most the stake
+  buys on the dearer venue) priced on both venues with each venue's fee rounding.
+  - Polymarket: C × ask + θ·C·p·(1−p), with the fee rounded to the cent.
+  - Kalshi: C × ask + 0.07·M·C·p·(1−p), with fee + cost rounded up to $0.0001.
+  - Leg detail shows both totals and the per-contract all-in prices. The tag reads "Cheaper on Kalshi" or
+    "Cheaper on Polymarket", or "Same price" when the totals are within the rounding error ($0.0051).
+  - It also shows Kalshi's bid, ticker and how its settlement differs.
+- Never feeds p, edge, filters or ranking. If Kalshi fails: red Kalshi source, "?" per leg.
+
 ## Combos (v1.3): checker and live tracker
 The user places Polymarket US combos himself. The app evaluates and follows only the legs he ticks:
 it never suggests, ranks or auto-selects combos. Ticks are keyed by market and survive Refresh and date
@@ -146,7 +163,9 @@ changes; nothing is persisted (a page reload clears them).
 - **Pre-bet checker:** tick legs on the board (plus optional manual legs), enter the quoted multiplier.
   Shows P(all hit) = ∏ p_adj, fair multiplier = 1 / ∏ p_adj, EV per $1 = ∏ p_adj × multiplier − 1, and a
   note when two legs share a game (correlated: the product is approximate). Any leg without p_adj → the
-  three numbers are "—".
+  three numbers are "—". Display only: the **implied combo price** per venue (∏ ask + fee, Polymarket and
+  Kalshi, only when every leg has a price there, else "n legs not on …" / "?") and **Kalshi combo**:
+  supported / not offered / ? (every leg's Kalshi event in `KXMVESPORTSMULTIGAMEEXTENDED-R`). Not quotes.
 - **Manual legs** (placed, not on the board): player, stat, line, game date. The player is resolved in
   Statz; if his game hasn't started, p_raw/p_adj come from his game log (no price, so no edge), else p is blank.
 - **Tracker tab** (display only): the ticked legs grouped by game. Per game: teams, period (Not started /

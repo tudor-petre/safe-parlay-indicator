@@ -11,9 +11,11 @@ Otherwise the prop is unmatched, with the reason.
 
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable
+from zoneinfo import ZoneInfo
 
-from spi.models import Match, Prop, StatzPlayer, Unmatched
+from spi.models import KalshiProp, Match, Prop, StatzPlayer, Unmatched
 
 SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
 # Nicknames that aren't a first-name prefix; both sides are mapped, so direction doesn't matter.
@@ -104,3 +106,41 @@ def confirm_teams(matches: Iterable[Match], current_team: dict[str, str]) -> lis
         out.append(m.model_copy(update={"player": m.player.model_copy(update={"team": team}),
                                         "team_mismatch": team != m.prop.team}))
     return out
+
+
+_ET = ZoneInfo("America/New_York")
+
+
+def match_kalshi(props: Iterable[Prop], kalshi: Iterable[KalshiProp]) -> tuple[dict[str, KalshiProp], dict[str, int]]:
+    """Polymarket props -> the Kalshi market for the very same bet, keyed by Polymarket market slug.
+
+    Exact only: same game (date + both teams), same team, same normalized name, same stat, same line. Two
+    Kalshi players whose names normalize alike on that team count as ambiguous: unmatched, never guessed.
+    Counts: matched, and why each other prop didn't match; plus Kalshi markets left unmatched.
+    """
+    kalshi = list(kalshi)
+    games = {(k.game_date, frozenset((k.team, k.opponent))) for k in kalshi}
+    raw_names: dict[tuple, set[str]] = {}
+    by_bet: dict[tuple, list[KalshiProp]] = {}
+    for k in kalshi:
+        who = (k.game_date, k.team, normalize(k.player_name))
+        raw_names.setdefault(who, set()).add(k.player_name)
+        by_bet.setdefault((*who, k.stat, k.line), []).append(k)
+    out, why = {}, Counter()
+    for p in props:
+        day = p.tip_off.astimezone(_ET).date()
+        who = (day, p.team, normalize(p.player_name))
+        if (day, frozenset((p.team, p.opponent))) not in games:
+            why["no Kalshi game"] += 1
+        elif who not in raw_names:
+            why["player not on Kalshi"] += 1
+        elif len(raw_names[who]) > 1 or len(by_bet.get((*who, p.stat, p.line), [])) > 1:
+            why["ambiguous on Kalshi"] += 1
+        elif not by_bet.get((*who, p.stat, p.line)):
+            why["line not on Kalshi"] += 1
+        else:
+            out[p.market_slug] = by_bet[(*who, p.stat, p.line)][0]
+            why["matched"] += 1
+    used = {k.ticker for k in out.values()}
+    why["Kalshi markets unmatched"] = sum(k.ticker not in used for k in kalshi)
+    return out, dict(why)

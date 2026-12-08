@@ -26,6 +26,20 @@ export function SkippedTab({ board }: { board: BoardSummary | null }) {
           <ul className="space-y-1">{board.skipped.map((s) => <li key={s} className="border-t border-line-soft py-1.5 text-mute"><span className="text-ink">{s.split(': ')[0]}</span>: {s.split(': ').slice(1).join(': ')}</li>)}</ul>
         )}
       </section>
+      <section>
+        <h3 className="mb-2 font-bold">Kalshi matching <span className="font-normal text-mute">(price comparison only)</span></h3>
+        {board.sources.Kalshi ? <p className="text-bad">Kalshi didn't load: {board.sources.Kalshi}. Kalshi prices show ?.</p>
+          : !('Kalshi' in board.sources) ? <p className="text-mute">Not fetched (no Polymarket props).</p> : (
+          <>
+            <ul className="space-y-1">
+              {Object.entries(board.kalshi_counts).map(([why, n]) => (
+                <li key={why} className="flex justify-between border-t border-line-soft py-1.5"><span className={why === 'matched' ? 'text-ink' : 'text-mute'}>{why}</span><span>{n}</span></li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-mute">Exact matches only: same game, team, player, stat and line. Never guessed.{board.kalshi_skipped ? ` ${board.kalshi_skipped} Kalshi markets couldn't be read.` : ''}</p>
+          </>
+        )}
+      </section>
       {errs.length > 0 && (
         <section>
           <h3 className="mb-2 font-bold text-warn">Statz errors ({errs.length})</h3>
