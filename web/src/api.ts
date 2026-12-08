@@ -24,6 +24,7 @@ export type BoardSummary = {
   matched: number
   games: Game[]
   games_known: boolean
+  unpublished: string[]  // "projection" / "blowout": Statz hasn't published that data for this slate yet
   skipped: string[]
   skipped_count: number
   unmatched: { player: string; team: string; reason: string; props: number }[]
@@ -74,6 +75,7 @@ export type Leg = {
   flag_blowout: boolean | null
   flag_projection: boolean | null
   watch_reason: string | null
+  slate_unpublished: string[]  // flags Statz has no data for on the whole slate: said once in the header, not per leg
   opp_def_rank: number | null
   teammates_out: string[] | null
   avg_stat: number | null

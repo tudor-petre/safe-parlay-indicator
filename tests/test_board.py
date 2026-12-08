@@ -223,3 +223,19 @@ def test_failed_injury_report_is_unknown_not_healthy():
                         leaders={"PHI": []}, injuries=b.injuries, cushion_pct=0.1, bench_minutes=15)
     assert list(flagged.flag_injury) == [None, None] and all("injury?" in t for t in flagged.flag_text)
     assert len(apply_filters(flagged, [])) == 2 and len(apply_filters(flagged, ["injury"])) == 0
+
+
+def test_slate_wide_unpublished_leaves_flag_text_but_keeps_none_and_p():
+    from spi.filters import add_flags
+    b = hale_board({6: 0.85})
+    df = b.score()
+    kw = dict(games=None, played_yesterday=None, minutes_ratio=0.7, minutes_max_std=6, blowout_threshold=80,
+              projection_margin=0, injury_statuses=["Out"], def_ranks=None, leaders={"PHI": []},
+              injuries=b.injuries, cushion_pct=0.1, bench_minutes=15)
+    per_leg, slate = add_flags(df, **kw), add_flags(df, **kw, slate_unpublished=["projection", "blowout"])
+    assert "proj<line?" in per_leg.flag_text[0] and "blowout?" in per_leg.flag_text[0]
+    assert "proj<line?" not in slate.flag_text[0] and "blowout?" not in slate.flag_text[0]
+    assert slate.flag_projection[0] is None and slate.flag_blowout[0] is None and slate.slate_unpublished[0] == ["projection", "blowout"]
+    assert slate[["p_adj", "edge_adj"]].equals(per_leg[["p_adj", "edge_adj"]])
+    b.projections = {"PHI": []}
+    assert b.unpublished == ["projection"]
