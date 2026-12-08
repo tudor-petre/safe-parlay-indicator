@@ -3,11 +3,12 @@ import { api, type BoardSummary, type Config, type Leg, type LegsResponse, type 
 import { BoardTable, Featured, FilterPanel, Games } from './board'
 import { ComboPanel } from './combo'
 import { LegDetailView } from './detail'
-import { ResultsTab, SkippedTab } from './results'
+import { SkippedTab } from './skipped'
+import { TrackerTab } from './tracker'
 import { addDays, etTime, longDate } from './format'
 import { Button, Card, Chip, Pills, PricingProgress, Tabs } from './ui'
 
-type Tab = 'board' | 'results' | 'skipped'
+type Tab = 'board' | 'tracker' | 'skipped'
 
 export default function App() {
   const [cfg, setCfg] = useState<Config | null>(null)
@@ -22,15 +23,13 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('board')
   const [open, setOpen] = useState<Leg | null>(null)
   const [picked, setPicked] = useState<Picked[]>([])  // legs the user ticked or typed in, for the combo checker
-  const [settled, setSettled] = useState<{ settled: number; errors: Record<string, string> } | null>(null)
   const seq = useRef(0)
   const boardSeq = useRef(0)  // only the newest refresh may land (dates can change faster than fetches finish)
 
-  // Page load: config, default slate date, and settle logged picks whose games have finished.
+  // Page load: config and the default slate date.
   useEffect(() => {
     api.config().then((c) => { setCfg(c); setP(c.defaults) }).catch((e) => setApiError(String(e)))
     api.defaultDate().then((d) => { setDate(d.date); setDateNote(d.error) }).catch((e) => setApiError(String(e)))
-    api.settle().then(setSettled).catch((e) => setSettled({ settled: 0, errors: { API: String(e) } }))
   }, [])
 
   // A fresh fetch: on load, on Refresh and when the date changes.
@@ -39,7 +38,6 @@ export default function App() {
     setLoading(true)
     setLegs(null)
     setOpen(null)
-    setPicked((old) => old.filter((x) => x.ref.manual))  // a new refresh: board ticks belong to the old one
     setP((old) => (old ? { ...old, game: null } : old))
     api.newBoard(d)
       .then((b) => { if (mine === boardSeq.current) { setBoard(b); setApiError(null) } })
@@ -65,14 +63,13 @@ export default function App() {
   const set = (patch: Partial<Params>) => setP((old) => (old ? { ...old, ...patch } : old))
   const tick = (l: Leg) => {
     if (!board) return
-    const key = `${board.id}:${l.market_slug}`
+    const key = l.market_slug  // ticks outlive refreshes and date changes: the tracker follows the market
     setPicked((old) => old.some((x) => x.key === key) ? old.filter((x) => x.key !== key)
       : [...old, { key, ref: { board_id: board.id, slug: l.market_slug }, leg: l }])
   }
   const onRefresh = () => {
     if (!date) return
     refresh(date)
-    api.settle().then(setSettled).catch(() => {})
   }
 
   if (!cfg || !p || !date) {
@@ -102,9 +99,6 @@ export default function App() {
           Statz {board.unpublished.map((u) => (u === 'projection' ? 'player projections' : 'win probabilities')).join(' and ')} not published for this slate yet: the {board.unpublished.map((u) => (u === 'projection' ? 'projection' : 'blowout')).join(' and ')} check{board.unpublished.length > 1 ? 's are' : ' is'} off on every leg until Statz posts them.
         </p>
       )}
-      {settled && Object.entries(settled.errors).map(([what, err]) => (
-        <Banner key={what} tone="warn">Settlement couldn't read <b>{what}</b>: {err} (those picks stay pending)</Banner>
-      ))}
 
       {open && board ? (
         <LegDetailView boardId={board.id} slug={open.market_slug} p={p} onBack={() => setOpen(null)} />
@@ -113,7 +107,7 @@ export default function App() {
         <div className="space-y-4">
           <ComboPanel picked={picked} onRemove={(k) => setPicked((old) => old.filter((x) => x.key !== k))}
             onAdd={(x) => setPicked((old) => old.some((y) => y.key === x.key) ? old : [...old, x])} onClear={() => setPicked([])}
-            p={p} date={date} stats={cfg.stats} />
+            date={date} stats={cfg.stats} />
           <Featured leg={legs?.featured ?? null} p={p} onOpen={setOpen}
             blocked={blocked ?? (loading ? <PricingProgress label="Loading the slate…" />
               : !legs && scoring ? <PricingProgress label="Scoring legs…" />
@@ -125,7 +119,7 @@ export default function App() {
         <Card className="min-w-0">
           <Tabs<Tab> value={tab} onChange={setTab} tabs={[
             { id: 'board', label: 'Board' },
-            { id: 'results', label: 'Results' },
+            { id: 'tracker', label: `Tracker${picked.length ? ` (${picked.length})` : ''}` },
             { id: 'skipped', label: `Skipped${board ? ` (${board.skipped_count + board.unmatched.length})` : ''}` },
           ]} />
           {tab === 'board' && (
@@ -154,14 +148,13 @@ export default function App() {
                     <span className="text-xs text-mute">{scoring ? 'updating…' : 'edge = p − (best ask + fee) · tick legs to check a combo · click a row for detail'}</span>
                   </div>
                   {legs.legs.length ? <BoardTable legs={legs.legs} p={p} rankBy={p.rank_by} onOpen={setOpen}
-                    ticked={new Set(picked.map((x) => x.key))} tickKey={(l) => `${board?.id}:${l.market_slug}`} onTick={tick} />
+                    ticked={new Set(picked.map((x) => x.key))} tickKey={(l) => l.market_slug} onTick={tick} />
                     : <p className={`p-10 text-center ${blocked ? 'text-bad' : 'text-mute'}`}>{blocked ?? 'No legs pass the current filters.'}</p>}
                 </>
               )}
             </>
           )}
-          {tab === 'results' && <ResultsTab key={settled ? `${settled.settled}-${board?.id}` : 'r'}
-            settledNote={settled?.settled ? `${settled.settled} settled just now` : null} p={p} date={date} stats={cfg.stats} />}
+          {tab === 'tracker' && <TrackerTab picked={picked} />}
           {tab === 'skipped' && <SkippedTab board={board} />}
         </Card>
       </div>

@@ -1,20 +1,18 @@
 import { useEffect, useState } from 'react'
-import { api, type Check, type ManualRef, type Params, type Picked, type Stat } from './api'
+import { api, type Check, type ManualRef, type Picked, type Stat } from './api'
 import { etDay, pct, price, signed } from './format'
 import { Button, Card, Injury, TeamBadge } from './ui'
 
-/** Pre-bet checker for exactly the legs the user ticked (plus manual legs), and "Log as placed".
+/** Pre-bet checker for exactly the legs the user ticked (plus manual legs); the Tracker tab follows the same legs live.
  *  Never suggests or picks legs; every number comes from /api/check. */
-export function ComboPanel({ picked, onRemove, onAdd, onClear, p, date, stats }: {
+export function ComboPanel({ picked, onRemove, onAdd, onClear, date, stats }: {
   picked: Picked[]; onRemove: (key: string) => void; onAdd: (x: Picked) => void; onClear: () => void
-  p: Params; date: string; stats: Stat[]
+  date: string; stats: Stat[]
 }) {
   const [mult, setMult] = useState('')
   const [check, setCheck] = useState<Check | null>(null)
   const [checkErr, setCheckErr] = useState<string | null>(null)
   const [adding, setAdding] = useState(false)
-  const [logging, setLogging] = useState(false)
-  const [done, setDone] = useState<string | null>(null)
   const m = Number(mult) > 1 ? Number(mult) : null
 
   useEffect(() => {
@@ -26,9 +24,8 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, p, date, stats }:
   }, [picked, m])
 
   return (
-    <Card title="Combo checker" right={picked.length > 0 ? <button onClick={() => { onClear(); setLogging(false) }} className="press text-xs font-semibold text-tab hover:text-accent">Clear</button> : undefined}>
+    <Card title="Combo checker" right={picked.length > 0 ? <button onClick={onClear} className="press text-xs font-semibold text-tab hover:text-accent">Clear</button> : undefined}>
       <div className="px-5 pb-5">
-        {done && <p role="status" className="mb-3 rounded-panel bg-good-bg px-3 py-2 text-sm text-good">{done}</p>}
         {picked.length === 0 ? (
           <p className="text-center text-sm text-mute">Tick legs on the board, or add a leg you placed that isn't on it. Only the legs you pick are checked.</p>
         ) : (
@@ -56,8 +53,8 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, p, date, stats }:
 
         <div className="mt-3">
           {adding
-            ? <ManualLegForm date={date} stats={stats} onCancel={() => setAdding(false)} onResolved={(x) => { onAdd(x); setAdding(false); setDone(null) }} />
-            : <button onClick={() => { setAdding(true); setDone(null) }} className="press text-sm font-semibold text-tab hover:text-accent">+ Add a manual leg</button>}
+            ? <ManualLegForm date={date} stats={stats} onCancel={() => setAdding(false)} onResolved={(x) => { onAdd(x); setAdding(false) }} />
+            : <button onClick={() => setAdding(true)} className="press text-sm font-semibold text-tab hover:text-accent">+ Add a manual leg</button>}
         </div>
 
         {picked.length > 0 && (
@@ -82,10 +79,6 @@ export function ComboPanel({ picked, onRemove, onAdd, onClear, p, date, stats }:
                 )}
               </>
             )}
-            {picked.length >= 2 && (logging
-              ? <LogForm picked={picked} multiplier={mult} p={p} onCancel={() => setLogging(false)}
-                  onLogged={(msg) => { setDone(msg); setLogging(false); setMult(''); onClear() }} />
-              : <div className="mt-4 flex justify-end"><Button kind="primary" onClick={() => setLogging(true)}>Log as placed</Button></div>)}
           </div>
         )}
       </div>
@@ -136,42 +129,6 @@ export function ManualLegForm({ date, stats, onResolved, onCancel, submitLabel =
       <div className="flex justify-end gap-2">
         <Button onClick={onCancel}>Cancel</Button>
         <button type="submit" disabled={busy} className="press rounded-control bg-accent-fill px-4 py-2 text-sm font-bold text-on-fill">{busy ? 'Looking up…' : submitLabel}</button>
-      </div>
-    </form>
-  )
-}
-
-function LogForm({ picked, multiplier, p, onLogged, onCancel }: { picked: Picked[]; multiplier: string; p: Params; onLogged: (msg: string) => void; onCancel: () => void }) {
-  const [cost, setCost] = useState('')
-  const [mult, setMult] = useState(multiplier)
-  const [note, setNote] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState<string | null>(null)
-  const submit = () => {
-    const c = Number(cost), x = Number(mult)
-    if (!(c > 0) || !(x > 1)) { setErr('Cost must be more than $0 and the multiplier more than 1.'); return }
-    setBusy(true)
-    api.logCombo(picked.map((y) => y.ref), c, x, note, p)
-      .then((r) => onLogged(r.message))
-      .catch((e) => setErr(String(e).replace(/^Error: /, '')))
-      .finally(() => setBusy(false))
-  }
-  const field = 'w-full rounded-control bg-raised px-2 py-1.5 text-right text-sm'
-  return (
-    <form className="reveal mt-4 grid gap-2 rounded-panel border border-accent p-3 text-sm" onSubmit={(e) => { e.preventDefault(); submit() }}>
-      <div className="font-bold">Log the combo you placed</div>
-      <p className="text-xs text-mute">Each leg is saved as it is right now (price, p, edge, streak, injury, flags). Only this multiplier is stored; later price moves are ignored.</p>
-      <div className="grid grid-cols-2 gap-2">
-        <label className="grid gap-1"><span className="text-xs text-mute">Cost ($)</span>
-          <input inputMode="decimal" value={cost} onChange={(e) => setCost(e.target.value)} className={field} autoFocus /></label>
-        <label className="grid gap-1"><span className="text-xs text-mute">Multiplier at placement</span>
-          <input inputMode="decimal" value={mult} onChange={(e) => setMult(e.target.value)} className={field} /></label>
-      </div>
-      <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className="rounded-control bg-raised px-2 py-1.5" />
-      {err && <p className="text-xs text-bad">{err}</p>}
-      <div className="flex justify-end gap-2">
-        <Button onClick={onCancel}>Cancel</Button>
-        <button type="submit" disabled={busy} className="press rounded-control bg-accent-fill px-4 py-2 text-sm font-bold text-on-fill">{busy ? 'Saving…' : `Log ${picked.length}-leg combo`}</button>
       </div>
     </form>
   )

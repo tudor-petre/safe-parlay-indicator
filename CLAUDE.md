@@ -11,8 +11,11 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
 ## Hard rules
 
 - **No combo/parlay builder.** The board is a ranked list of single legs; the user builds combos himself.
-  Allowed: a pre-bet checker that evaluates only the legs he ticked, and a log of combos he already placed.
-  Never suggest, rank or auto-select combos.
+  Allowed: a pre-bet checker that evaluates only the legs he ticked, and a live tracker that follows those
+  same legs through their games. Never suggest, rank or auto-select combos. (Combo/pick logging and the
+  Results tab were removed 2026-12-08; the old `data/*.csv` files are left untouched and nothing reads them.)
+- **The live tracker is display only.** A leg's status (hit / miss / void) comes only from its Polymarket
+  market result. Live stats may move a progress bar but never settle or colour a leg.
 - **Read-only.** Never place, cancel or sign orders, and never call trading or portfolio endpoints.
 - **API key: prefer none.** Use the Polymarket US public REST market-data API
   (`https://gateway.polymarket.us`, no key). Only if a needed endpoint turns out to require auth,
@@ -20,7 +23,9 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
   committed) and use them for market-data reads only. Don't use the WebSocket stream — it needs a key
   and the app refreshes on demand anyway.
 - **Fresh data on every page load,** plus a Refresh button. Cache only within a single refresh
-  (for example, a player's game log fetched once per refresh), never across page loads.
+  (for example, a player's game log fetched once per refresh), never across page loads. One exception: the
+  live tracker's in-memory TTL cache (`spi/tracker.py`), shared by every tab, so upstream is called at most
+  once per interval; it shows a "stale" note when a fetch fails.
 - **Never fake data.** If a source fails, show the error in the UI and leave the row out or mark it.
   Never fall back to made-up, cached-from-yesterday or sample numbers in the live app.
   Saved fixtures are for tests only.
@@ -45,6 +50,10 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
   Use only its **public market-data API** (no key). Its authenticated API is for trading and is not
   used. Do NOT use polymarket.com's Gamma/CLOB APIs — that's a different venue with different
   markets, prices and rules.
+- **Live in-game data: none connected.** Statz has no in-game data (checked 2026-12-07: games stay
+  "scheduled" for hours after tip-off). Never use NBA.com or ESPN endpoints (terms; `cdn.nba.com` also
+  answers 403). A live provider (candidate: balldontlie GOAT, paid, needs a key) plugs in behind
+  `sources/live.py` only with the user's say-so.
 - **Settlement when a player doesn't play (Polymarket US, confirmed in docs/DATA_SOURCES.md):** if the
   player never takes the court, the market settles at "last fair market price" (LFMP) — roughly the
   pre-news price, not a win or loss. A player who checks in and leaves early is settled on the stats
@@ -69,20 +78,21 @@ Verified facts about the data sources: `docs/DATA_SOURCES.md` (created in prompt
 
 ```
 src/spi/
-  sources/polymarket.py   # fetch + normalize NBA player props -> Prop
+  sources/polymarket.py   # fetch + normalize NBA player props -> Prop; game period + market results (tracker)
+  sources/live.py         # live in-game provider interface (NullLiveSource: none connected)
   sources/statz.py        # MCP client wrapper -> GameLog, Injury, Game, Projection
   matching.py             # map Polymarket player names/teams to Statz players
   analytics.py            # streaks, comfort metrics, probability estimates, edge
   filters.py              # optional filters (minutes, back-to-back, blowout, projection)
   board.py                # build_board(date): fetch + match + analytics -> table (the only I/O glue)
-  picks.py                # leg settlement from Statz box scores + old single-pick log (data/picks.csv)
-  combos.py               # combo checker math, combo log (data/combos.csv + combo_legs.csv), combo settlement
+  combos.py               # pre-bet combo checker math, manual legs
+  tracker.py              # live combo tracker: leg/combo status from Polymarket results, shared TTL cache
   models.py               # pydantic models
   config.py               # tunable constants (prior strength, thresholds, defaults)
-api.py                    # FastAPI: board / legs / leg detail / picks / results JSON + serves web/dist
-web/src/                  # React UI: App.tsx (layout, data flow), board.tsx, detail.tsx, results.tsx, ui.tsx
+api.py                    # FastAPI: board / legs / leg detail / checker / tracker JSON + serves web/dist
+web/src/                  # React UI: App.tsx (layout, data flow), board.tsx, detail.tsx, combo.tsx, tracker.tsx, skipped.tsx, ui.tsx
 tests/                    # pytest, with saved JSON fixtures in tests/fixtures/
-data/*.csv                # picks.csv (old single picks), combos.csv, combo_legs.csv; gitignored
+data/*.csv                # old pick/combo logs (no longer read or written; kept as they are); gitignored
 ```
 
 ## Conventions

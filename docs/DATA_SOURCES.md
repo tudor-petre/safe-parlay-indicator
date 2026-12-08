@@ -300,6 +300,38 @@ confirm that personal, low-volume use of the MCP endpoint from a script is OK.
 
 ---
 
+## Live data (for the combo tracker) — checked 2026-12-07
+
+- **Statz: no in-game data.** At 23:46 ET, 3¾–4¾ h after that night's four tip-offs (19:00–20:00 ET),
+  `get_games(2026-12-07)` still listed every game as `scheduled` with `score: null`. Neither
+  `get_team_game_by_game(TOR)` nor `get_player_game_log(immanuel-quickley)` had the game; TOR's latest was 12/2.
+  Box scores arrive hours after the final whistle.
+- **Polymarket US event state (public REST, no key)** — `GET /v1/events/slug/{slug}`:
+  - `period`: `"NS"` before tip-off, `"FT"` after the game. In-game values not yet seen (check during a
+    live game and record them here). `liveStartTime` / `liveEndTime` were `""` even after the game.
+  - Per market: `status: "MARKET_STATUS_RESOLVED"` once settled, with `outcomePrices` `'["1","0"]'` (YES
+    won) or `'["0","1"]'` (NO won); 735 of 735 resolved that way on CHA@TOR 2026-12-07. While a market is
+    open, `outcomePrices` holds quotes (e.g. `'["0.8900","0.9900"]'`), so read it only when resolved.
+    A void (LFMP) resolution hasn't been seen yet; the tracker treats any other resolved YES price as
+    void at that price.
+  - Timing: all of that night's markets were resolved by 04:37Z (`updatedAt`), about 1–2 h after the games ended.
+  - No scores, clock or player stats in the REST payloads. Fixture:
+    `tests/fixtures/polymarket/event_nba-cha-tor-2026-12-07_resolved_trimmed.json`.
+- **NBA.com live feeds (`cdn.nba.com/static/json/liveData/...`, used by `nba_api`): not used.**
+  The scoreboard answered **403** to a plain request from this app. Getting past it would mean
+  imitating a browser on nba.com. NBA.com's terms also forbid using NBA statistics in connection
+  with gambling, including legal gambling.
+- **Candidates (not connected):**
+  - **balldontlie GOAT:** $39.99/month per league ($383.90/year). Docs: `GET /v1/box_scores/live`,
+    600 requests/min, `Authorization: <key>`, 7-day trial (card required). Terms (2026-10-20) allow
+    personal use and "lawful sportsbook and wagering products". Live data "may be delayed by seconds,
+    minutes, or longer" and must not be "the sole source" for settling a wager. That fits our rule:
+    the tracker settles from Polymarket only.
+  - **MySportsFeeds:** personal plan from about $5/month (currency unclear), Non-Live; near-real-time
+    pricing not published.
+  - **Goalserve:** live NBA box scores at $250/month (commercial).
+  - Any of them plugs in behind `spi/sources/live.py` (`get_live_games`, `get_box_score`).
+
 ## Decisions (2026-12-03)
 
 1. **Fees in edge: yes.** `edge = p − (best ask + fee)`, fee = `theta · ask · (1 − ask)`, theta from

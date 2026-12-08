@@ -1,0 +1,75 @@
+{
+ "event": {
+  "slug": "nba-cha-tor-2026-12-07",
+  "startTime": "2026-12-08T00:30:00Z",
+  "period": "FT",
+  "liveStartTime": "",
+  "liveEndTime": "",
+  "active": true,
+  "closed": true,
+  "teams": [
+   {
+    "abbreviation": "cha"
+   },
+   {
+    "abbreviation": "tor"
+   }
+  ],
+  "markets": [
+   {
+    "slug": "astatc-nba-cha-tor-2026-12-07-pts-bramil-gte10",
+    "sportsMarketType": "basketball_player_points",
+    "status": "MARKET_STATUS_RESOLVED",
+    "active": true,
+    "closed": true,
+    "outcomes": "[\"Yes\",\"No\"]",
+    "outcomePrices": "[\"1\",\"0\"]",
+    "line": 10,
+    "description": "This market will settle to Yes if Brandon Miller records 10 or more points in the CHA Hornets vs TOR Raptors professional basketball game scheduled for December 7, 2026 at 7:30PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking the court for any amount of playing time; otherwise, the market will settle to the last fair market price. The market will settle based on the first official game book released after the conclusion of the game. For purposes of this market, stat corrections enforced after settlement will not count. If the game is delayed, postponed, suspended or otherwise rescheduled to a date and time not within 48 hours of the originally scheduled date and time, the market will settle to the last fair market price. Outcome sourced from the relevant governing body.",
+    "metadata": {
+     "playerName": "Brandon Miller"
+    },
+    "marketSides": [
+     {
+      "team": {
+       "abbreviation": "cha"
+      }
+     },
+     {
+      "team": {
+       "abbreviation": "cha"
+      }
+     }
+    ],
+    "gameStartTime": "2026-12-08T00:30:00Z"
+   },
+   {
+    "slug": "astatc-nba-cha-tor-2026-12-07-pts-allgra-gte10",
+    "sportsMarketType": "basketball_player_points",
+    "status": "MARKET_STATUS_RESOLVED",
+    "active": true,
+    "closed": true,
+    "outcomes": "[\"Yes\",\"No\"]",
+    "outcomePrices": "[\"0\",\"1\"]",
+    "line": 10,
+    "description": "This market will settle to Yes if Allen Graves records 10 or more points in the CHA Hornets vs TOR Raptors professional basketball game scheduled for December 7, 2026 at 7:30PM ET (as of the listing of the event's first instrument). Overtime is included if played. The listed player must participate in the game by taking the court for any amount of playing time; otherwise, the market will settle to the last fair market price. The market will settle based on the first official game book released after the conclusion of the game. For purposes of this market, stat corrections enforced after settlement will not count. If the game is delayed, postponed, suspended or otherwise rescheduled to a date and time not within 48 hours of the originally scheduled date and time, the market will settle to the last fair market price. Outcome sourced from the relevant governing body.",
+    "metadata": {
+     "playerName": "Allen Graves"
+    },
+    "marketSides": [
+     {
+      "team": {
+       "abbreviation": "tor"
+      }
+     },
+     {
+      "team": {
+       "abbreviation": "tor"
+      }
+     }
+    ],
+    "gameStartTime": "2026-12-08T00:30:00Z"
+   }
+  ]
+ }
+}
